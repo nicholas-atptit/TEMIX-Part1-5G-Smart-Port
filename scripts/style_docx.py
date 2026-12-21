@@ -1,9 +1,10 @@
-"""House styling for the TEMIX Part 1 LaTeX-derived DOCX files.
+"""Page styling for the TEMIX Part 1 LaTeX-derived DOCX files.
 
-pandoc converts docs/latex/*.tex to DOCX faithfully at the level of text and
-tables, but it cannot carry the LaTeX layout (coloured header rows, RM shading,
-title block, footers, page size, fonts).  This module applies that styling with
-python-docx so the DOCX matches the PDF compiled from the same .tex.
+pandoc converts docs/latex/*.tex to DOCX at the level of text, headings, tables
+and figures, but it does not carry the page layout.  This module applies a plain
+academic style with python-docx (black text, numbered captions, tables ruled at
+the top, header and bottom) so the DOCX reads like the PDF built from the same
+.tex.
 
 Called by scripts/build_latex_docs.py:
 
@@ -11,582 +12,212 @@ Called by scripts/build_latex_docs.py:
 """
 from __future__ import annotations
 
-import csv
 from pathlib import Path
 
 from docx import Document
-from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
+from docx.text.paragraph import Paragraph
 
-ROOT = Path(__file__).resolve().parents[1]
+BLACK = RGBColor(0x00, 0x00, 0x00)
+FONT = "Cambria"
 
-NAVY = "16324A"
-TEAL = "16736B"
-MUTED = "526575"
-INK = "1C2B38"
-RULE = "C3D0DA"
-PALEBG = "EEF4F8"
-ROWALT = "F6F9FB"
-PASSBG = "D8EFDD"
-PASSFG = "146B2E"
-AMBERBG = "F7ECD2"
-AMBERFG = "7D5A0A"
-FAILBG = "F3DEDE"
-FAILFG = "9D2B24"
-
-BODY_FONT = "Cambria"
-TABLE_FONT = "Cambria"
-
-
-# --------------------------------------------------------------------- helpers
-
-def _rgb(hexstr: str) -> RGBColor:
-    return RGBColor.from_string(hexstr)
+LAYOUTS = {
+    "TEMIX_Part1_Report": dict(
+        title="TEMIX Part 1 - Technical Report",
+        side_cm=2.0, top_cm=1.8, bottom_cm=2.0, body_pt=10.0, table_pt=8.5,
+        widths=[
+            [5.0, 3.6, 8.4],                       # data and design findings
+            [3.0, 2.6, 2.8, 2.6, 3.0],             # requirements
+            [3.4, 3.4, 3.4, 3.4, 3.4],             # twelve-cell matrix
+            [4.4, 4.9, 7.7],                       # recommendations
+            [4.4, 1.9, 1.9, 1.6, 3.2, 4.0],        # model comparison
+        ],
+    ),
+    "TEMIX_Part1_Proposal": dict(
+        title="TEMIX Part 1 - Smart Port Connectivity Proposal",
+        side_cm=1.8, top_cm=1.4, bottom_cm=1.6, body_pt=10.0, table_pt=9.0,
+        widths=[
+            [3.8, 13.6],                           # technology roles
+            [3.4, 14.0],                           # pilot measures
+        ],
+    ),
+}
 
 
 def _el(tag: str, **attrs) -> OxmlElement:
-    el = OxmlElement(tag)
-    for key, val in attrs.items():
-        el.set(qn(key), str(val))
-    return el
+    element = OxmlElement(tag)
+    for key, value in attrs.items():
+        element.set(qn(key), str(value))
+    return element
 
 
-def shade_cell(cell, hex_fill: str | None) -> None:
-    tcPr = cell._tc.get_or_add_tcPr()
-    for old in tcPr.findall(qn("w:shd")):
-        tcPr.remove(old)
-    if hex_fill:
-        tcPr.append(_el("w:shd", **{"w:val": "clear", "w:color": "auto", "w:fill": hex_fill}))
-
-
-def shade_paragraph(par, hex_fill: str | None) -> None:
-    pPr = par._p.get_or_add_pPr()
-    for old in pPr.findall(qn("w:shd")):
-        pPr.remove(old)
-    if hex_fill:
-        pPr.append(_el("w:shd", **{"w:val": "clear", "w:color": "auto", "w:fill": hex_fill}))
-
-
-def border_paragraph(par, *, left=None, bottom=None, space: int = 4) -> None:
-    """left/bottom = (colour, size_eighths_pt)."""
-    pPr = par._p.get_or_add_pPr()
-    pBdr = pPr.find(qn("w:pBdr"))
-    if pBdr is None:
-        pBdr = OxmlElement("w:pBdr")
-        pPr.append(pBdr)
-    for side, spec in (("left", left), ("bottom", bottom)):
-        if spec is None:
-            continue
-        colour, sz = spec
-        el = _el(f"w:{side}", **{"w:val": "single", "w:sz": sz, "w:space": space, "w:color": colour})
-        pBdr.append(el)
-
-
-def set_cell_margins(table, top=40, bottom=40, left=70, right=70) -> None:
-    tblPr = table._tbl.tblPr
-    mar = tblPr.find(qn("w:tblCellMar"))
-    if mar is None:
-        mar = OxmlElement("w:tblCellMar")
-        tblPr.append(mar)
-    for side, val in (("top", top), ("left", left), ("bottom", bottom), ("right", right)):
-        el = _el(f"w:{side}", **{"w:w": val, "w:type": "dxa"})
-        mar.append(el)
-
-
-def table_borders(table, header_rule: str = NAVY) -> None:
-    tblPr = table._tbl.tblPr
-    old = tblPr.find(qn("w:tblBorders"))
-    if old is not None:
-        tblPr.remove(old)
-    borders = OxmlElement("w:tblBorders")
-    spec = {
-        "top": (header_rule, 8),
-        "left": (None, 0),
-        "bottom": (RULE, 6),
-        "right": (None, 0),
-        "insideH": (RULE, 4),
-        "insideV": (None, 0),
-    }
-    for side, (colour, sz) in spec.items():
-        if colour is None:
-            el = _el(f"w:{side}", **{"w:val": "nil"})
-        else:
-            el = _el(f"w:{side}", **{"w:val": "single", "w:sz": sz, "w:space": 0, "w:color": colour})
-        borders.append(el)
-    tblPr.append(borders)
-
-
-def fix_widths(table, widths_cm: list[float]) -> None:
-    table.autofit = False
-    tblPr = table._tbl.tblPr
-    layout = OxmlElement("w:tblLayout")
-    layout.set(qn("w:type"), "fixed")
-    tblPr.append(layout)
-    for col, w in zip(table.columns, widths_cm):
-        col.width = Cm(w)
-    for row in table.rows:
-        for cell, w in zip(row.cells, widths_cm):
-            cell.width = Cm(w)
-
-
-def style_cell_text(cell, *, size=8.0, color=INK, bold=False, align=None, font=TABLE_FONT) -> None:
-    for par in cell.paragraphs:
-        pf = par.paragraph_format
-        pf.space_before = Pt(0)
-        pf.space_after = Pt(0)
-        pf.line_spacing = 1.0
-        if align is not None:
-            par.alignment = align
-        for run in par.runs:
-            run.font.name = font
-            run.font.size = Pt(size)
-            run.font.color.rgb = _rgb(color)
-            if bold:
-                run.bold = True
-
-
-def add_field(par, instr: str, *, size=7.5, color=MUTED) -> None:
-    run = par.add_run()
-    run._r.append(_el("w:fldChar", **{"w:fldCharType": "begin"}))
-    it = OxmlElement("w:instrText")
-    it.set(qn("xml:space"), "preserve")
-    it.text = f" {instr} "
-    run._r.append(it)
-    run._r.append(_el("w:fldChar", **{"w:fldCharType": "end"}))
-    run.font.size = Pt(size)
-    run.font.color.rgb = _rgb(color)
-    run.font.name = BODY_FONT
-
-
-def normalise_runs(par, *, nbsp_to_space: bool = True) -> None:
-    for run in par.runs:
-        if nbsp_to_space and "\u00a0" in run.text:
-            run.text = run.text.replace("\u00a0", " ")
-
-
-# ------------------------------------------------------------------ doc styles
-
-def setup_page(doc: Document, *, margin_mm: float, top_mm: float, bottom_mm: float) -> None:
-    sec = doc.sections[0]
-    sec.page_width = Cm(21.0)
-    sec.page_height = Cm(29.7)
-    sec.left_margin = Cm(margin_mm / 10.0)
-    sec.right_margin = Cm(margin_mm / 10.0)
-    sec.top_margin = Cm(top_mm / 10.0)
-    sec.bottom_margin = Cm(bottom_mm / 10.0)
-    sec.header_distance = Cm(0.6)
-    sec.footer_distance = Cm(0.55)
-
-
-def setup_styles(doc: Document, *, body_pt: float, h1_pt: float, h2_pt: float, ink: str) -> None:
-    normal = doc.styles["Normal"]
-    normal.font.name = BODY_FONT
-    normal.font.size = Pt(body_pt)
-    normal.font.color.rgb = _rgb(ink)
-    normal.paragraph_format.space_before = Pt(0)
-    normal.paragraph_format.space_after = Pt(2)
-    normal.paragraph_format.line_spacing = 1.04
-
-    for name in ("Body Text", "First Paragraph", "Compact"):
-        if name in doc.styles:
-            st = doc.styles[name]
-            st.font.name = BODY_FONT
-            st.font.size = Pt(body_pt)
-            st.font.color.rgb = _rgb(ink)
-            st.paragraph_format.space_before = Pt(0)
-            st.paragraph_format.space_after = Pt(2.6)
-            st.paragraph_format.line_spacing = 1.04
-
-    h1 = doc.styles["Heading 1"]
-    h1.font.name = BODY_FONT
-    h1.font.size = Pt(h1_pt)
-    h1.font.bold = True
-    h1.font.italic = False
-    h1.font.color.rgb = _rgb(NAVY)
-    h1.paragraph_format.space_before = Pt(8)
-    h1.paragraph_format.space_after = Pt(3)
-    h1.paragraph_format.keep_with_next = True
-    pPr = h1.element.get_or_add_pPr()
-    old = pPr.find(qn("w:pBdr"))
-    if old is not None:
-        pPr.remove(old)
-    pBdr = OxmlElement("w:pBdr")
-    pBdr.append(_el("w:bottom", **{"w:val": "single", "w:sz": 8, "w:space": 2, "w:color": TEAL}))
-    pPr.append(pBdr)
-
-    h2 = doc.styles["Heading 2"]
-    h2.font.name = BODY_FONT
-    h2.font.size = Pt(h2_pt)
-    h2.font.bold = True
-    h2.font.italic = False
-    h2.font.color.rgb = _rgb(TEAL)
-    h2.paragraph_format.space_before = Pt(6)
-    h2.paragraph_format.space_after = Pt(2)
-    h2.paragraph_format.keep_with_next = True
-
-
-def clean_heading_text(par, *, joint: str | None = None) -> None:
-    """Pandoc separates the section number with non-breaking spaces."""
-    text = par.text.replace("\u00a0", " ").strip()
-    if joint is not None and joint in text:
-        head, tail = text.split(joint, 1)
-        text = head.rstrip() + "  |  " + tail.strip()
-    else:
-        # collapse the run of spaces after the number, e.g. "1.   Campaign" -> "1. Campaign"
-        parts = text.split(" ", 1)
-        text = parts[0] + " " + parts[1].lstrip() if len(parts) == 2 else text
-    runs = par.runs
-    if not runs:
+def _set_style(doc, name: str, *, size: float, bold: bool | None = None, italic: bool | None = None,
+               before: float = 0, after: float = 0, align=None, keep: bool = False,
+               indent_cm: float | None = None) -> None:
+    if name not in [s.name for s in doc.styles]:
         return
-    runs[0].text = text
-    for run in runs[1:]:
-        run.text = ""
+    st = doc.styles[name]
+    st.font.name = FONT
+    st.font.size = Pt(size)
+    st.font.color.rgb = BLACK
+    if bold is not None:
+        st.font.bold = bold
+    if italic is not None:
+        st.font.italic = italic
+    # theme font attributes override an explicit font name, so remove them
+    rfonts = st.element.get_or_add_rPr().find(qn("w:rFonts"))
+    if rfonts is not None:
+        for attr in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):
+            rfonts.attrib.pop(qn(attr), None)
+    pf = st.paragraph_format
+    pf.space_before = Pt(before)
+    pf.space_after = Pt(after)
+    pf.line_spacing = 1.03
+    pf.keep_with_next = keep
+    if align is not None:
+        pf.alignment = align
+    if indent_cm is not None:
+        pf.left_indent = pf.right_indent = Cm(indent_cm)
+        pf.first_line_indent = Cm(0)
 
 
-# ------------------------------------------------------------------------- footer
-
-def setup_footer(doc: Document, *, kind: str, usable_cm: float) -> None:
+def _page(doc, layout: dict) -> float:
     sec = doc.sections[0]
+    sec.page_width, sec.page_height = Cm(21.0), Cm(29.7)
+    sec.left_margin = sec.right_margin = Cm(layout["side_cm"])
+    sec.top_margin, sec.bottom_margin = Cm(layout["top_cm"]), Cm(layout["bottom_cm"])
+    sec.footer_distance = Cm(0.8)
     footer = sec.footer
     footer.is_linked_to_previous = False
     par = footer.paragraphs[0]
     par.text = ""
-    par.paragraph_format.space_before = Pt(0)
-    par.paragraph_format.space_after = Pt(0)
-    tabs = par.paragraph_format.tab_stops
-    if kind == "report":
-        tabs.add_tab_stop(Cm(usable_cm / 2), WD_TAB_ALIGNMENT.CENTER)
-        tabs.add_tab_stop(Cm(usable_cm), WD_TAB_ALIGNMENT.RIGHT)
-        r = par.add_run("TEMIX Part 1 technical report")
-        r.font.size = Pt(7.5)
-        r.font.color.rgb = _rgb(MUTED)
-        r.font.name = BODY_FONT
-        par.add_run("\t")
-        add_field(par, "PAGE")
-        r = par.add_run(" of ")
-        r.font.size = Pt(7.5)
-        r.font.color.rgb = _rgb(MUTED)
-        r.font.name = BODY_FONT
-        add_field(par, "NUMPAGES")
-    else:
-        tabs.add_tab_stop(Cm(usable_cm), WD_TAB_ALIGNMENT.RIGHT)
-        par.add_run("\t")
-        r = par.add_run("TEMIX  |  ")
-        r.font.size = Pt(7.5)
-        r.font.color.rgb = _rgb(MUTED)
-        r.font.name = BODY_FONT
-        add_field(par, "PAGE")
-        r = par.add_run("  /  ")
-        r.font.size = Pt(7.5)
-        r.font.color.rgb = _rgb(MUTED)
-        r.font.name = BODY_FONT
-        add_field(par, "NUMPAGES")
+    par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run = par.add_run()
+    run._r.append(_el("w:fldChar", **{"w:fldCharType": "begin"}))
+    instr = OxmlElement("w:instrText")
+    instr.set(qn("xml:space"), "preserve")
+    instr.text = " PAGE "
+    run._r.append(instr)
+    run._r.append(_el("w:fldChar", **{"w:fldCharType": "end"}))
+    run.font.size = Pt(9)
+    run.font.name = FONT
+    return 21.0 - 2 * layout["side_cm"]
 
 
-# ------------------------------------------------------------------------- report
+def _styles(doc, layout: dict) -> None:
+    body = layout["body_pt"]
+    justify = WD_ALIGN_PARAGRAPH.JUSTIFY
+    centre = WD_ALIGN_PARAGRAPH.CENTER
+    _set_style(doc, "Normal", size=body, after=3)
+    for name in ("Body Text", "First Paragraph"):
+        _set_style(doc, name, size=body, after=4, align=justify)
+    _set_style(doc, "Compact", size=body, after=1)
+    _set_style(doc, "Title", size=15, bold=True, after=5, align=centre)
+    _set_style(doc, "Author", size=body + 0.5, bold=False, after=2, align=centre)
+    _set_style(doc, "Date", size=body - 1, bold=False, after=6, align=centre)
+    _set_style(doc, "Abstract Title", size=body - 0.5, bold=True, after=2, align=centre, keep=True)
+    _set_style(doc, "Abstract", size=body - 0.5, after=4, align=justify, indent_cm=0.9)
+    _set_style(doc, "Heading 1", size=body + 2, bold=True, before=9, after=4, keep=True)
+    _set_style(doc, "Heading 2", size=body + 0.5, bold=True, before=7, after=3, keep=True)
+    _set_style(doc, "Table Caption", size=body - 1, italic=False, before=5, after=3, align=centre, keep=True)
+    _set_style(doc, "Image Caption", size=body - 1, italic=False, before=2, after=6, align=centre)
+    _set_style(doc, "Captioned Figure", size=body, before=4, after=2, align=centre, keep=True)
 
-def style_report(doc: Document) -> None:
-    setup_page(doc, margin_mm=13, top_mm=11, bottom_mm=12)
-    setup_styles(doc, body_pt=10.0, h1_pt=12.0, h2_pt=11.0, ink=INK)
-    usable = 21.0 - 2.6
-    setup_footer(doc, kind="report", usable_cm=usable)
 
-    paras = doc.paragraphs
-
-    # --- title block (kicker / title / subtitle / meta)
-    kicker, title, sub, meta = paras[0], paras[1], paras[2], paras[3]
-    for par in (kicker, title, sub, meta):
-        normalise_runs(par)
-    kicker.paragraph_format.space_after = Pt(2)
-    for run in kicker.runs:
-        run.font.size = Pt(8)
-        run.bold = True
-        run.font.color.rgb = _rgb(TEAL)
-    title.paragraph_format.space_before = Pt(2)
-    title.paragraph_format.space_after = Pt(3)
-    title.paragraph_format.line_spacing = 1.0
-    for run in title.runs:
-        run.font.size = Pt(20)
-        run.bold = True
-        run.font.color.rgb = _rgb(NAVY)
-    sub.paragraph_format.space_after = Pt(3)
-    for run in sub.runs:
-        run.font.size = Pt(10.5)
-        run.font.color.rgb = _rgb(MUTED)
-    meta.paragraph_format.space_after = Pt(6)
-    for run in meta.runs:
-        run.font.size = Pt(7.5)
-        run.font.color.rgb = _rgb(MUTED)
-    border_paragraph(meta, bottom=(NAVY, 12), space=4)
-
-    # --- drop the empty paragraph that pandoc leaves where \rule stood
-    for par in paras[:6]:
-        if not par.text.strip():
-            el = par._p
-            el.getparent().remove(el)
-    paras = doc.paragraphs
-
-    # --- summary box paragraphs
-    for par in paras[:8]:
-        if par.text.startswith("Bottom line.") or par.text.startswith("Predictive QoS."):
-            shade_paragraph(par, PALEBG)
-            border_paragraph(par, left=(NAVY, 20))
-
-    # --- small-print notes and headings
+def _captions(doc) -> None:
+    counters = {"Table Caption": ["Table", 0], "Image Caption": ["Figure", 0]}
     for par in doc.paragraphs:
-        text = par.text.lstrip()
-        style = par.style.name
-        if style == "Heading 1":
-            clean_heading_text(par)
-        elif style == "Heading 2":
-            clean_heading_text(par)
-        if text.startswith("Requirement —") or text.startswith("AP is average precision"):
-            par.paragraph_format.space_before = Pt(1)
-            par.paragraph_format.space_after = Pt(4)
-            for run in par.runs:
-                run.font.size = Pt(7.5)
-                run.font.color.rgb = _rgb(MUTED)
-        elif text.startswith("References.") or text.startswith("AI use."):
-            par.paragraph_format.space_before = Pt(2)
-            par.paragraph_format.space_after = Pt(2)
-            par.paragraph_format.line_spacing = 1.03
-            for run in par.runs:
-                run.font.size = Pt(7.5)
-                run.font.color.rgb = _rgb(MUTED)
-                if run.text.strip() in ("References.", "AI use."):
-                    run.bold = True
-
-    # --- tables
-    widths = [
-        [4.45, 4.35, 5.6],                      # findings
-        [2.0, 3.0, 3.0, 3.0, 3.0],              # 12-cell matrix
-        [4.3, 4.1, 5.9],                        # recommendations
-        [4.9, 1.9, 1.7, 1.3, 2.1, 2.6],         # model comparison
-    ]
-    verdicts = matrix_verdicts()
-    names = ["quay_crane", "yard_crane", "agv"]
-    techs = ["LTE", "NR_NSA", "NR_SA", "WIFI6"]
-
-    for ti, table in enumerate(doc.tables):
-        table.alignment = WD_TABLE_ALIGNMENT.CENTER
-        table_borders(table)
-        set_cell_margins(table)
-        if ti < len(widths):
-            fix_widths(table, widths[ti])
-
-        # header
-        hdr = table.rows[0]
-        for cell in hdr.cells:
-            shade_cell(cell, NAVY)
-            style_cell_text(cell, size=8.0 if ti != 1 else 8.5, color="FFFFFF", bold=True)
-        # repeat header row if the table breaks
-        trPr = hdr._tr.get_or_add_trPr()
-        trPr.append(_el("w:tblHeader", **{"w:val": "true"}))
-
-        for ri, row in enumerate(table.rows[1:], start=1):
-            if ti == 1:  # 12-cell matrix
-                dev = names[ri - 1]
-                shade_cell(row.cells[0], NAVY)
-                style_cell_text(row.cells[0], size=8.5, color="FFFFFF", bold=True)
-                for ci, tech in enumerate(techs, start=1):
-                    ul_ok, rtt_ok = verdicts[(dev, tech)]
-                    meet = ul_ok and rtt_ok
-                    if dev == "yard_crane":
-                        fill, fg = (PASSBG, PASSFG) if meet else (AMBERBG, AMBERFG)
-                    else:
-                        fill, fg = (PASSBG, PASSFG) if meet else (FAILBG, FAILFG)
-                    cell = row.cells[ci]
-                    shade_cell(cell, fill)
-                    style_cell_text(cell, size=8.5, color=fg, align=WD_ALIGN_PARAGRAPH.CENTER)
-                    for par in cell.paragraphs:
-                        for run in par.runs:
-                            if run.text.strip() in ("Meets¹", "Meets²", "Fails", "Fails²"):
-                                run.bold = True
-            else:
-                for cell in row.cells:
-                    if ri % 2 == 0:
-                        shade_cell(cell, ROWALT)
-                if ti in (0, 2, 3):
-                    if ti == 3:
-                        selected = row.cells[0].text.startswith("M2 Logistic")
-                        for cell in row.cells:
-                            if selected:
-                                shade_cell(cell, PALEBG)
-                        style_cell_text(row.cells[0], size=8.5, bold=selected)
-                        for cell in row.cells[1:]:
-                            style_cell_text(cell, size=8.5, bold=selected,
-                                            align=WD_ALIGN_PARAGRAPH.CENTER)
-                    else:
-                        style_cell_text(row.cells[0], size=8.0, bold=True)
-                        for cell in row.cells[1:]:
-                            style_cell_text(cell, size=8.0)
-
-
-def matrix_verdicts() -> dict[tuple[str, str], tuple[bool, bool]]:
-    """(ul_empirical == PASS, rtt_empirical == PASS) straight from Task 2 output."""
-    path = ROOT / "outputs" / "task2" / "feasibility_matrix.csv"
-    out: dict[tuple[str, str], tuple[bool, bool]] = {}
-    with path.open(encoding="utf-8", newline="") as fh:
-        for row in csv.DictReader(fh):
-            out[(row["device_type"], row["tech"])] = (
-                row["ul_empirical"] == "PASS",
-                row["rtt_empirical"] == "PASS",
-            )
-    return out
-
-
-# ----------------------------------------------------------------------- proposal
-
-def style_proposal(doc: Document) -> None:
-    setup_page(doc, margin_mm=14, top_mm=12, bottom_mm=13)
-    setup_styles(doc, body_pt=10.5, h1_pt=14.0, h2_pt=10.5, ink="253B49")
-    usable = 21.0 - 2.8
-    setup_footer(doc, kind="proposal", usable_cm=usable)
-
-    paras = doc.paragraphs
-    # page-1 title block
-    kicker, title, sub = paras[0], paras[1], paras[2]
-    for par in (kicker, title, sub):
-        normalise_runs(par)
-    for run in kicker.runs:
-        run.font.size = Pt(9)
+        entry = counters.get(par.style.name)
+        if entry is None:
+            continue
+        entry[1] += 1
+        run = par.add_run(f"{entry[0]} {entry[1]}. ")
         run.bold = True
-        run.font.color.rgb = _rgb(TEAL)
-    kicker.paragraph_format.space_after = Pt(2)
-    title.paragraph_format.space_after = Pt(0)
-    title.paragraph_format.line_spacing = 1.0
-    for run in title.runs:
-        run.font.size = Pt(28)
-        run.bold = True
-        run.font.color.rgb = _rgb(NAVY)
-    sub.paragraph_format.space_after = Pt(4)
-    for run in sub.runs:
-        run.font.size = Pt(13)
-        run.font.color.rgb = _rgb(MUTED)
+        first = par._p.find(qn("w:r"))
+        first.addprevious(run._r)
 
-    # page-2 kicker and title
-    for i, par in enumerate(paras):
-        t = par.text.replace("\u00a0", " ").strip()
-        if t.startswith("TEMIX") and "PILOT AND SAFETY" in t:
-            par.paragraph_format.page_break_before = True
-            par.paragraph_format.keep_with_next = True
-            par.paragraph_format.space_before = Pt(0)
-            par.paragraph_format.space_after = Pt(2)
-            for run in par.runs:
-                run.text = run.text.replace("\u00a0", " ")
-                run.font.size = Pt(9)
-                run.bold = True
-                run.font.color.rgb = _rgb(TEAL)
-        elif t == "Pilot and scale-up decision":
-            par.paragraph_format.keep_with_next = True
-            par.paragraph_format.space_after = Pt(4)
-            par.paragraph_format.line_spacing = 1.0
-            for run in par.runs:
-                run.font.size = Pt(26)
-                run.bold = True
-                run.font.color.rgb = _rgb(NAVY)
 
-    # headings, device sub-heads, notes
-    for par in doc.paragraphs:
-        text = par.text.strip()
-        if par.style.name != "Heading 1":
-            if text and all(r.bold for r in par.runs if r.text.strip()) and "·" in text:
-                par.paragraph_format.space_before = Pt(5)
-                par.paragraph_format.space_after = Pt(1)
-                par.paragraph_format.keep_with_next = True
+def _borders(element, spec: dict) -> None:
+    for side, size in spec.items():
+        if size:
+            element.append(_el(f"w:{side}", **{"w:val": "single", "w:sz": size, "w:space": 0,
+                                               "w:color": "000000"}))
+        else:
+            element.append(_el(f"w:{side}", **{"w:val": "nil"}))
+
+
+def _table(table, widths: list[float], size: float) -> None:
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.autofit = False
+    tblPr = table._tbl.tblPr
+    for tag in ("w:tblBorders", "w:tblLayout", "w:tblCellMar"):
+        old = tblPr.find(qn(tag))
+        if old is not None:
+            tblPr.remove(old)
+    borders = OxmlElement("w:tblBorders")
+    _borders(borders, {"top": 10, "left": 0, "bottom": 10, "right": 0, "insideH": 0, "insideV": 0})
+    tblPr.append(borders)
+    tblPr.append(_el("w:tblLayout", **{"w:type": "fixed"}))
+    margins = OxmlElement("w:tblCellMar")
+    for side, value in (("top", 25), ("left", 70), ("bottom", 25), ("right", 70)):
+        margins.append(_el(f"w:{side}", **{"w:w": value, "w:type": "dxa"}))
+    tblPr.append(margins)
+
+    for column, width in zip(table.columns, widths):
+        column.width = Cm(width)
+    header = table.rows[0]
+    header._tr.get_or_add_trPr().append(_el("w:tblHeader", **{"w:val": "true"}))
+    for r, row in enumerate(table.rows):
+        row._tr.get_or_add_trPr().append(_el("w:cantSplit", **{"w:val": "true"}))
+        for cell, width in zip(row.cells, widths):
+            cell.width = Cm(width)
+            tcPr = cell._tc.get_or_add_tcPr()
+            for old in tcPr.findall(qn("w:tcBorders")) + tcPr.findall(qn("w:shd")):
+                tcPr.remove(old)
+            if r == 0:
+                cell_borders = OxmlElement("w:tcBorders")
+                _borders(cell_borders, {"bottom": 6})
+                tcPr.append(cell_borders)
+            for par in cell.paragraphs:
+                par.paragraph_format.space_before = Pt(0)
+                par.paragraph_format.space_after = Pt(0)
+                par.paragraph_format.line_spacing = 1.0
                 for run in par.runs:
-                    run.font.size = Pt(10.5)
-                    run.bold = True
-                    run.font.color.rgb = _rgb(TEAL)
-            elif text.startswith("Figure 1."):
-                par.paragraph_format.space_before = Pt(1)
-                par.paragraph_format.space_after = Pt(4)
-                for run in par.runs:
-                    run.font.size = Pt(8.5)
-                    run.font.color.rgb = _rgb(MUTED)
-            elif text.startswith("[1] Candidate README"):
-                par.paragraph_format.space_before = Pt(4)
-                par.paragraph_format.space_after = Pt(1)
-                par.paragraph_format.line_spacing = 1.03
-                for run in par.runs:
-                    run.font.size = Pt(8.5)
-                    run.font.color.rgb = _rgb(MUTED)
-            elif text.startswith("AI use:"):
-                par.paragraph_format.space_before = Pt(2)
-                par.paragraph_format.space_after = Pt(2)
-                par.paragraph_format.line_spacing = 1.03
-                for run in par.runs:
-                    run.font.size = Pt(8.5)
-                    run.font.color.rgb = _rgb(MUTED)
-                    if run.text.strip() == "AI use:":
+                    run.font.name = FONT
+                    run.font.size = Pt(size)
+                    if r == 0:
                         run.bold = True
-            elif text.startswith("Fallback plan:"):
-                par.paragraph_format.space_before = Pt(6)
 
-    # proposal section headings use the "1  |  Title" style of the approved document
-    for par in doc.paragraphs:
-        if par.style.name == "Heading 1":
-            text = par.text.replace("\u00a0", " ").strip()
-            head, _, tail = text.partition("|")
-            if tail.strip():
-                new = f"{head.strip()}  |  {tail.strip()}"
-            else:
-                new = text
-            if par.runs:
-                par.runs[0].text = new
-                for run in par.runs[1:]:
-                    run.text = ""
-
-    # figure: fill the text column
-    if doc.inline_shapes:
-        shape = doc.inline_shapes[0]
-        target_w = Cm(usable * 0.985)
-        scale = target_w / shape.width
-        shape.width = int(shape.width * scale)
-        shape.height = int(shape.height * scale)
-        # centre the picture paragraph
-        for par in doc.paragraphs:
-            if par._p.findall(".//" + qn("w:drawing")):
-                par.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                par.paragraph_format.space_before = Pt(2)
-                par.paragraph_format.space_after = Pt(1)
-
-    # single table: header navy, first column bold navy, alternating rows
-    for table in doc.tables:
-        table.alignment = WD_TABLE_ALIGNMENT.CENTER
-        table_borders(table)
-        set_cell_margins(table)
-        fix_widths(table, [3.1, 13.4])
-        for cell in table.rows[0].cells:
-            shade_cell(cell, NAVY)
-            style_cell_text(cell, size=9.0, color="FFFFFF", bold=True)
-        for ri, row in enumerate(table.rows[1:], start=1):
-            for cell in row.cells:
-                if ri % 2 == 0:
-                    shade_cell(cell, ROWALT)
-            style_cell_text(row.cells[0], size=9.0, color=NAVY, bold=True)
-            style_cell_text(row.cells[1], size=9.0)
-
-
-# ------------------------------------------------------------------------- entry
 
 def style(tmp_docx: Path, out_docx: Path, *, kind: str) -> Path:
-    doc = Document(str(tmp_docx))
-    if kind == "TEMIX_Part1_Report":
-        style_report(doc)
-    elif kind == "TEMIX_Part1_Proposal":
-        style_proposal(doc)
-    else:
+    if kind not in LAYOUTS:
         raise ValueError(f"unknown document kind {kind}")
+    layout = LAYOUTS[kind]
+    doc = Document(str(tmp_docx))
+    usable = _page(doc, layout)
+    _styles(doc, layout)
+    _captions(doc)
+    if len(doc.tables) != len(layout["widths"]):
+        raise ValueError(f"{kind}: expected {len(layout['widths'])} tables, found {len(doc.tables)}")
+    for table, widths in zip(doc.tables, layout["widths"]):
+        _table(table, widths, layout["table_pt"])
+        following = table._tbl.getnext()
+        if following is not None and following.tag == qn("w:p"):
+            Paragraph(following, table._parent).paragraph_format.space_before = Pt(5)
+    # figures: keep the proportions, set the width used in the PDF
+    for shape in doc.inline_shapes:
+        share = 0.9 if kind == "TEMIX_Part1_Proposal" else 0.45
+        target = Cm(usable * share)
+        shape.height = int(shape.height * target / shape.width)
+        shape.width = int(target)
     cp = doc.core_properties
     cp.author = "Luong Minh Quan"
     cp.last_modified_by = "Luong Minh Quan"
-    cp.title = ("TEMIX Part 1 - Technical Report" if kind == "TEMIX_Part1_Report"
-                else "TEMIX Part 1 - Smart Port Connectivity Proposal")
+    cp.title = layout["title"]
     out_docx.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out_docx))
     return out_docx

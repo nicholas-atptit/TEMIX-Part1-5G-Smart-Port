@@ -95,8 +95,9 @@ check('proposal: all four references cited in body', cited_nums == {'1', '2', '3
 
 # 5. report has no uncited reference number: every [n] in body maps to the list
 rep_pt = pdf_text(SUB / 'TEMIX_Part1_Report.pdf')
-cited = set(re.findall(r'\[(\d)\]', rep_pt.split('References.')[0]))
-listed = set(re.findall(r'\[(\d)\]', rep_pt.split('References.')[1] if 'References.' in rep_pt else ''))
+body_text, _, ref_text = rep_pt.partition('\nReferences')
+cited = set(re.findall(r'\[(\d)\]', body_text))
+listed = set(re.findall(r'\[(\d)\]', ref_text))
 check('report: every body citation matches a listed reference', cited and cited <= listed,
       f'cited={sorted(cited)} listed={sorted(listed)}')
 
@@ -114,9 +115,9 @@ allt = '\n'.join(slides)
 for term in ('12 device', '99.86', '40.0', '99.98', '45.0', '182.3', '619.3', '0.300', '0.072', 'AI use'):
     check(f'slides mention: {term}', term in allt)
 check('slide titles in expected order',
-      all(k in slides[i] for i, k in enumerate(['5G SMART PORT', 'DATA AUDIT', 'FEASIBILITY',
-                                                 'RECOMMENDATIONS', 'METHOD', 'RESULTS',
-                                                 'ARCHITECTURE', 'PILOT PLAN'])))
+      all(has_term(slides[i], k) for i, k in enumerate(['5G smart port', 'Data audit', 'Feasibility',
+                                                         'Recommendations', 'Method', 'Results',
+                                                         'Architecture', 'Pilot plan'])))
 
 ok = sum(1 for _, b, _ in results if b)
 print(f'\n{ok}/{len(results)} submission checks passed')

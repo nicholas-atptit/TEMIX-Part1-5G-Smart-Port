@@ -1,28 +1,23 @@
 % TEMIX Part 1 technical report.
 % Single source for:
-%   TEMIX_Part1_Report.pdf   (pdflatex, 3 pages)
+%   TEMIX_Part1_Report.pdf   (pdflatex, at most 5 pages)
 %   TEMIX_Part1_Report.docx  (pandoc from this file)
-% Every number was computed by scripts/build_part1_report.py and is registered
-% to its source table in outputs/part1_report/facts.json.
+% Every number comes from the audited Task 1--3 outputs; see
+% scripts/build_part1_report.py and outputs/part1_report/facts.json.
 \documentclass[10pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=13mm,top=11mm,bottom=12mm]{geometry}
-\usepackage[table]{xcolor}
+\usepackage[margin=20mm,top=18mm,bottom=20mm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
-\usepackage{ragged2e}
-\usepackage{enumitem}
-\usepackage{tcolorbox}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=4pt]{caption}
 \usepackage{titlesec}
-\usepackage{fancyhdr}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
-\usepackage{lastpage}
-\usepackage{needspace}
-\hypersetup{pdftitle={TEMIX Part 1 - Technical Report},pdfauthor={Luong Minh Quan}}
 \usepackage{newunicodechar}
 \newunicodechar{≥}{\ensuremath{\geq}}
 \newunicodechar{≤}{\ensuremath{\leq}}
@@ -30,196 +25,204 @@
 \newunicodechar{−}{\ensuremath{-}}
 \newunicodechar{∼}{\ensuremath{\sim}}
 \newunicodechar{·}{\textperiodcentered}
-\newunicodechar{¹}{\textsuperscript{1}}
-\newunicodechar{²}{\textsuperscript{2}}
-\newunicodechar{…}{\ldots}
+\hypersetup{pdftitle={TEMIX Part 1 - Technical Report},pdfauthor={Luong Minh Quan}}
 
-\definecolor{navy}{HTML}{16324A}
-\definecolor{teal}{HTML}{16736B}
-\definecolor{muted}{HTML}{526575}
-\definecolor{rulegray}{HTML}{C3D0DA}
-\definecolor{passbg}{HTML}{D8EFDD}
-\definecolor{passfg}{HTML}{146B2E}
-\definecolor{amberbg}{HTML}{F7ECD2}
-\definecolor{amberfg}{HTML}{7D5A0A}
-\definecolor{failbg}{HTML}{F3DEDE}
-\definecolor{failfg}{HTML}{9D2B24}
-\definecolor{palebg}{HTML}{EEF4F8}
-\definecolor{rowalt}{HTML}{F6F9FB}
-
-% Compact, readable layout like the approved HTML/PDF report.
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt}{3pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
-\linespread{1.0}\selectfont
-\renewcommand{\arraystretch}{1.15}
-\setlength{\aboverulesep}{0pt}
-\setlength{\belowrulesep}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\textfloatsep}{8pt}
 
-\titleformat{\section}{\normalfont\bfseries\color{navy}\large}{}{0pt}{}[{\color{rulegray}\titlerule}]
-\titlespacing*{\section}{0pt}{8pt}{4pt}
-\titleformat{\subsection}{\normalfont\bfseries\color{teal}\fontsize{11}{13}\selectfont}{}{0pt}{}
-\titlespacing*{\subsection}{0pt}{6pt}{2pt}
-\newcommand{\subhead}[1]{\par\vspace{2.5pt}{\color{teal}\bfseries\fontsize{11}{13}\selectfont #1}\par\vspace{0.5pt}}
-
-
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\fancyfoot[C]{\footnotesize\color{muted}TEMIX Part 1 technical report}
-\fancyfoot[R]{\footnotesize\color{muted}\thepage\ of \pageref{LastPage}}
-\fancyfoot[L]{}
-
-\newcommand{\pfail}[1]{\textbf{\color{failfg}#1}}
-\newcommand{\ppass}[1]{\textbf{\color{passfg}#1}}
-\newcommand{\pcond}[1]{\textbf{\color{amberfg}#1}}
-
-\newtcolorbox{summarybox}{colback=palebg,colframe=navy,boxrule=0pt,
-  arc=0pt,left=5pt,right=5pt,top=3pt,bottom=3pt,boxsep=1pt,
-  leftrule=2.5pt,toprule=0pt,bottomrule=0pt,rightrule=0pt}
+\title{\Large\bfseries Is 5G Needed? Connectivity Feasibility and Early Warning of\\
+Uplink Degradation for Remote Port Machines\vspace{-4pt}}
+\author{Luong Minh Quan\\[1pt]\small Independent researcher, Hanoi, Vietnam\vspace{-6pt}}
+\date{\small 21 December 2026\vspace{-10pt}}
 
 \begin{document}
-\thispagestyle{fancy}
+\maketitle
 
-{\footnotesize\bfseries\color{teal}TEMIX · PART 1 · 5G CONNECTIVITY FEASIBILITY AND PREDICTIVE QoS}\par
-\vspace{2pt}
-{\LARGE\bfseries\color{navy}Is 5G needed? Connectivity feasibility and early warning for remote port machines}\par
-\vspace{3pt}
-{\normalsize\color{muted}Evidence from a synthetic 14-day campaign at a Vietnamese container terminal: Tasks 1--3}\par
-\vspace{4pt}
-{\normalsize\bfseries\color{navy}Luong Minh Quan}{\normalsize\color{muted}\ · Independent researcher, Hanoi, Vietnam · 21 December 2026}\par
-\vspace{2pt}
-{\color{navy}\rule{\linewidth}{1.2pt}}\par
-\vspace{2pt}
+\begin{abstract}
+\noindent We assess whether remote quay cranes, yard cranes and automated guided vehicles (AGVs) at a container terminal need 5G, using a synthetic 14-day measurement campaign covering LTE, 5G non-standalone (NSA), 5G standalone (SA) and private Wi-Fi 6. Two of twelve device--technology combinations met both observed service thresholds: Wi-Fi 6 for quay cranes and 5G SA for yard cranes. No technology met the AGV bound of 30 ms at the 99.99th percentile of round-trip time (RTT). The data are too sparse to verify any 99.9\% or 99.99\% guarantee, so the two passing options are candidates for a pilot, not evidence for a service-level agreement. For quay cranes on 5G SA, a logistic regression that predicts an uplink drop within 10 s reached an average precision of 0.300 on three held-out days, against 0.072 for a rule baseline. Its false-alarm rate is too high for automatic action.
+\end{abstract}
 
-\begin{summarybox}
-\textbf{\color{navy}Bottom line.} Two of twelve device--technology combinations met both observed service thresholds: private Wi-Fi 6 for quay cranes (99.864\% uplink availability, 40.0 ms P99.9) and 5G SA for yard cranes (99.979\%, 45.0 ms). No option met the AGV bound of 30 ms at P99.99; the best was 5G SA at 182.3 ms. The data are too thin to verify any 99.9\% or 99.99\% guarantee, so the two passing options are pilot candidates, not SLA evidence.
+\section{Introduction}
+Moving crane operators from cabins to a shore control room requires a sustained camera uplink (UL) and a bounded round-trip time for commands. The practical questions are which radio technology each type of machine needs, what the available measurements can and cannot establish, and whether degradation can be predicted early enough to be useful. This report makes three contributions:
+\begin{enumerate}
+\item a feasibility assessment of twelve device--technology cells, with estimands, sensitivity scenarios and comparison levels fixed before outcomes were compared;
+\item an explicit account of the conclusions that the campaign design does not support; and
+\item a leakage-controlled early-warning model, evaluated both per second and per degradation episode.
+\end{enumerate}
 
-\smallskip
-\textbf{\color{navy}Predictive QoS.} A logistic regression on 278 features from the previous 60 s reached an average precision of 0.300 on three held-out days, against 0.072 for a rule baseline. At the same 4.99\% false-positive rate, recall was 35.19\% versus 8.10\%. At its operating threshold the model detected 50 of 477 uplink-drop episodes, 29 of them a full 10 s ahead. It predicts drops below 30 Mbps only, because the campaign does not time-stamp link loss.
-\end{summarybox}
+\section{Data and design audit}
+The campaign covers 5--18 October 2026 (local time, UTC+7). Twelve probes (quay cranes C01--C04, yard cranes R01--R04, AGVs A01--A04) measured four technologies at 1 Hz, alongside 34 ship calls [1]. There are 329,524 measurement rows, 328,540 distinct session-seconds and 840 sessions: 538 completed, 35 aborted and 267 held out for Task 3. All 573 campaign sessions have measurements, but exposure is uneven across cells (12,600--83,640 s; 21--158 sessions), so pooled summaries can be dominated by the best-sampled technology. Table~1 lists the findings that affect the conclusions.
 
-\section{1.\ \ Campaign overview and data audit}
-The campaign covers 5--18 October 2026 (local, UTC+7): 12 probes (4 quay cranes C01--C04, 4 yard cranes R01--R04, 4 AGVs A01--A04) measured over four technology arms (LTE, 5G NSA, 5G SA, Wi-Fi 6) at 1 Hz, plus 34 ship calls [1]. There are 329,524 measurement rows, 328,540 distinct session-seconds and 840 sessions (538 completed, 35 aborted, 267 held out for Task 3). All 573 campaign sessions have measurements, but exposure is uneven across cells (12,600--83,640 s; 21--158 sessions), so pooled summaries can be dominated by the best-sampled arm.
-
-\subhead{Data and design findings that affect conclusions}
-\begin{center}\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.45cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{5.6cm}}
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Data and design findings, likely causes and treatment.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{7.2cm}@{}}
 \toprule
-\rowcolor{navy}\leavevmode\color{white}\textbf{Finding (evidence)} & \leavevmode\color{white}\textbf{Likely cause} & \leavevmode\color{white}\textbf{Treatment and effect on conclusions} \\
+\textbf{Finding (evidence)} & \textbf{Likely cause} & \textbf{Treatment and effect on conclusions} \\
 \midrule
-\textbf{Exact duplicates:} 984 extra identical rows; 0 conflicting keys & Repeated ingestion of identical lines & One representative per session-second in analysis; all raw rows retained. \\
-\rowcolor{rowalt}\textbf{Concurrent sessions on one device:} 7,538 rows, 34 sessions; same-technology payloads differ & Overlapping scheduling or generator overlap & Kept as distinct sessions; day-block resampling and inverse-multiplicity sensitivity; no independence assumed. \\
-\textbf{Yard-crane uplink scale:} 22,872 rows >500 Mbps, all on R03, all whole numbers (median 92,299) & Possible unit scaling (×1000) at source & Excluded from the strict UL denominator; strict vs as-recorded and scheduled-time bounds reported; no conversion invented. \\
-\rowcolor{rowalt}\textbf{Invalid one-way delay:} 24,827 negative OWD rows (one device) & Clock offset or encoding & OWD unused; independently valid RTT retained for tail analysis. \\
-\textbf{Zero uplink:} 1,609 rows, all Wi-Fi 6 & Genuine stall or source encoding & Retained as recorded UL; contributes to the Wi-Fi 6 UL shortfall. \\
-\rowcolor{rowalt}\textbf{Origin coordinates:} 1,325 rows at (0,0); 66,201 Wi-Fi rows labelled only ``AP'' & Placeholder position; aggregate AP label & Origin removed from spatial strata only; no per-AP or roaming attribution possible. \\
-\textbf{Link-loss terminations:} 35 aborted sessions, all quay cranes (26/158 on 5G SA); 15,260 nominal post-abort seconds unobserved & Link lost before the planned 600 s & Kept as failure evidence; observed denominator plus conservative scenario C; exact loss onset unknown. \\
-\rowcolor{rowalt}\textbf{Uneven coverage:} 43 of 224 technology × day × shift cells empty; only 5/18 fine contrasts supported & Observational scheduling, not a designed experiment & Comparisons classified; unsupported contrasts reported as insufficient evidence, not estimates. \\
+Exact duplicates: 984 extra identical rows; 0 conflicting keys & Repeated ingestion of identical lines & One representative per session-second in the analysis; all raw rows retained. \\
+Concurrent sessions on one device: 7,538 rows, 34 sessions; payloads of the same technology differ & Overlapping scheduling or generator overlap & Kept as distinct sessions; day-block resampling and inverse-multiplicity sensitivity; no independence assumed. \\
+Yard-crane uplink scale: 22,872 rows above 500 Mbps, all on R03, all whole numbers (median 92,299) & Possible unit scaling (×1000) at source & Excluded from the strict UL denominator; strict, as-recorded and scheduled-time bounds reported; no conversion invented. \\
+Invalid one-way delay (OWD): 24,827 negative rows on one device & Clock offset or encoding & OWD not used; the independently valid RTT is used for tail analysis. \\
+Zero uplink: 1,609 rows, all Wi-Fi 6 & Genuine stall or source encoding & Retained as recorded; contributes to the Wi-Fi 6 uplink shortfall. \\
+Origin coordinates: 1,325 rows at (0,0); 66,201 Wi-Fi rows labelled only ``AP'' & Placeholder position; aggregated access-point label & Origin removed from spatial strata only; no per-access-point or roaming attribution. \\
+Link-loss terminations: 35 aborted sessions, all quay cranes (26/158 on 5G SA); 15,260 nominal post-abort seconds unobserved & Link lost before the planned 600 s & Kept as failure evidence; observed denominator plus a conservative scenario C; exact loss onset unknown. \\
+Uneven coverage: 43 of 224 technology × day × shift cells empty; only 5 of 18 fine contrasts supported & Observational scheduling, not a designed experiment & Comparisons classified by support; unsupported contrasts reported as insufficient evidence. \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
-\subhead{Which comparisons are fair}
-Three comparison levels were fixed before looking at outcomes. \textbf{Level A} allows descriptive within-campaign summaries for all 18 device-type/pair combinations. \textbf{Level B} conditions on zone, six-hour shift and schedule-based ship exposure; 18/18 coarse contrasts are supportable. \textbf{Level C} additionally requires the same device, same local date and a 300 m along-quay band: 5 contrasts are conditionally comparable, 12 have insufficient support and 1 (yard-crane LTE vs Wi-Fi 6) are not comparable. Even supported contrasts describe retained exposure only: technology assignment was not randomised, sessions were not simultaneous, and network load was not measured. For example, the quay-crane LTE\,−\,5G SA uplink difference is −83.42 pp on coarse support and −85.61 pp on fine support --- different populations, and neither is a causal effect.
+\section{Connectivity feasibility}
+\subsection{Requirements and method}
+Each cell is judged against the supplied requirements (Table~2) [1]: the share of eligible observed seconds with uplink at or above the device floor (strict denominator, disputed R03 values excluded), and RTT at the required percentile by inverse empirical distribution function, without interpolation. ``Aborts'' are sessions terminated by link loss.
 
-\needspace{14\baselineskip}
-\section{2.\ \ Connectivity feasibility: the 12-cell matrix}
-Each cell is judged against the supplied requirement [1]: uplink at or above the per-device floor for the required share of eligible observed seconds (strict denominator; disputed R03 values excluded), and RTT at the required percentile by inverse empirical CDF (no interpolation). ``Aborts'' are sessions terminated by link loss. Estimands and sensitivity scenarios were fixed before comparison.
-
-\begin{center}\small
-\begin{tabular}{>{\centering\arraybackslash}p{2.0cm}>{\centering\arraybackslash}p{3.0cm}>{\centering\arraybackslash}p{3.0cm}>{\centering\arraybackslash}p{3.0cm}>{\centering\arraybackslash}p{3.0cm}}
+\begin{table}[ht]
+\centering\small
+\caption{Service requirements per device type.}
+\begin{tabular}{lcccc}
 \toprule
-\rowcolor{navy}\leavevmode\color{white}\textbf{Device} & \leavevmode\color{white}\textbf{LTE} & \leavevmode\color{white}\textbf{5G NSA} & \leavevmode\color{white}\textbf{5G SA} & \leavevmode\color{white}\textbf{Wi-Fi 6} \\
+\textbf{Device} & \textbf{UL floor} & \textbf{Share of time} & \textbf{RTT bound} & \textbf{RTT percentile} \\
 \midrule
-\cellcolor{navy}\leavevmode\color{white}\textbf{Quay crane} &
-\cellcolor{failbg}3.56\% UL\newline 209.3 ms P99.9\newline \pfail{Fails} &
-\cellcolor{failbg}13.96\% UL\newline 183.6 ms P99.9\newline \pfail{Fails} &
-\cellcolor{failbg}83.44\% UL\newline 60.4 ms P99.9\newline \pfail{Fails} &
-\cellcolor{passbg}99.86\% UL\newline 40.0 ms P99.9\newline \ppass{Meets¹} \\
-\rowcolor{rowalt}
-\cellcolor{navy}\leavevmode\color{white}\textbf{Yard crane} &
-\cellcolor{amberbg}91.39\% UL\newline 209.8 ms P99.9\newline \pcond{Fails²} &
-\cellcolor{amberbg}89.14\% UL\newline 140.6 ms P99.9\newline \pcond{Fails²} &
-\cellcolor{passbg}99.98\% UL\newline 45.0 ms P99.9\newline \ppass{Meets²} &
-\cellcolor{amberbg}99.69\% UL\newline 239.6 ms P99.9\newline \pcond{Fails²} \\
-\cellcolor{navy}\leavevmode\color{white}\textbf{AGV} &
-\cellcolor{failbg}99.97\% UL\newline 273.0 ms P99.99\newline \pfail{Fails} &
-\cellcolor{failbg}99.93\% UL\newline 263.1 ms P99.99\newline \pfail{Fails} &
-\cellcolor{failbg}100.00\% UL\newline 182.3 ms P99.99\newline \pfail{Fails} &
-\cellcolor{failbg}94.33\% UL\newline 619.3 ms P99.99\newline \pfail{Fails} \\
+Quay crane & ≥ 30 Mbps & 99\% & ≤ 50 ms & P99.9 \\
+Yard crane & ≥ 20 Mbps & 99\% & ≤ 50 ms & P99.9 \\
+AGV & ≥ 2 Mbps & 99.9\% & ≤ 30 ms & P99.99 \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
-{\footnotesize\color{muted}Requirement --- quay crane: UL ≥ 30 Mbps for 99\% of time, RTT ≤ 50 ms at P99.9; yard crane: ≥ 20 Mbps, 99\%, ≤ 50 ms at P99.9; AGV: ≥ 2 Mbps for 99.9\%, RTT ≤ 30 ms at P99.99. Cell shows observed UL availability, observed RTT at the required percentile, and verdict. ¹ Observed cohort only: tail assurance is insufficient in every cell (Section 2.2). ² Yard-crane UL magnitude unresolved on device R03; strict estimates shown, scheduled bounds 78.415--99.984\% for 5G SA.}\par
+Three comparison levels were fixed in advance. Level A gives descriptive within-campaign summaries for all 18 combinations of device type and technology pair. Level B conditions on zone, six-hour shift and schedule-based ship exposure; all 18 coarse contrasts are supportable. Level C additionally requires the same device, the same local date and a 300 m along-quay band: 5 contrasts are conditionally comparable, 12 have insufficient support and 1 (yard-crane LTE against Wi-Fi 6) is not comparable. Even supported contrasts describe retained exposure only, because technology assignment was not randomised, sessions were not simultaneous and network load was not measured. For example, the quay-crane LTE minus 5G SA uplink difference is −83.42 percentage points on coarse support and −85.61 on fine support. These refer to different populations, and neither is a causal effect.
 
-\subsection{2.1\ \ Where and when links degrade}
-Quay-crane 5G SA missed the 30 Mbps floor in 35.65\% of 34,897 seconds inside the schedule-based berth proxy and 2.83\% of 48,395 seconds outside it; RTT above 50 ms occurred in 1.3\% versus 0.05\%. The 06:00--11:59 local band had 24.38\% UL misses versus 2.06\% at 00:00--05:59. AGV 5G SA RTT above 30 ms was 27.63\% at 18:00--23:59 versus 0.07\% at 00:00--05:59. Yard-crane 5G SA exceeded 50 ms in 0.011\% of seconds within 250 m of the recorded macro (18,637 s) and 0.034\% at 250--500 m (11,838 s). These are associations with berth geometry, shift and distance; the campaign did not measure obstruction, stack height or offered load, so the mechanism remains a hypothesis for the pilot.
-
-\subsection{2.2\ \ How much confidence the tail evidence supports}
-At the required percentiles the nominal expected number of upper-tail observations is only 1.26--83.64 rows per cell; the AGV P99.99 cells expect 1.26--3.84. An iid zero-failure reference would need 2,995 independent opportunities for P99.9 and 29,956 for P99.99; the campaign has 21--158 sessions per cell, and within-session lag-1 RTT correlation is 0.0--0.39. Resampling cannot create rare events that were never observed, so no cell has sufficient statistical assurance. Sensitivity checks support the observed verdicts: all 35 aborts fall in the three quay-crane cellular cells; under conservative scenario C quay 5G SA UL falls to 73.616\% and the three cellular quay RTT quantiles become infinite (failure opportunities outnumber the admissible tail), while Wi-Fi 6 is unchanged. Leave-one-device/day/macro-out and weighting leave RTT classifications unchanged; one UL variant flips (yard Wi-Fi 6, equal-session weighting 79.811\%).
-
-\needspace{14\baselineskip}
-\subsection{2.3\ \ Recommendations per device type}
-\begin{center}\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{5.9cm}}
+\subsection{Results}
+\begin{table}[ht]
+\centering\small
+\caption{Observed uplink availability, observed RTT at the required percentile and verdict for the twelve cells.}
+\begin{tabular}{lcccc}
 \toprule
-\rowcolor{navy}\leavevmode\color{white}\textbf{Device · recommendation} & \leavevmode\color{white}\textbf{Supporting evidence} & \leavevmode\color{white}\textbf{Required changes and assumptions} \\
+\textbf{Device} & \textbf{LTE} & \textbf{5G NSA} & \textbf{5G SA} & \textbf{Wi-Fi 6} \\
 \midrule
-\textbf{Quay crane.} Pilot private Wi-Fi 6 on the measured crane corridor, with an independent local safe pause [5]. & Wi-Fi 6: 99.864\% UL, 40.0 ms P99.9, 0/27 aborts (>30 Mbps at 99\%, P99.9 ≤ 50 ms). & Instrument AP identity and roaming; test interference, concurrent camera load, redundant coverage, and fail-safe handoff at berth extremes. 5G SA secondary only after failover tests. \\
-\rowcolor{rowalt}\textbf{Yard crane.} Conditional 5G SA pilot while disputed uplink values and scheduled exposure are re-measured. & 5G SA: 99.979\% strict UL, 45.0 ms P99.9; scheduled UL bounds 78.415--99.984\%. & Recalibrate UL units across stack geometries; confirm operator coverage/QoS; test handovers and cell-edge coverage; Wi-Fi 6 missed RTT (239.6 ms). \\
-\textbf{AGV.} Keep time-critical control on-board [6]; use wireless for supervised traffic and telemetry. & All four miss 30 ms P99.99: 182.3 ms (5G SA), 263.1 (NSA), 273.0 (LTE), 619.3 (Wi-Fi 6). Wi-Fi 6 also misses UL (94.33\%). & Route trials with added cells, private 5G SA and edge breakout [4]; verify P99.99 and fail-safe with independent route traversals and verified failover. \\
+Quay crane & 3.56\% UL & 13.96\% UL & 83.44\% UL & 99.86\% UL \\
+(P99.9) & 209.3 ms & 183.6 ms & 60.4 ms & 40.0 ms \\
+ & Fails & Fails & Fails & \textbf{Meets} \\
+\addlinespace
+Yard crane & 91.39\% UL & 89.14\% UL & 99.98\% UL & 99.69\% UL \\
+(P99.9) & 209.8 ms & 140.6 ms & 45.0 ms & 239.6 ms \\
+ & Fails* & Fails* & \textbf{Meets*} & Fails* \\
+\addlinespace
+AGV & 99.97\% UL & 99.93\% UL & 100.00\% UL & 94.33\% UL \\
+(P99.99) & 273.0 ms & 263.1 ms & 182.3 ms & 619.3 ms \\
+ & Fails & Fails & Fails & Fails \\
 \bottomrule
 \end{tabular}
-\end{center}
+\par\smallskip\footnotesize{}*Yard-crane uplink magnitude is unresolved on device R03. Strict estimates are shown; for 5G SA the scheduled-time bounds are 78.415--99.984\%.
+\end{table}
 
-\needspace{8\baselineskip}
-\section{3.\ \ Predictive QoS: predicting a drop within 10 seconds}
-\textbf{Target.} The task resembles the analytics function standardised for the 5G core [3], here applied as an application-level score. For each query on a quay crane on 5G SA with a healthy link (UL ≥ 40 Mbps throughout the last 10 s) and 60 s of 1 Hz history, predict P(UL < 30 Mbps at any second in t+1… t+10 s, or the link is lost). Only the first part is observable: the campaign records link loss as a session abort with no onset time. In all 35 aborted sessions the last recorded UL sample was below 30 Mbps (maximum 3.6 Mbps), so the supervised label is the observable UL-degradation proxy; loss-only probability is unidentified and reported as such.
+Quay-crane 5G SA missed the 30 Mbps floor in 35.65\% of 34,897 seconds inside the schedule-based berth proxy and in 2.83\% of 48,395 seconds outside it; RTT above 50 ms occurred in 1.3\% and 0.05\% of seconds respectively. The 06:00--11:59 band had 24.38\% uplink misses against 2.06\% at 00:00--05:59. AGV 5G SA RTT exceeded 30 ms in 27.63\% of seconds at 18:00--23:59 against 0.07\% at 00:00--05:59. Yard-crane 5G SA exceeded 50 ms in 0.011\% of seconds within 250 m of the recorded macro site (18,637 s) and in 0.034\% at 250--500 m (11,838 s). These are associations with berth position, shift and distance. Obstruction, stack height and offered load were not measured, so the mechanism remains a hypothesis for the pilot.
 
-\textbf{Cohort and features.} From 83,640 eligible 5G SA quay-crane seconds, 74,628 have a complete 60 s history and 42,921 are healthy anchors: 2,314 positive anchors (316 episodes), 39,945 negative and 662 unresolved (incomplete future). Each anchor carries 278 features in five groups --- UL/DL level (76), UL/DL change (49), radio quality SINR/RSRP (72), latency and packet loss (72), and location/serving context (9) --- all computed from trailing windows that end at the anchor.
+\subsection{Sensitivity and statistical assurance}
+At the required percentiles the expected number of upper-tail observations is only 1.26--83.64 rows per cell, and 1.26--3.84 in the AGV P99.99 cells. An independent zero-failure reference would need 2,995 independent opportunities for P99.9 and 29,956 for P99.99. The campaign has 21--158 sessions per cell, with within-session lag-1 RTT correlation of 0.0--0.39. Resampling cannot create rare events that were never observed, so no cell has sufficient statistical assurance.
 
-\textbf{Leakage control.} (i) Features use only rows at or before the anchor; a real-data perturbation test overwrote all future rows and confirmed identical features. (ii) Daily blocks are chronological and whole sessions keep one role: fit 5--9 Oct (20,390 labels), calibration 10 Oct, operating day 11 Oct for threshold selection, temporal evaluation 12--14 Oct (14,407 labelled anchors: 790 positive, 5.48\% prevalence). (iii) The 267 held-out sessions (3,455 queries) were quarantined with a device-time embargo and opened only after the model, calibrator and threshold were locked. (iv) Median imputation and scaling were fitted on training rows only. Model families compared under the same folds: prevalence (M0), three-feature engineering rules (M1), L2 logistic regression (M2, plus a balanced variant), LightGBM (M3) and XGBoost (M4).
+The observed verdicts are nevertheless stable. All 35 aborts fall in the three quay-crane cellular cells. Under conservative scenario C, quay 5G SA uplink availability falls to 73.616\% and the three cellular quay RTT quantiles become infinite, because failure opportunities outnumber the admissible tail; Wi-Fi 6 is unchanged. Leaving out one device, day or macro site, and reweighting, leave the RTT classifications unchanged. One uplink variant changes a verdict: yard-crane Wi-Fi 6 under equal-session weighting gives 79.811\%.
 
-\needspace{14\baselineskip}
-\subsection{3.1\ \ Model comparison on the temporal evaluation block}
-\begin{center}\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.9cm}>{\centering\arraybackslash}p{1.9cm}>{\centering\arraybackslash}p{1.7cm}>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{2.1cm}>{\centering\arraybackslash}p{2.6cm}}
+\subsection{Recommendations}
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Recommendation per device type, supporting evidence and conditions.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.8cm}@{}}
 \toprule
-\rowcolor{navy}\leavevmode\color{white}\textbf{Model} & \leavevmode\color{white}\textbf{Forward-fold AP} & \leavevmode\color{white}\textbf{Temporal AP} & \leavevmode\color{white}\textbf{Brier} & \leavevmode\color{white}\textbf{Recall at ∼5\% FPR} & \leavevmode\color{white}\textbf{Locked threshold recall / FPR} \\
+\textbf{Recommendation} & \textbf{Supporting evidence} & \textbf{Required changes and assumptions} \\
+\midrule
+\textbf{Quay crane.} Pilot private Wi-Fi 6 on the measured crane corridor, with an independent local safe pause [5]. & Wi-Fi 6: 99.864\% UL, 40.0 ms P99.9, 0/27 aborts. & Record access-point identity and roaming; test interference, concurrent camera load, redundant coverage and fail-safe handover at berth extremes. 5G SA as secondary path only after failover tests. \\
+\textbf{Yard crane.} Conditional 5G SA pilot while the disputed uplink values and scheduled exposure are re-measured. & 5G SA: 99.979\% strict UL, 45.0 ms P99.9; scheduled UL bounds 78.415--99.984\%. & Recalibrate uplink units across stack geometries; confirm operator coverage; test handovers and cell-edge coverage. Wi-Fi 6 missed the RTT bound (239.6 ms). \\
+\textbf{AGV.} Keep time-critical control on board [6]; use wireless for supervised traffic and telemetry. & All four miss 30 ms at P99.99: 182.3 ms (5G SA), 263.1 (NSA), 273.0 (LTE), 619.3 (Wi-Fi 6). Wi-Fi 6 also misses UL (94.33\%). & Route trials with added cells, private 5G SA and local breakout [4]; verify P99.99 and fail-safe behaviour with independent route traversals. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Predictive quality of service}
+\subsection{Target}
+The task resembles the analytics function standardised for the 5G core [3], here applied as an application-level score on quay cranes using 5G SA. Let $u_t$ be the uplink rate at second $t$. A second is eligible when the link has been healthy for 10 s and 60 s of 1 Hz history exist. For eligible seconds the label is
+\[
+y_t = \mathbf{1}\Bigl[\min_{1 \le k \le 10} u_{t+k} < 30\ \text{Mbps}\Bigr],
+\qquad \text{given}\quad \min_{0 \le k \le 9} u_{t-k} \ge 40\ \text{Mbps}.
+\]
+The intended target also includes loss of the link, but the campaign records link loss only as a session abort without an onset time. In all 35 aborted sessions the last recorded uplink sample was below 30 Mbps (maximum 3.6 Mbps). The supervised label is therefore the observable uplink-degradation proxy, and the probability of link loss alone is not identified.
+
+\subsection{Cohort, features and leakage control}
+Of 83,640 quay-crane 5G SA seconds, 74,628 have a complete 60 s history and 42,921 are healthy anchors: 2,314 positive (316 episodes), 39,945 negative and 662 unresolved because the future window is incomplete. Each anchor has 278 features in five groups, all computed from trailing windows ending at the anchor: uplink and downlink level (76), their change (49), radio quality, SINR and RSRP (72), latency and packet loss (72), and location and serving context (9).
+
+Four controls limit leakage. (i) Features use only rows at or before the anchor; overwriting all future rows with perturbed values left the features identical. (ii) Days are split chronologically and whole sessions keep one role: fit 5--9 October (20,390 labels), calibration 10 October, threshold selection 11 October, temporal evaluation 12--14 October (14,407 labelled anchors, 790 positive, prevalence 5.48\%). (iii) The 267 held-out sessions (3,455 queries) were quarantined with a device-time embargo and opened only after the model, calibrator and threshold were locked. (iv) Median imputation and scaling were fitted on training rows only. The model families were prevalence (M0), three-feature engineering rules (M1), L2 logistic regression (M2, and a class-weighted variant M2w), LightGBM (M3) and XGBoost (M4).
+
+\subsection{Model comparison}
+\begin{table}[ht]
+\centering\small
+\caption{Model comparison. AP is average precision (area under the precision--recall curve); a constant predictor scores the positive rate, 5.48\%. Fold AP: forward selection folds; Test AP and Brier score: 12--14 October. M2 was locked before evaluation.}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Model} & \textbf{Fold AP} & \textbf{Test AP} & \textbf{Brier} & \textbf{Recall, ∼5\% FPR} & \textbf{Locked recall / FPR} \\
 \midrule
 M0 Constant prevalence & 0.053 & 0.055 & 0.0519 & 0.0\% & 0.00\% / 0.00\% \\
-\rowcolor{rowalt}M1 Engineering rules (3 features) & 0.070 & 0.072 & 0.0524 & 8.1\% & 7.34\% / 4.08\% \\
-\rowcolor{palebg}\textbf{M2 Logistic regression (278)} & \textbf{0.529} & \textbf{0.300} & \textbf{0.0460} & \textbf{35.2\%} & \textbf{37.72\% / 6.10\%} \\
-\rowcolor{rowalt}M2w Logistic, balanced & 0.424 & 0.256 & 0.0465 & 32.8\% & 36.33\% / 7.04\% \\
-M3 LightGBM (278) & 0.375 & 0.321 & 0.0442 & 36.5\% & 32.41\% / 2.77\% \\
-\rowcolor{rowalt}M4 XGBoost (278) & 0.398 & 0.352 & 0.0428 & 38.1\% & 33.54\% / 2.46\% \\
+M1 Engineering rules & 0.070 & 0.072 & 0.0524 & 8.1\% & 7.34\% / 4.08\% \\
+\textbf{M2 Logistic regression} & \textbf{0.529} & \textbf{0.300} & \textbf{0.0460} & \textbf{35.2\%} & \textbf{37.72\% / 6.10\%} \\
+M2w Logistic, weighted & 0.424 & 0.256 & 0.0465 & 32.8\% & 36.33\% / 7.04\% \\
+M3 LightGBM & 0.375 & 0.321 & 0.0442 & 36.5\% & 32.41\% / 2.77\% \\
+M4 XGBoost & 0.398 & 0.352 & 0.0428 & 38.1\% & 33.54\% / 2.46\% \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
-{\footnotesize\color{muted}AP is average precision, the summary of the precision--recall curve (PR-AUC); a constant predictor scores the positive rate (5.48\%). ``Recall at ∼5\% FPR'' uses the retrospective cutoff that spends the 5\% false-positive budget exactly (ties kept whole). The locked threshold was chosen on the earlier operating day at a 5\% target and applied unchanged to the three evaluation days. M2 (locked) is shaded.}\par
+``Recall at ∼5\% FPR'' uses the retrospective cutoff that spends the 5\% false-positive budget exactly, keeping ties together. The locked threshold was chosen on 11 October at a 5\% target and applied unchanged to the three evaluation days. At the same 4.99\% false-positive rate, M2 recalls 35.19\% of positive seconds and the rules 8.10\%.
 
-The logistic regression was locked before evaluation: it led on the forward selection folds (AP 0.529, against 0.375 for LightGBM and 0.398 for XGBoost) and passed the pre-set preference for the simpler model. That choice is kept although the tree models scored higher on the later three-day block (0.321 and 0.352 versus 0.300). A later 300-trial hyperparameter search gave no gain on the operating day and was not adopted.
+The logistic regression was locked before evaluation because it led on the forward selection folds (AP 0.529, against 0.375 for LightGBM and 0.398 for XGBoost) and met the pre-set preference for the simpler model. The tree models scored higher on the later three-day block (0.321 and 0.352 against 0.300). The choice was not changed after seeing this, since doing so would turn the evaluation block into a selection set. A later 300-trial hyperparameter search gave no gain on the operating day and was not adopted.
 
-\subsection{3.2\ \ Early-warning performance and drivers}
-Of the 477 uplink-drop episodes with an observed onset, 133 had an eligible (healthy) second in the preceding 10 s. Crediting each second to one episode only leaves 103 with a warning opportunity, 81 of them exactly 10 s before onset. The model detected 50 episodes (10.48\% of all; 48.54\% of those with an opportunity) and warned a full 10 s ahead for 29 (6.08\% of all; 35.8\% of those 81). It missed the other 53 opportunities. The remaining episodes had either no eligible second (344) or only one credited to an earlier onset (30). False alarms were 830 one-second alarms in 253 clusters over 4.0 session-hours, or 63.2 clusters per hour. A 10 s lead on timestamps leaves no measured margin for sensing, scoring, transmission or crane reaction.
+\subsection{Early-warning performance, drivers and calibration}
+Of the 477 uplink-drop episodes with an observed onset, 133 had an eligible second in the preceding 10 s. Crediting each second to one episode only leaves 103 episodes with a warning opportunity, 81 of them exactly 10 s before onset. The model detected 50 episodes (10.48\% of all, 48.54\% of those with an opportunity) and warned a full 10 s ahead for 29 (6.08\% of all, 35.8\% of those 81). It missed the other 53 opportunities. The remaining episodes had either no eligible second (344) or only a second credited to an earlier onset (30). False alarms were 830 one-second alarms in 253 clusters over 4.0 session-hours, or 63.2 clusters per hour. A 10 s lead measured on timestamps leaves no demonstrated margin for sensing, scoring, transmission or crane reaction.
 
-\textbf{Drivers.} The largest standardised coefficients are, over the last 60 s, mean and median packet loss, the 10th percentile of uplink rate, median RTT and the trend in packet loss. When feature groups are permuted within sessions, AP falls most for radio quality (SINR/RSRP, 0.205) and uplink/downlink level (0.134), then rate change (0.083) and latency/loss (0.058); location context adds nothing. Windows of 1--20 s alone reach only AP 0.057, while 30--60 s windows reach 0.324, so sustained degradation carries most of the signal. The scores are not calibrated: in the highest probability bin the mean prediction is 0.86 against an observed 0.74, and in the lowest bin 0.004 against 0.023. Use the score to rank and threshold, not as a probability. The submission file has one valid prediction for each of the 3,455 queries.
+The largest standardised coefficients are, over the last 60 s, mean and median packet loss, the 10th percentile of uplink rate, median RTT and the trend in packet loss. When feature groups are permuted within sessions, AP falls most for radio quality (0.205) and uplink/downlink level (0.134), then rate change (0.083) and latency and loss (0.058); location context adds nothing. Windows of 1--20 s alone reach an AP of only 0.057, while 30--60 s windows reach 0.324, so sustained degradation carries most of the signal.
 
-\needspace{8\baselineskip}
-\section{4.\ \ Assumptions, limitations and reproducibility}
-\textbf{Assumptions.} All data are synthetic. Service thresholds are those in \texttt{requirements.csv} [1] rather than the generic IMT-2020 minima [2]; timestamps in measurements, sessions and queries are local UTC+7 and ship calls UTC; one-second grid; a session marked aborted is a link-loss event; UL values above the 500 Mbps audit screen are unresolved in unit; a query is healthy at 40 Mbps over 10 s; no network slicing, QoS guarantee or operator SLA is assumed.
+The scores are not calibrated (Figure~1): in the highest bin the mean prediction is 0.86 against an observed fraction of 0.74, and in the lowest bin 0.004 against 0.023. The score should be used to rank and threshold, not read as a probability. The submission file contains one valid prediction for each of the 3,455 queries.
 
-\textbf{Limitations.} Tail targets cannot be verified from this exposure; link-loss timing is absent; the campaign is observational with unequal support (12 devices, 9 usable evaluation days, 3 Task 3 evaluation days); yard-crane uplink scale is unresolved; ship exposure is a schedule proxy; Wi-Fi AP identity is aggregated; the model applies only to 5G SA quay cranes and its probability calibration and alarm burden are not suitable for automatic action.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.45\linewidth]{../../outputs/part1_slides/report_reliability.png}
+\caption{Reliability of the locked model's raw scores on the temporal evaluation block (12--14 October).}
+\end{figure}
 
-\textbf{Reproduction.} One command rebuilds all Task 1--3 tables, figures and the prediction CSV from the sealed archive in a pinned Python 3.13.5 environment (24 packages): \texttt{.\textbackslash.venv-task3\textbackslash Scripts\textbackslash python.exe -B scripts/reproduce.py -{}-all}. 41 tests pass; two clean builds are byte-identical for tables, figures and predictions; the prediction CSV SHA-256 is \texttt{4e263826720f24fb…}.
+\section{Assumptions and limitations}
+\textbf{Assumptions.} All data are synthetic. Service thresholds are those in \texttt{requirements.csv} [1], not the generic IMT-2020 minimum requirements [2]. Timestamps in measurements, sessions and queries are local (UTC+7) and ship calls are UTC, on a one-second grid. A session marked aborted is a link-loss event. Uplink values above the 500 Mbps audit screen have an unresolved unit. A query is healthy when uplink is at least 40 Mbps over 10 s. No network slicing, quality-of-service guarantee or operator service-level agreement is assumed.
 
-\vspace{4pt}
-{\footnotesize\color{muted}
-\textbf{References.} [1] Candidate package, \textit{Part 1 README\_CANDIDATE.md}, \textit{PRIMER.md} and requirements.csv (supplied assessment materials, 2026). [2] ITU-R, \textit{Minimum requirements related to technical performance for IMT-2020 radio interface(s)}, Report M.2410-0, 2017. [3] 3GPP, \textit{TS 23.288 --- Architecture enhancements for 5G System to support network data analytics services} (NWDAF), Release 18. [4] ETSI, \textit{GS MEC 003 --- Multi-access Edge Computing: Framework and Reference Architecture}, V4.1.1, 2025. [5] ISO 13849-1:2023, \textit{Safety of machinery --- Safety-related parts of control systems --- Part 1: General principles for design}. [6] ISO 3691-4:2023, \textit{Industrial trucks --- Safety requirements and verification --- Part 4: Driverless industrial trucks and their systems}.
-\par\vspace{2pt}
-\textbf{AI use.} OpenAI Codex and Hermes Agent (DeepSeek) assisted with code implementation, debugging, refactoring and documentation. Anthropic Claude Code assisted with the final consistency audit, language editing and layout. The author directed the problem formulation, methods, experimental design, analysis and conclusions, reviewed and tested the AI-assisted work, and takes full responsibility for it. The committed test suite re-derived the reported results from the audited outputs.
+\textbf{Limitations.} Tail targets cannot be verified from this exposure, and link-loss timing is absent. The campaign is observational with unequal support: 12 devices, 9 usable evaluation days and 3 Task 3 evaluation days. The yard-crane uplink scale is unresolved, ship exposure is a schedule proxy and Wi-Fi access-point identity is aggregated. The model applies only to quay cranes on 5G SA, and its calibration and alarm burden do not permit automatic action.
 
-}
+\section{Reproducibility}
+One command rebuilds all Task 1--3 tables, figures and the prediction CSV from the sealed archive in a pinned Python 3.13.5 environment (24 packages):
+
+\texttt{.\textbackslash.venv-task3\textbackslash Scripts\textbackslash python.exe -B scripts/reproduce.py -{}-all}
+
+The 41 tests pass, two clean builds are byte-identical for tables, figures and predictions, and the SHA-256 of the prediction CSV begins \texttt{4e263826720f24fb}.
+
+\section*{References}
+\begingroup\small
+[1] TEMIX candidate package: \textit{Part 1 README\_CANDIDATE.md}, \textit{PRIMER.md} and \textit{requirements.csv} (supplied assessment materials, 2026).
+
+[2] ITU-R, \textit{Minimum requirements related to technical performance for IMT-2020 radio interface(s)}, Report M.2410-0, 2017.
+
+[3] 3GPP, TS 23.288, \textit{Architecture enhancements for 5G System to support network data analytics services}, Release 18.
+
+[4] ETSI, GS MEC 003, \textit{Multi-access Edge Computing (MEC); Framework and Reference Architecture}, V4.1.1, 2025.
+
+[5] ISO 13849-1:2023, \textit{Safety of machinery: Safety-related parts of control systems, Part 1: General principles for design}.
+
+[6] ISO 3691-4:2023, \textit{Industrial trucks: Safety requirements and verification, Part 4: Driverless industrial trucks and their systems}.
+\par\endgroup
+
+\section*{AI use}
+\begingroup\small
+OpenAI Codex and Hermes Agent (DeepSeek) assisted with code implementation, debugging, refactoring and documentation. Anthropic Claude Code assisted with the consistency audit, language revision, figure preparation and document layout. The author directed the problem formulation, methods, experimental design, analysis and conclusions, reviewed and tested the AI-assisted work, and takes full responsibility for it. The committed test suite re-derives the reported results from the audited outputs.
+\par\endgroup
+
 \end{document}

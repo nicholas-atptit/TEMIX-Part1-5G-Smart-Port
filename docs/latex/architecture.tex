@@ -1,0 +1,44 @@
+% Proposed pilot architecture (figure shared by the proposal and the slides).
+% scripts/build_latex_docs.py renders this file to docs/assets/proposal_architecture.png.
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\renewcommand{\familydefault}{\sfdefault}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  box/.style={draw, line width=0.4pt, align=left, text width=42mm, minimum height=10.5mm, inner sep=2mm},
+  link/.style={<->, line width=0.5pt},
+  head/.style={anchor=west, font=\footnotesize\bfseries, inner sep=0pt},
+]
+  \node[box] (q)  at (0,0)     {\textbf{Quay cranes}\\Local interlocks, safe pause};
+  \node[box] (y)  at (0,-1.4)  {\textbf{Yard cranes}\\Local safe hold, handback};
+  \node[box] (a)  at (0,-2.8)  {\textbf{AGVs}\\Onboard control, safety stop};
+
+  \node[box] (qr) at (5.6,0)    {\textbf{Private Wi-Fi 6 (primary)}\\Separate 5G SA secondary};
+  \node[box] (yr) at (5.6,-1.4) {\textbf{5G SA (conditional pilot)}\\Validate coverage, handover};
+  \node[box] (ar) at (5.6,-2.8) {\textbf{5G SA route trial}\\Private 5G or second path};
+
+  \node[draw, line width=0.4pt, align=left, text width=46mm, minimum height=38.5mm, inner sep=2mm]
+    (g) at (11.4,-1.4) {\textbf{Segmented OT gateway, edge node}\\[2pt]
+      Operator consoles, camera video\\
+      Fleet dispatch, route coordination\\
+      UL, RTT, loss and handover logs\\[3pt]
+      \rule{\linewidth}{0.3pt}\\[2pt]
+      Quay 5G SA telemetry only:\\
+      locked model, shadow log};
+
+  \foreach \m/\r in {q/qr, y/yr, a/ar} {
+    \draw[link] (\m.east) -- (\r.west);
+    \draw[link] (\r.east) -- (\r.east -| g.west);
+  }
+
+  \node[head] at ([yshift=3.5mm]q.north west)  {Machine and local safety};
+  \node[head] at ([yshift=3.5mm]qr.north west) {Wireless path to test};
+  \node[head] at ([yshift=3.5mm]q.north -| g.west) {Shared on-site systems};
+\end{tikzpicture}
+\end{document}

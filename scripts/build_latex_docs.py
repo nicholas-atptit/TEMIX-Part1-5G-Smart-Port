@@ -7,8 +7,8 @@ Single source of truth is docs/latex/*.tex:
                               PowerPoint render of the same 8-slide narrative)
 
 PDF is compiled by pdflatex; DOCX is converted from the SAME .tex by pandoc and
-then styled with python-docx (pandoc's LaTeX reader cannot express custom
-column types, coloured cells or page furniture).
+then styled with python-docx (pandoc does not carry the page layout or the
+caption numbers).
 
 Usage (from repository root):
     python scripts/build_latex_docs.py            # build all
@@ -83,7 +83,7 @@ def build_docx_from_tex(tex: Path, docx_out: Path) -> None:
     tmp = docx_out.with_name(docx_out.stem + ".pandoc.tmp.docx")
     tmp_tex.write_text(_pandoc_safe_tex(tex.read_text(encoding="utf-8")), encoding="utf-8")
     try:
-        run(["pandoc", tmp_tex.name, "-o", str(tmp)], cwd=TEX_DIR)
+        run(["pandoc", tmp_tex.name, "--number-sections", "-o", str(tmp)], cwd=TEX_DIR)
     finally:
         tmp_tex.unlink(missing_ok=True)
     import style_docx  # local module next to this script

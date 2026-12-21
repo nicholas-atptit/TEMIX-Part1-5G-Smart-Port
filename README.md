@@ -75,7 +75,7 @@ slides at most 8.
 
 | File | What it is | Limit check |
 |---|---|---|
-| [`TEMIX_Part1_Report.pdf`](submission/TEMIX_Part1_Report.pdf) | Tasks 1–3 + feasibility table, compiled from LaTeX | **4 pages** (limit 5) |
+| [`TEMIX_Part1_Report.pdf`](submission/TEMIX_Part1_Report.pdf) | Tasks 1–3 + feasibility table, compiled from LaTeX | **5 pages** (limit 5) |
 | [`TEMIX_Part1_Report.docx`](submission/TEMIX_Part1_Report.docx) | Same content, editable | - |
 | [`TEMIX_Part1_Proposal.pdf`](submission/TEMIX_Part1_Proposal.pdf) | Task 4 two-page proposal | **2 pages** |
 | [`TEMIX_Part1_Proposal.docx`](submission/TEMIX_Part1_Proposal.docx) | Same content, editable | - |
@@ -92,8 +92,10 @@ SHA-256  4e263826720f24fbeec6d2a7d8b5d3ce395d1fd59be68f33ccaa34ba6a116f39
 ```
 
 The LaTeX sources are in `docs/latex/` (`TEMIX_Part1_Report.tex`,
-`TEMIX_Part1_Proposal.tex`, `TEMIX_Part1_Slides.tex`) with the one required
-figure in `docs/assets/proposal_architecture.png`.
+`TEMIX_Part1_Proposal.tex`, `TEMIX_Part1_Slides.tex`). The architecture figure
+`docs/assets/proposal_architecture.png` is drawn from `docs/latex/architecture.tex`;
+the charts in `outputs/part1_slides/` are drawn by `scripts/build_part1_slides.py`
+from the committed Task 2 and Task 3 tables.
 
 ---
 
@@ -398,8 +400,8 @@ Optional document rebuild (requires pdflatex, pandoc, python-docx,
 python-pptx; Chrome/Edge for the HTML report preview):
 
 ```
+python -B scripts/build_part1_slides.py    # charts and PPTX (the report uses one chart)
 python -B scripts/build_latex_docs.py report proposal slides
-python -B scripts/build_part1_slides.py
 python -B scripts/build_part1_report.py
 ```
 
@@ -463,7 +465,8 @@ used as received. The report cites the following sources:
 
 OpenAI Codex and Hermes Agent (DeepSeek) assisted with code implementation,
 debugging, refactoring and documentation. Anthropic Claude Code assisted with
-the final consistency audit, language editing and layout.
+the consistency audit, language revision, figure preparation and document
+layout.
 
 The author directed the problem formulation, methods, experimental design,
 analysis and conclusions, reviewed and tested the AI-assisted work, and takes
@@ -471,7 +474,7 @@ full responsibility for it.
 
 Tools and verification: OpenAI Codex (analysis code and report drafting),
 Hermes Agent / DeepSeek (reproduction runner, repository packaging, document
-and slide preparation) and Claude Code (final audit of the report, proposal and
-slides). The reported results were checked against the audited outputs by the
+and slide preparation) and Claude Code (consistency audit, rewriting for
+concision, figures and layout of the report, proposal and slides). The reported results were checked against the audited outputs by the
 committed verification suite (`scripts/verify_task3.py`,
 `scripts/verify_submission.py`, 41 automated tests).
