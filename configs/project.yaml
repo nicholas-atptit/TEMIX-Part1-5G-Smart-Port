@@ -1,0 +1,30 @@
+project: TEMIX
+source:
+  archive: Candidate_Package.zip
+  archive_sha256: c57fa7762d14fa5eb26ec8067b4759f950c5844cf649f7bae8b3b6fb8b176396
+  extracted_root: source/Candidate_Package
+  part_1: source/Candidate_Package/Part1_5G_Smart_Port
+  requirements_file: source/Candidate_Package/Part1_5G_Smart_Port/requirements.csv
+  preserve_originals: true
+  synthetic_per_package: true
+time:
+  documented_local_utc_offset: '+07:00'
+  internal_join_timezone: UTC
+pqos:
+  device_type: quay_crane
+  technology: NR_SA
+  history_seconds: 60
+  healthy_history_seconds: 10
+  healthy_ul_min_mbps: 40
+  horizon_seconds: 10
+  drop_ul_below_mbps: 30
+  link_loss_is_event: true
+  operational_warning_seconds: 10
+  fixed_false_alarm_rate: null
+  prediction_filename: pqos_predictions.csv
+  prediction_columns: [query_id, p_drop]
+submission:
+  part_1_report_max_pages: 5
+  proposal_pages: 2
+  part_1_max_slides: 8
+  part_2_max_slides: 14

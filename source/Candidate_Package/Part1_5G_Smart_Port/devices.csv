@@ -1,0 +1,13 @@
+device_id,device_type,use_case
+C01,quay_crane,remote crane operation (4x camera uplink + control)
+C02,quay_crane,remote crane operation (4x camera uplink + control)
+C03,quay_crane,remote crane operation (4x camera uplink + control)
+C04,quay_crane,remote crane operation (4x camera uplink + control)
+R01,yard_crane,remote RTG operation (2x camera uplink + control)
+R02,yard_crane,remote RTG operation (2x camera uplink + control)
+R03,yard_crane,remote RTG operation (2x camera uplink + control)
+R04,yard_crane,remote RTG operation (2x camera uplink + control)
+A01,agv,AGV telemetry + safety stop
+A02,agv,AGV telemetry + safety stop
+A03,agv,AGV telemetry + safety stop
+A04,agv,AGV telemetry + safety stop

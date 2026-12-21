@@ -1,0 +1,18 @@
+check,fold,earlier,later,overlapping_session_ids,temporal_footprint_overlap,latest_prior_label_end_utc,earliest_later_history_utc,status
+session_and_device_time_footprint,forward_4,fit,validation,0.0,False,2026-10-07 14:28:26+00:00,2026-10-08 00:38:49+00:00,PASS
+session_and_device_time_footprint,forward_5,fit,validation,0.0,False,2026-10-08 11:56:18+00:00,2026-10-08 17:53:25+00:00,PASS
+session_and_device_time_footprint,deployment_development,fit,calibration,0.0,False,2026-10-09 14:06:52+00:00,2026-10-09 17:24:24+00:00,PASS
+session_and_device_time_footprint,deployment_development,fit,operating,0.0,False,2026-10-09 14:06:52+00:00,2026-10-10 17:09:26+00:00,PASS
+session_and_device_time_footprint,deployment_development,fit,temporal_evaluation,0.0,False,2026-10-09 14:06:52+00:00,2026-10-11 19:34:55+00:00,PASS
+session_and_device_time_footprint,deployment_development,calibration,operating,0.0,False,2026-10-10 15:38:03+00:00,2026-10-10 17:09:26+00:00,PASS
+session_and_device_time_footprint,deployment_development,calibration,temporal_evaluation,0.0,False,2026-10-10 15:38:03+00:00,2026-10-11 19:34:55+00:00,PASS
+session_and_device_time_footprint,deployment_development,operating,temporal_evaluation,0.0,False,2026-10-11 14:47:42+00:00,2026-10-11 19:34:55+00:00,PASS
+session_and_device_time_footprint,tree_rounds_before_4,fit,early_stop,0.0,False,2026-10-06 14:04:42+00:00,2026-10-06 18:17:31+00:00,PASS
+session_and_device_time_footprint,tree_rounds_before_5,fit,early_stop,0.0,False,2026-10-07 14:28:26+00:00,2026-10-08 00:38:49+00:00,PASS
+session_and_device_time_footprint,tree_rounds_before_6,fit,early_stop,0.0,False,2026-10-08 11:56:18+00:00,2026-10-08 17:53:25+00:00,PASS
+real_future_perturbation,,,,,,,,PASS
+label_reconciliation_with_eda_and_list_slice,,,,,,,,PASS
+no_forbidden_predictor_columns,,,,,,,,PASS
+official_inputs_opened_after_serialized_selection_lock,,,,,,,,PASS
+serialized_and_in_memory_inference_agree,,,,,,,,PASS
+independent_tie_aware_average_precision,,,,,,,,PASS

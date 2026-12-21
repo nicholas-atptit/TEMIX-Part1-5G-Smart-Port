@@ -1,0 +1,279 @@
+feature,group,source,lookback_seconds,formula,availability,missing_handling
+ul_now,F1,ul_mbps,1,latest observed value,at or before query cutoff,train median; all-missing columns kept
+ul_lag_1,F1,ul_mbps,2,value at t-1s,at or before query cutoff,train median; all-missing columns kept
+ul_lag_5,F1,ul_mbps,6,value at t-5s,at or before query cutoff,train median; all-missing columns kept
+ul_lag_10,F1,ul_mbps,11,value at t-10s,at or before query cutoff,train median; all-missing columns kept
+ul_lag_20,F1,ul_mbps,21,value at t-20s,at or before query cutoff,train median; all-missing columns kept
+ul_lag_30,F1,ul_mbps,31,value at t-30s,at or before query cutoff,train median; all-missing columns kept
+ul_lag_59,F1,ul_mbps,60,value at t-59s,at or before query cutoff,train median; all-missing columns kept
+ul_mean_5,F1,ul_mbps,5,trailing mean over 5s including t,at or before query cutoff,train median; all-missing columns kept
+ul_median_5,F1,ul_mbps,5,trailing median over 5s including t,at or before query cutoff,train median; all-missing columns kept
+ul_min_5,F1,ul_mbps,5,trailing min over 5s including t,at or before query cutoff,train median; all-missing columns kept
+ul_max_5,F1,ul_mbps,5,trailing max over 5s including t,at or before query cutoff,train median; all-missing columns kept
+ul_p10_5,F1,ul_mbps,5,trailing percentile 10,at or before query cutoff,train median; all-missing columns kept
+ul_p90_5,F1,ul_mbps,5,trailing percentile 90,at or before query cutoff,train median; all-missing columns kept
+ul_slope_5,F2,ul_mbps,5,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+ul_std_5,F2,ul_mbps,5,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+ul_range_5,F2,ul_mbps,5,max minus min,at or before query cutoff,train median; all-missing columns kept
+ul_delta_5,F2,ul_mbps,5,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+ul_mean_10,F1,ul_mbps,10,trailing mean over 10s including t,at or before query cutoff,train median; all-missing columns kept
+ul_median_10,F1,ul_mbps,10,trailing median over 10s including t,at or before query cutoff,train median; all-missing columns kept
+ul_min_10,F1,ul_mbps,10,trailing min over 10s including t,at or before query cutoff,train median; all-missing columns kept
+ul_max_10,F1,ul_mbps,10,trailing max over 10s including t,at or before query cutoff,train median; all-missing columns kept
+ul_p10_10,F1,ul_mbps,10,trailing percentile 10,at or before query cutoff,train median; all-missing columns kept
+ul_p90_10,F1,ul_mbps,10,trailing percentile 90,at or before query cutoff,train median; all-missing columns kept
+ul_slope_10,F2,ul_mbps,10,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+ul_std_10,F2,ul_mbps,10,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+ul_range_10,F2,ul_mbps,10,max minus min,at or before query cutoff,train median; all-missing columns kept
+ul_delta_10,F2,ul_mbps,10,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+ul_mean_20,F1,ul_mbps,20,trailing mean over 20s including t,at or before query cutoff,train median; all-missing columns kept
+ul_median_20,F1,ul_mbps,20,trailing median over 20s including t,at or before query cutoff,train median; all-missing columns kept
+ul_min_20,F1,ul_mbps,20,trailing min over 20s including t,at or before query cutoff,train median; all-missing columns kept
+ul_max_20,F1,ul_mbps,20,trailing max over 20s including t,at or before query cutoff,train median; all-missing columns kept
+ul_p10_20,F1,ul_mbps,20,trailing percentile 10,at or before query cutoff,train median; all-missing columns kept
+ul_p90_20,F1,ul_mbps,20,trailing percentile 90,at or before query cutoff,train median; all-missing columns kept
+ul_slope_20,F2,ul_mbps,20,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+ul_std_20,F2,ul_mbps,20,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+ul_range_20,F2,ul_mbps,20,max minus min,at or before query cutoff,train median; all-missing columns kept
+ul_delta_20,F2,ul_mbps,20,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+ul_mean_30,F1,ul_mbps,30,trailing mean over 30s including t,at or before query cutoff,train median; all-missing columns kept
+ul_median_30,F1,ul_mbps,30,trailing median over 30s including t,at or before query cutoff,train median; all-missing columns kept
+ul_min_30,F1,ul_mbps,30,trailing min over 30s including t,at or before query cutoff,train median; all-missing columns kept
+ul_max_30,F1,ul_mbps,30,trailing max over 30s including t,at or before query cutoff,train median; all-missing columns kept
+ul_p10_30,F1,ul_mbps,30,trailing percentile 10,at or before query cutoff,train median; all-missing columns kept
+ul_p90_30,F1,ul_mbps,30,trailing percentile 90,at or before query cutoff,train median; all-missing columns kept
+ul_slope_30,F2,ul_mbps,30,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+ul_std_30,F2,ul_mbps,30,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+ul_range_30,F2,ul_mbps,30,max minus min,at or before query cutoff,train median; all-missing columns kept
+ul_delta_30,F2,ul_mbps,30,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+ul_mean_60,F1,ul_mbps,60,trailing mean over 60s including t,at or before query cutoff,train median; all-missing columns kept
+ul_median_60,F1,ul_mbps,60,trailing median over 60s including t,at or before query cutoff,train median; all-missing columns kept
+ul_min_60,F1,ul_mbps,60,trailing min over 60s including t,at or before query cutoff,train median; all-missing columns kept
+ul_max_60,F1,ul_mbps,60,trailing max over 60s including t,at or before query cutoff,train median; all-missing columns kept
+ul_p10_60,F1,ul_mbps,60,trailing percentile 10,at or before query cutoff,train median; all-missing columns kept
+ul_p90_60,F1,ul_mbps,60,trailing percentile 90,at or before query cutoff,train median; all-missing columns kept
+ul_slope_60,F2,ul_mbps,60,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+ul_std_60,F2,ul_mbps,60,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+ul_range_60,F2,ul_mbps,60,max minus min,at or before query cutoff,train median; all-missing columns kept
+ul_delta_60,F2,ul_mbps,60,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+ul_first_diff,F2,ul_mbps,2,value at t minus value at t-1,at or before query cutoff,train median; all-missing columns kept
+ul_mean_5_minus_20,F2,ul_mbps,20,short mean minus long mean,at or before query cutoff,train median; all-missing columns kept
+ul_mean_10_minus_60,F2,ul_mbps,60,short mean minus long mean,at or before query cutoff,train median; all-missing columns kept
+ul_declining_run_10,F2,ul_mbps,10,consecutive observed declines ending at t,at or before query cutoff,missing comparison ends the run
+dl_now,F1,dl_mbps,1,latest observed value,at or before query cutoff,train median; all-missing columns kept
+dl_lag_1,F1,dl_mbps,2,value at t-1s,at or before query cutoff,train median; all-missing columns kept
+dl_lag_5,F1,dl_mbps,6,value at t-5s,at or before query cutoff,train median; all-missing columns kept
+dl_lag_10,F1,dl_mbps,11,value at t-10s,at or before query cutoff,train median; all-missing columns kept
+dl_lag_20,F1,dl_mbps,21,value at t-20s,at or before query cutoff,train median; all-missing columns kept
+dl_lag_30,F1,dl_mbps,31,value at t-30s,at or before query cutoff,train median; all-missing columns kept
+dl_lag_59,F1,dl_mbps,60,value at t-59s,at or before query cutoff,train median; all-missing columns kept
+dl_mean_5,F1,dl_mbps,5,trailing mean over 5s including t,at or before query cutoff,train median; all-missing columns kept
+dl_median_5,F1,dl_mbps,5,trailing median over 5s including t,at or before query cutoff,train median; all-missing columns kept
+dl_min_5,F1,dl_mbps,5,trailing min over 5s including t,at or before query cutoff,train median; all-missing columns kept
+dl_max_5,F1,dl_mbps,5,trailing max over 5s including t,at or before query cutoff,train median; all-missing columns kept
+dl_p10_5,F1,dl_mbps,5,trailing percentile 10,at or before query cutoff,train median; all-missing columns kept
+dl_p90_5,F1,dl_mbps,5,trailing percentile 90,at or before query cutoff,train median; all-missing columns kept
+dl_slope_5,F2,dl_mbps,5,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+dl_std_5,F2,dl_mbps,5,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+dl_range_5,F2,dl_mbps,5,max minus min,at or before query cutoff,train median; all-missing columns kept
+dl_delta_5,F2,dl_mbps,5,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+dl_mean_10,F1,dl_mbps,10,trailing mean over 10s including t,at or before query cutoff,train median; all-missing columns kept
+dl_median_10,F1,dl_mbps,10,trailing median over 10s including t,at or before query cutoff,train median; all-missing columns kept
+dl_min_10,F1,dl_mbps,10,trailing min over 10s including t,at or before query cutoff,train median; all-missing columns kept
+dl_max_10,F1,dl_mbps,10,trailing max over 10s including t,at or before query cutoff,train median; all-missing columns kept
+dl_p10_10,F1,dl_mbps,10,trailing percentile 10,at or before query cutoff,train median; all-missing columns kept
+dl_p90_10,F1,dl_mbps,10,trailing percentile 90,at or before query cutoff,train median; all-missing columns kept
+dl_slope_10,F2,dl_mbps,10,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+dl_std_10,F2,dl_mbps,10,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+dl_range_10,F2,dl_mbps,10,max minus min,at or before query cutoff,train median; all-missing columns kept
+dl_delta_10,F2,dl_mbps,10,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+dl_mean_20,F1,dl_mbps,20,trailing mean over 20s including t,at or before query cutoff,train median; all-missing columns kept
+dl_median_20,F1,dl_mbps,20,trailing median over 20s including t,at or before query cutoff,train median; all-missing columns kept
+dl_min_20,F1,dl_mbps,20,trailing min over 20s including t,at or before query cutoff,train median; all-missing columns kept
+dl_max_20,F1,dl_mbps,20,trailing max over 20s including t,at or before query cutoff,train median; all-missing columns kept
+dl_p10_20,F1,dl_mbps,20,trailing percentile 10,at or before query cutoff,train median; all-missing columns kept
+dl_p90_20,F1,dl_mbps,20,trailing percentile 90,at or before query cutoff,train median; all-missing columns kept
+dl_slope_20,F2,dl_mbps,20,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+dl_std_20,F2,dl_mbps,20,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+dl_range_20,F2,dl_mbps,20,max minus min,at or before query cutoff,train median; all-missing columns kept
+dl_delta_20,F2,dl_mbps,20,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+dl_mean_30,F1,dl_mbps,30,trailing mean over 30s including t,at or before query cutoff,train median; all-missing columns kept
+dl_median_30,F1,dl_mbps,30,trailing median over 30s including t,at or before query cutoff,train median; all-missing columns kept
+dl_min_30,F1,dl_mbps,30,trailing min over 30s including t,at or before query cutoff,train median; all-missing columns kept
+dl_max_30,F1,dl_mbps,30,trailing max over 30s including t,at or before query cutoff,train median; all-missing columns kept
+dl_p10_30,F1,dl_mbps,30,trailing percentile 10,at or before query cutoff,train median; all-missing columns kept
+dl_p90_30,F1,dl_mbps,30,trailing percentile 90,at or before query cutoff,train median; all-missing columns kept
+dl_slope_30,F2,dl_mbps,30,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+dl_std_30,F2,dl_mbps,30,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+dl_range_30,F2,dl_mbps,30,max minus min,at or before query cutoff,train median; all-missing columns kept
+dl_delta_30,F2,dl_mbps,30,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+dl_mean_60,F1,dl_mbps,60,trailing mean over 60s including t,at or before query cutoff,train median; all-missing columns kept
+dl_median_60,F1,dl_mbps,60,trailing median over 60s including t,at or before query cutoff,train median; all-missing columns kept
+dl_min_60,F1,dl_mbps,60,trailing min over 60s including t,at or before query cutoff,train median; all-missing columns kept
+dl_max_60,F1,dl_mbps,60,trailing max over 60s including t,at or before query cutoff,train median; all-missing columns kept
+dl_p10_60,F1,dl_mbps,60,trailing percentile 10,at or before query cutoff,train median; all-missing columns kept
+dl_p90_60,F1,dl_mbps,60,trailing percentile 90,at or before query cutoff,train median; all-missing columns kept
+dl_slope_60,F2,dl_mbps,60,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+dl_std_60,F2,dl_mbps,60,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+dl_range_60,F2,dl_mbps,60,max minus min,at or before query cutoff,train median; all-missing columns kept
+dl_delta_60,F2,dl_mbps,60,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+dl_first_diff,F2,dl_mbps,2,value at t minus value at t-1,at or before query cutoff,train median; all-missing columns kept
+dl_mean_5_minus_20,F2,dl_mbps,20,short mean minus long mean,at or before query cutoff,train median; all-missing columns kept
+dl_mean_10_minus_60,F2,dl_mbps,60,short mean minus long mean,at or before query cutoff,train median; all-missing columns kept
+dl_declining_run_10,F2,dl_mbps,10,consecutive observed declines ending at t,at or before query cutoff,missing comparison ends the run
+sinr_now,F3,sinr_db,1,latest observed value,at or before query cutoff,train median; all-missing columns kept
+sinr_mean_5,F3,sinr_db,5,trailing mean over 5s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_median_5,F3,sinr_db,5,trailing median over 5s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_min_5,F3,sinr_db,5,trailing min over 5s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_slope_5,F3,sinr_db,5,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+sinr_std_5,F3,sinr_db,5,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+sinr_range_5,F3,sinr_db,5,max minus min,at or before query cutoff,train median; all-missing columns kept
+sinr_delta_5,F3,sinr_db,5,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+sinr_mean_10,F3,sinr_db,10,trailing mean over 10s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_median_10,F3,sinr_db,10,trailing median over 10s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_min_10,F3,sinr_db,10,trailing min over 10s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_slope_10,F3,sinr_db,10,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+sinr_std_10,F3,sinr_db,10,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+sinr_range_10,F3,sinr_db,10,max minus min,at or before query cutoff,train median; all-missing columns kept
+sinr_delta_10,F3,sinr_db,10,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+sinr_mean_20,F3,sinr_db,20,trailing mean over 20s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_median_20,F3,sinr_db,20,trailing median over 20s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_min_20,F3,sinr_db,20,trailing min over 20s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_slope_20,F3,sinr_db,20,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+sinr_std_20,F3,sinr_db,20,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+sinr_range_20,F3,sinr_db,20,max minus min,at or before query cutoff,train median; all-missing columns kept
+sinr_delta_20,F3,sinr_db,20,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+sinr_mean_30,F3,sinr_db,30,trailing mean over 30s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_median_30,F3,sinr_db,30,trailing median over 30s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_min_30,F3,sinr_db,30,trailing min over 30s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_slope_30,F3,sinr_db,30,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+sinr_std_30,F3,sinr_db,30,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+sinr_range_30,F3,sinr_db,30,max minus min,at or before query cutoff,train median; all-missing columns kept
+sinr_delta_30,F3,sinr_db,30,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+sinr_mean_60,F3,sinr_db,60,trailing mean over 60s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_median_60,F3,sinr_db,60,trailing median over 60s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_min_60,F3,sinr_db,60,trailing min over 60s including t,at or before query cutoff,train median; all-missing columns kept
+sinr_slope_60,F3,sinr_db,60,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+sinr_std_60,F3,sinr_db,60,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+sinr_range_60,F3,sinr_db,60,max minus min,at or before query cutoff,train median; all-missing columns kept
+sinr_delta_60,F3,sinr_db,60,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+rsrp_now,F3,rsrp_dbm,1,latest observed value,at or before query cutoff,train median; all-missing columns kept
+rsrp_mean_5,F3,rsrp_dbm,5,trailing mean over 5s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_median_5,F3,rsrp_dbm,5,trailing median over 5s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_min_5,F3,rsrp_dbm,5,trailing min over 5s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_slope_5,F3,rsrp_dbm,5,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+rsrp_std_5,F3,rsrp_dbm,5,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+rsrp_range_5,F3,rsrp_dbm,5,max minus min,at or before query cutoff,train median; all-missing columns kept
+rsrp_delta_5,F3,rsrp_dbm,5,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+rsrp_mean_10,F3,rsrp_dbm,10,trailing mean over 10s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_median_10,F3,rsrp_dbm,10,trailing median over 10s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_min_10,F3,rsrp_dbm,10,trailing min over 10s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_slope_10,F3,rsrp_dbm,10,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+rsrp_std_10,F3,rsrp_dbm,10,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+rsrp_range_10,F3,rsrp_dbm,10,max minus min,at or before query cutoff,train median; all-missing columns kept
+rsrp_delta_10,F3,rsrp_dbm,10,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+rsrp_mean_20,F3,rsrp_dbm,20,trailing mean over 20s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_median_20,F3,rsrp_dbm,20,trailing median over 20s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_min_20,F3,rsrp_dbm,20,trailing min over 20s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_slope_20,F3,rsrp_dbm,20,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+rsrp_std_20,F3,rsrp_dbm,20,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+rsrp_range_20,F3,rsrp_dbm,20,max minus min,at or before query cutoff,train median; all-missing columns kept
+rsrp_delta_20,F3,rsrp_dbm,20,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+rsrp_mean_30,F3,rsrp_dbm,30,trailing mean over 30s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_median_30,F3,rsrp_dbm,30,trailing median over 30s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_min_30,F3,rsrp_dbm,30,trailing min over 30s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_slope_30,F3,rsrp_dbm,30,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+rsrp_std_30,F3,rsrp_dbm,30,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+rsrp_range_30,F3,rsrp_dbm,30,max minus min,at or before query cutoff,train median; all-missing columns kept
+rsrp_delta_30,F3,rsrp_dbm,30,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+rsrp_mean_60,F3,rsrp_dbm,60,trailing mean over 60s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_median_60,F3,rsrp_dbm,60,trailing median over 60s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_min_60,F3,rsrp_dbm,60,trailing min over 60s including t,at or before query cutoff,train median; all-missing columns kept
+rsrp_slope_60,F3,rsrp_dbm,60,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+rsrp_std_60,F3,rsrp_dbm,60,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+rsrp_range_60,F3,rsrp_dbm,60,max minus min,at or before query cutoff,train median; all-missing columns kept
+rsrp_delta_60,F3,rsrp_dbm,60,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+rtt_now,F4,rtt_ms,1,latest observed value,at or before query cutoff,train median; all-missing columns kept
+rtt_mean_5,F4,rtt_ms,5,trailing mean over 5s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_median_5,F4,rtt_ms,5,trailing median over 5s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_min_5,F4,rtt_ms,5,trailing min over 5s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_slope_5,F4,rtt_ms,5,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+rtt_std_5,F4,rtt_ms,5,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+rtt_range_5,F4,rtt_ms,5,max minus min,at or before query cutoff,train median; all-missing columns kept
+rtt_delta_5,F4,rtt_ms,5,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+rtt_mean_10,F4,rtt_ms,10,trailing mean over 10s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_median_10,F4,rtt_ms,10,trailing median over 10s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_min_10,F4,rtt_ms,10,trailing min over 10s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_slope_10,F4,rtt_ms,10,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+rtt_std_10,F4,rtt_ms,10,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+rtt_range_10,F4,rtt_ms,10,max minus min,at or before query cutoff,train median; all-missing columns kept
+rtt_delta_10,F4,rtt_ms,10,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+rtt_mean_20,F4,rtt_ms,20,trailing mean over 20s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_median_20,F4,rtt_ms,20,trailing median over 20s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_min_20,F4,rtt_ms,20,trailing min over 20s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_slope_20,F4,rtt_ms,20,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+rtt_std_20,F4,rtt_ms,20,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+rtt_range_20,F4,rtt_ms,20,max minus min,at or before query cutoff,train median; all-missing columns kept
+rtt_delta_20,F4,rtt_ms,20,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+rtt_mean_30,F4,rtt_ms,30,trailing mean over 30s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_median_30,F4,rtt_ms,30,trailing median over 30s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_min_30,F4,rtt_ms,30,trailing min over 30s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_slope_30,F4,rtt_ms,30,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+rtt_std_30,F4,rtt_ms,30,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+rtt_range_30,F4,rtt_ms,30,max minus min,at or before query cutoff,train median; all-missing columns kept
+rtt_delta_30,F4,rtt_ms,30,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+rtt_mean_60,F4,rtt_ms,60,trailing mean over 60s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_median_60,F4,rtt_ms,60,trailing median over 60s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_min_60,F4,rtt_ms,60,trailing min over 60s including t,at or before query cutoff,train median; all-missing columns kept
+rtt_slope_60,F4,rtt_ms,60,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+rtt_std_60,F4,rtt_ms,60,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+rtt_range_60,F4,rtt_ms,60,max minus min,at or before query cutoff,train median; all-missing columns kept
+rtt_delta_60,F4,rtt_ms,60,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+loss_now,F4,pkt_loss_pct,1,latest observed value,at or before query cutoff,train median; all-missing columns kept
+loss_mean_5,F4,pkt_loss_pct,5,trailing mean over 5s including t,at or before query cutoff,train median; all-missing columns kept
+loss_median_5,F4,pkt_loss_pct,5,trailing median over 5s including t,at or before query cutoff,train median; all-missing columns kept
+loss_min_5,F4,pkt_loss_pct,5,trailing min over 5s including t,at or before query cutoff,train median; all-missing columns kept
+loss_slope_5,F4,pkt_loss_pct,5,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+loss_std_5,F4,pkt_loss_pct,5,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+loss_range_5,F4,pkt_loss_pct,5,max minus min,at or before query cutoff,train median; all-missing columns kept
+loss_delta_5,F4,pkt_loss_pct,5,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+loss_mean_10,F4,pkt_loss_pct,10,trailing mean over 10s including t,at or before query cutoff,train median; all-missing columns kept
+loss_median_10,F4,pkt_loss_pct,10,trailing median over 10s including t,at or before query cutoff,train median; all-missing columns kept
+loss_min_10,F4,pkt_loss_pct,10,trailing min over 10s including t,at or before query cutoff,train median; all-missing columns kept
+loss_slope_10,F4,pkt_loss_pct,10,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+loss_std_10,F4,pkt_loss_pct,10,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+loss_range_10,F4,pkt_loss_pct,10,max minus min,at or before query cutoff,train median; all-missing columns kept
+loss_delta_10,F4,pkt_loss_pct,10,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+loss_mean_20,F4,pkt_loss_pct,20,trailing mean over 20s including t,at or before query cutoff,train median; all-missing columns kept
+loss_median_20,F4,pkt_loss_pct,20,trailing median over 20s including t,at or before query cutoff,train median; all-missing columns kept
+loss_min_20,F4,pkt_loss_pct,20,trailing min over 20s including t,at or before query cutoff,train median; all-missing columns kept
+loss_slope_20,F4,pkt_loss_pct,20,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+loss_std_20,F4,pkt_loss_pct,20,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+loss_range_20,F4,pkt_loss_pct,20,max minus min,at or before query cutoff,train median; all-missing columns kept
+loss_delta_20,F4,pkt_loss_pct,20,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+loss_mean_30,F4,pkt_loss_pct,30,trailing mean over 30s including t,at or before query cutoff,train median; all-missing columns kept
+loss_median_30,F4,pkt_loss_pct,30,trailing median over 30s including t,at or before query cutoff,train median; all-missing columns kept
+loss_min_30,F4,pkt_loss_pct,30,trailing min over 30s including t,at or before query cutoff,train median; all-missing columns kept
+loss_slope_30,F4,pkt_loss_pct,30,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+loss_std_30,F4,pkt_loss_pct,30,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+loss_range_30,F4,pkt_loss_pct,30,max minus min,at or before query cutoff,train median; all-missing columns kept
+loss_delta_30,F4,pkt_loss_pct,30,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+loss_mean_60,F4,pkt_loss_pct,60,trailing mean over 60s including t,at or before query cutoff,train median; all-missing columns kept
+loss_median_60,F4,pkt_loss_pct,60,trailing median over 60s including t,at or before query cutoff,train median; all-missing columns kept
+loss_min_60,F4,pkt_loss_pct,60,trailing min over 60s including t,at or before query cutoff,train median; all-missing columns kept
+loss_slope_60,F4,pkt_loss_pct,60,least-squares slope per second,at or before query cutoff,train median; all-missing columns kept
+loss_std_60,F4,pkt_loss_pct,60,population standard deviation,at or before query cutoff,train median; all-missing columns kept
+loss_range_60,F4,pkt_loss_pct,60,max minus min,at or before query cutoff,train median; all-missing columns kept
+loss_delta_60,F4,pkt_loss_pct,60,latest minus oldest,at or before query cutoff,train median; all-missing columns kept
+ul_margin_30,F1,ul_mbps,1,current UL minus 30 Mbps,at or before query cutoff,train median; all-missing columns kept
+ul_margin_40,F1,ul_mbps,1,current UL minus 40 Mbps,at or before query cutoff,train median; all-missing columns kept
+ul_falling_5,F2,ul_mbps,5,indicator of a negative 5-second slope,at or before query cutoff,train median; all-missing columns kept
+x_m,F5,x_m,1,current reported coordinate; origin suspect,at or before query cutoff,train median; all-missing columns kept
+y_m,F5,y_m,1,current reported coordinate; origin suspect,at or before query cutoff,train median; all-missing columns kept
+serving_site_distance_m,F5,"x_m,y_m,serving,sites.csv",1,horizontal Euclidean distance to recorded serving macro,at or before query cutoff,train median; all-missing columns kept
+serving_changes_5,F5,serving,5,count of observed adjacent serving-ID changes,at or before query cutoff,unknown comparison ignored
+serving_changes_10,F5,serving,10,count of observed adjacent serving-ID changes,at or before query cutoff,unknown comparison ignored
+serving_changes_60,F5,serving,60,count of observed adjacent serving-ID changes,at or before query cutoff,unknown comparison ignored
+serving_change_age_capped_59,F5,serving,60,"seconds since last observed change within history, 59 if none",at or before query cutoff,train median; all-missing columns kept
+local_time_sin,F5,measurement timestamp,1,sine of time-of-day angle in UTC+7,at or before query cutoff,train median; all-missing columns kept
+local_time_cos,F5,measurement timestamp,1,cosine of time-of-day angle in UTC+7,at or before query cutoff,train median; all-missing columns kept

@@ -1,0 +1,1424 @@
+[
+ {
+  "key": "meas_rows",
+  "value": 329524,
+  "source": "data/audited/audited_measurements.parquet",
+  "field": "rows"
+ },
+ {
+  "key": "distinct_session_seconds",
+  "value": 328540,
+  "source": "outputs/task1/session_integrity.csv",
+  "field": "observed_sample_seconds"
+ },
+ {
+  "key": "devices",
+  "value": 12,
+  "source": "outputs/task1/data_inventory.csv",
+  "field": "distinct_entities"
+ },
+ {
+  "key": "technologies",
+  "value": 4,
+  "source": "outputs/task1/campaign_coverage.csv",
+  "field": "tech"
+ },
+ {
+  "key": "sessions_total",
+  "value": 840,
+  "source": "data/audited/audited_sessions.parquet",
+  "field": "rows"
+ },
+ {
+  "key": "sessions_completed",
+  "value": 538,
+  "source": "data/audited/audited_sessions.parquet",
+  "field": "status"
+ },
+ {
+  "key": "sessions_aborted",
+  "value": 35,
+  "source": "data/audited/audited_sessions.parquet",
+  "field": "status"
+ },
+ {
+  "key": "sessions_heldout",
+  "value": 267,
+  "source": "data/audited/audited_sessions.parquet",
+  "field": "status"
+ },
+ {
+  "key": "campaign_sessions",
+  "value": 573,
+  "source": "data/audited/audited_sessions.parquet",
+  "field": "status"
+ },
+ {
+  "key": "exact_duplicate_extra",
+  "value": 984,
+  "source": "outputs/task1/data_issue_register.csv",
+  "field": "T1-01 affected_row_count"
+ },
+ {
+  "key": "negative_owd",
+  "value": 24827,
+  "source": "outputs/task1/data_issue_register.csv",
+  "field": "T1-02 affected_row_count"
+ },
+ {
+  "key": "ul_suspect_rows",
+  "value": 22872,
+  "source": "outputs/task1/data_issue_register.csv",
+  "field": "T1-03 affected_row_count"
+ },
+ {
+  "key": "origin_rows",
+  "value": 1325,
+  "source": "outputs/task1/data_issue_register.csv",
+  "field": "T1-04 affected_row_count"
+ },
+ {
+  "key": "wifi_rows",
+  "value": 66201,
+  "source": "outputs/task1/data_issue_register.csv",
+  "field": "T1-06 affected_row_count"
+ },
+ {
+  "key": "zero_ul",
+  "value": 1609,
+  "source": "outputs/task1/data_issue_register.csv",
+  "field": "T1-08 affected_row_count"
+ },
+ {
+  "key": "coincident_rows",
+  "value": 7538,
+  "source": "outputs/task1/data_issue_register.csv",
+  "field": "T1-10 affected_row_count"
+ },
+ {
+  "key": "coincident_sessions",
+  "value": 34,
+  "source": "outputs/task1/data_issue_register.csv",
+  "field": "T1-10 affected_session_count"
+ },
+ {
+  "key": "post_abort_nominal",
+  "value": 15260,
+  "source": "outputs/task1/session_integrity.csv",
+  "field": "post_abort_unobserved_nominal_seconds"
+ },
+ {
+  "key": "heldout_queries",
+  "value": 3455,
+  "source": "deliverables/pqos_predictions.csv",
+  "field": "rows"
+ },
+ {
+  "key": "queries_sessions",
+  "value": 249,
+  "source": "outputs/task1/data_issue_register.csv",
+  "field": "T1-15"
+ },
+ {
+  "key": "fine_total",
+  "value": 18,
+  "source": "outputs/task1/comparability_matrix.csv",
+  "field": "level C rows"
+ },
+ {
+  "key": "fine_supported",
+  "value": 5,
+  "source": "outputs/task1/comparability_matrix.csv",
+  "field": "classification"
+ },
+ {
+  "key": "fine_insufficient",
+  "value": 12,
+  "source": "outputs/task1/comparability_matrix.csv",
+  "field": "classification"
+ },
+ {
+  "key": "fine_notcomparable",
+  "value": 1,
+  "source": "outputs/task1/comparability_matrix.csv",
+  "field": "classification"
+ },
+ {
+  "key": "coarse_total",
+  "value": 18,
+  "source": "outputs/task1/comparability_matrix.csv",
+  "field": "level B rows"
+ },
+ {
+  "key": "coarse_supported",
+  "value": 18,
+  "source": "outputs/task1/comparability_matrix.csv",
+  "field": "classification"
+ },
+ {
+  "key": "quay_lte_nrsa_coarse_pp",
+  "value": -83.42,
+  "source": "outputs/task2/technology_comparisons.csv",
+  "field": "effect_a_minus_b_pp"
+ },
+ {
+  "key": "quay_lte_nrsa_fine_pp",
+  "value": -85.61,
+  "source": "outputs/task2/technology_comparisons.csv",
+  "field": "effect_a_minus_b_pp"
+ },
+ {
+  "key": "ul_agv_LTE",
+  "value": 99.966,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "ul_observed_pct"
+ },
+ {
+  "key": "rtt_agv_LTE",
+  "value": 273.0,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "rtt_observed_ms"
+ },
+ {
+  "key": "aborts_agv_LTE",
+  "value": 0,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "recorded_abort_sessions"
+ },
+ {
+  "key": "sessions_agv_LTE",
+  "value": 39,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "sessions"
+ },
+ {
+  "key": "verdict_agv_LTE",
+  "value": "DOES_NOT_MEET_EMPIRICAL_REQUIREMENT",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "feasibility_classification"
+ },
+ {
+  "key": "assurance_agv_LTE",
+  "value": "INSUFFICIENT_EVIDENCE",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "statistical_assurance"
+ },
+ {
+  "key": "ul_agv_NR_NSA",
+  "value": 99.929,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "ul_observed_pct"
+ },
+ {
+  "key": "rtt_agv_NR_NSA",
+  "value": 263.1,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "rtt_observed_ms"
+ },
+ {
+  "key": "aborts_agv_NR_NSA",
+  "value": 0,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "recorded_abort_sessions"
+ },
+ {
+  "key": "sessions_agv_NR_NSA",
+  "value": 21,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "sessions"
+ },
+ {
+  "key": "verdict_agv_NR_NSA",
+  "value": "DOES_NOT_MEET_EMPIRICAL_REQUIREMENT",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "feasibility_classification"
+ },
+ {
+  "key": "assurance_agv_NR_NSA",
+  "value": "INSUFFICIENT_EVIDENCE",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "statistical_assurance"
+ },
+ {
+  "key": "ul_agv_NR_SA",
+  "value": 100.0,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "ul_observed_pct"
+ },
+ {
+  "key": "rtt_agv_NR_SA",
+  "value": 182.3,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "rtt_observed_ms"
+ },
+ {
+  "key": "aborts_agv_NR_SA",
+  "value": 0,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "recorded_abort_sessions"
+ },
+ {
+  "key": "sessions_agv_NR_SA",
+  "value": 64,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "sessions"
+ },
+ {
+  "key": "verdict_agv_NR_SA",
+  "value": "DOES_NOT_MEET_EMPIRICAL_REQUIREMENT",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "feasibility_classification"
+ },
+ {
+  "key": "assurance_agv_NR_SA",
+  "value": "INSUFFICIENT_EVIDENCE",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "statistical_assurance"
+ },
+ {
+  "key": "ul_agv_WIFI6",
+  "value": 94.326,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "ul_observed_pct"
+ },
+ {
+  "key": "rtt_agv_WIFI6",
+  "value": 619.3,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "rtt_observed_ms"
+ },
+ {
+  "key": "aborts_agv_WIFI6",
+  "value": 0,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "recorded_abort_sessions"
+ },
+ {
+  "key": "sessions_agv_WIFI6",
+  "value": 46,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "sessions"
+ },
+ {
+  "key": "verdict_agv_WIFI6",
+  "value": "DOES_NOT_MEET_EMPIRICAL_REQUIREMENT",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "feasibility_classification"
+ },
+ {
+  "key": "assurance_agv_WIFI6",
+  "value": "INSUFFICIENT_EVIDENCE",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "statistical_assurance"
+ },
+ {
+  "key": "ul_quay_crane_LTE",
+  "value": 3.555,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "ul_observed_pct"
+ },
+ {
+  "key": "rtt_quay_crane_LTE",
+  "value": 209.3,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "rtt_observed_ms"
+ },
+ {
+  "key": "aborts_quay_crane_LTE",
+  "value": 2,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "recorded_abort_sessions"
+ },
+ {
+  "key": "sessions_quay_crane_LTE",
+  "value": 46,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "sessions"
+ },
+ {
+  "key": "verdict_quay_crane_LTE",
+  "value": "DOES_NOT_MEET_EMPIRICAL_REQUIREMENT",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "feasibility_classification"
+ },
+ {
+  "key": "assurance_quay_crane_LTE",
+  "value": "INSUFFICIENT_EVIDENCE",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "statistical_assurance"
+ },
+ {
+  "key": "ul_quay_crane_NR_NSA",
+  "value": 13.958,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "ul_observed_pct"
+ },
+ {
+  "key": "rtt_quay_crane_NR_NSA",
+  "value": 183.6,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "rtt_observed_ms"
+ },
+ {
+  "key": "aborts_quay_crane_NR_NSA",
+  "value": 7,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "recorded_abort_sessions"
+ },
+ {
+  "key": "sessions_quay_crane_NR_NSA",
+  "value": 29,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "sessions"
+ },
+ {
+  "key": "verdict_quay_crane_NR_NSA",
+  "value": "DOES_NOT_MEET_EMPIRICAL_REQUIREMENT",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "feasibility_classification"
+ },
+ {
+  "key": "assurance_quay_crane_NR_NSA",
+  "value": "INSUFFICIENT_EVIDENCE",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "statistical_assurance"
+ },
+ {
+  "key": "ul_quay_crane_NR_SA",
+  "value": 83.439,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "ul_observed_pct"
+ },
+ {
+  "key": "rtt_quay_crane_NR_SA",
+  "value": 60.4,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "rtt_observed_ms"
+ },
+ {
+  "key": "aborts_quay_crane_NR_SA",
+  "value": 26,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "recorded_abort_sessions"
+ },
+ {
+  "key": "sessions_quay_crane_NR_SA",
+  "value": 158,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "sessions"
+ },
+ {
+  "key": "verdict_quay_crane_NR_SA",
+  "value": "DOES_NOT_MEET_EMPIRICAL_REQUIREMENT",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "feasibility_classification"
+ },
+ {
+  "key": "assurance_quay_crane_NR_SA",
+  "value": "INSUFFICIENT_EVIDENCE",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "statistical_assurance"
+ },
+ {
+  "key": "ul_quay_crane_WIFI6",
+  "value": 99.864,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "ul_observed_pct"
+ },
+ {
+  "key": "rtt_quay_crane_WIFI6",
+  "value": 40.0,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "rtt_observed_ms"
+ },
+ {
+  "key": "aborts_quay_crane_WIFI6",
+  "value": 0,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "recorded_abort_sessions"
+ },
+ {
+  "key": "sessions_quay_crane_WIFI6",
+  "value": 27,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "sessions"
+ },
+ {
+  "key": "verdict_quay_crane_WIFI6",
+  "value": "MEETS_EMPIRICAL_REQUIREMENT",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "feasibility_classification"
+ },
+ {
+  "key": "assurance_quay_crane_WIFI6",
+  "value": "INSUFFICIENT_EVIDENCE",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "statistical_assurance"
+ },
+ {
+  "key": "ul_yard_crane_LTE",
+  "value": 91.385,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "ul_observed_pct"
+ },
+ {
+  "key": "rtt_yard_crane_LTE",
+  "value": 209.8,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "rtt_observed_ms"
+ },
+ {
+  "key": "aborts_yard_crane_LTE",
+  "value": 0,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "recorded_abort_sessions"
+ },
+ {
+  "key": "sessions_yard_crane_LTE",
+  "value": 25,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "sessions"
+ },
+ {
+  "key": "verdict_yard_crane_LTE",
+  "value": "CONDITIONAL",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "feasibility_classification"
+ },
+ {
+  "key": "assurance_yard_crane_LTE",
+  "value": "INSUFFICIENT_EVIDENCE",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "statistical_assurance"
+ },
+ {
+  "key": "ul_yard_crane_NR_NSA",
+  "value": 89.14,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "ul_observed_pct"
+ },
+ {
+  "key": "rtt_yard_crane_NR_NSA",
+  "value": 140.6,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "rtt_observed_ms"
+ },
+ {
+  "key": "aborts_yard_crane_NR_NSA",
+  "value": 0,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "recorded_abort_sessions"
+ },
+ {
+  "key": "sessions_yard_crane_NR_NSA",
+  "value": 30,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "sessions"
+ },
+ {
+  "key": "verdict_yard_crane_NR_NSA",
+  "value": "CONDITIONAL",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "feasibility_classification"
+ },
+ {
+  "key": "assurance_yard_crane_NR_NSA",
+  "value": "INSUFFICIENT_EVIDENCE",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "statistical_assurance"
+ },
+ {
+  "key": "ul_yard_crane_NR_SA",
+  "value": 99.979,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "ul_observed_pct"
+ },
+ {
+  "key": "rtt_yard_crane_NR_SA",
+  "value": 45.0,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "rtt_observed_ms"
+ },
+ {
+  "key": "aborts_yard_crane_NR_SA",
+  "value": 0,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "recorded_abort_sessions"
+ },
+ {
+  "key": "sessions_yard_crane_NR_SA",
+  "value": 51,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "sessions"
+ },
+ {
+  "key": "verdict_yard_crane_NR_SA",
+  "value": "CONDITIONAL",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "feasibility_classification"
+ },
+ {
+  "key": "assurance_yard_crane_NR_SA",
+  "value": "INSUFFICIENT_EVIDENCE",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "statistical_assurance"
+ },
+ {
+  "key": "ul_yard_crane_WIFI6",
+  "value": 99.695,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "ul_observed_pct"
+ },
+ {
+  "key": "rtt_yard_crane_WIFI6",
+  "value": 239.6,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "rtt_observed_ms"
+ },
+ {
+  "key": "aborts_yard_crane_WIFI6",
+  "value": 0,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "recorded_abort_sessions"
+ },
+ {
+  "key": "sessions_yard_crane_WIFI6",
+  "value": 37,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "sessions"
+ },
+ {
+  "key": "verdict_yard_crane_WIFI6",
+  "value": "CONDITIONAL",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "feasibility_classification"
+ },
+ {
+  "key": "assurance_yard_crane_WIFI6",
+  "value": "INSUFFICIENT_EVIDENCE",
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "statistical_assurance"
+ },
+ {
+  "key": "quay_nrsa_sched_worst",
+  "value": 78.415,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "ul_scheduled_worst_pct"
+ },
+ {
+  "key": "quay_nrsa_sched_best",
+  "value": 99.984,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "ul_scheduled_best_pct"
+ },
+ {
+  "key": "observed_seconds_min",
+  "value": 12600,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "observed_seconds"
+ },
+ {
+  "key": "observed_seconds_max",
+  "value": 83640,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "observed_seconds"
+ },
+ {
+  "key": "sessions_min",
+  "value": 21,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "sessions"
+ },
+ {
+  "key": "sessions_max",
+  "value": 158,
+  "source": "outputs/task2/feasibility_matrix.csv",
+  "field": "sessions"
+ },
+ {
+  "key": "qberth_in_sec",
+  "value": 34897,
+  "source": "outputs/task2/spatial_diagnostics.csv",
+  "field": "observed_seconds"
+ },
+ {
+  "key": "qberth_in_miss",
+  "value": 35.65,
+  "source": "outputs/task2/spatial_diagnostics.csv",
+  "field": "ul_below_threshold_pct"
+ },
+ {
+  "key": "qberth_out_sec",
+  "value": 48395,
+  "source": "outputs/task2/spatial_diagnostics.csv",
+  "field": "observed_seconds"
+ },
+ {
+  "key": "qberth_out_miss",
+  "value": 2.83,
+  "source": "outputs/task2/spatial_diagnostics.csv",
+  "field": "ul_below_threshold_pct"
+ },
+ {
+  "key": "qberth_in_rtt",
+  "value": 1.3,
+  "source": "outputs/task2/spatial_diagnostics.csv",
+  "field": "rtt_threshold_exceedance_pct"
+ },
+ {
+  "key": "qberth_out_rtt",
+  "value": 0.05,
+  "source": "outputs/task2/spatial_diagnostics.csv",
+  "field": "rtt_threshold_exceedance_pct"
+ },
+ {
+  "key": "qshift_06_miss",
+  "value": 24.38,
+  "source": "outputs/task2/operational_diagnostics.csv",
+  "field": "ul_below_threshold_pct"
+ },
+ {
+  "key": "qshift_00_miss",
+  "value": 2.06,
+  "source": "outputs/task2/operational_diagnostics.csv",
+  "field": "ul_below_threshold_pct"
+ },
+ {
+  "key": "agvshift_18_rtt",
+  "value": 27.63,
+  "source": "outputs/task2/operational_diagnostics.csv",
+  "field": "rtt_threshold_exceedance_pct"
+ },
+ {
+  "key": "agvshift_00_rtt",
+  "value": 0.07,
+  "source": "outputs/task2/operational_diagnostics.csv",
+  "field": "rtt_threshold_exceedance_pct"
+ },
+ {
+  "key": "yard_rtt_0_250",
+  "value": 0.011,
+  "source": "outputs/task2/spatial_diagnostics.csv",
+  "field": "rtt_threshold_exceedance_pct"
+ },
+ {
+  "key": "yard_rtt_250_500",
+  "value": 0.034,
+  "source": "outputs/task2/spatial_diagnostics.csv",
+  "field": "rtt_threshold_exceedance_pct"
+ },
+ {
+  "key": "yard_rtt_0_250_n",
+  "value": 18637,
+  "source": "outputs/task2/spatial_diagnostics.csv",
+  "field": "rtt_eligible_seconds"
+ },
+ {
+  "key": "yard_rtt_250_500_n",
+  "value": 11838,
+  "source": "outputs/task2/spatial_diagnostics.csv",
+  "field": "rtt_eligible_seconds"
+ },
+ {
+  "key": "tail_expected_min",
+  "value": 1.26,
+  "source": "outputs/task2/tail_assurance.csv",
+  "field": "expected_tail_rows"
+ },
+ {
+  "key": "tail_expected_max",
+  "value": 83.64,
+  "source": "outputs/task2/tail_assurance.csv",
+  "field": "expected_tail_rows"
+ },
+ {
+  "key": "iid_n_999",
+  "value": 2995,
+  "source": "outputs/task2/tail_assurance.csv",
+  "field": "iid_zero_failure_reference_n"
+ },
+ {
+  "key": "iid_n_9999",
+  "value": 29956,
+  "source": "outputs/task2/tail_assurance.csv",
+  "field": "iid_zero_failure_reference_n"
+ },
+ {
+  "key": "lag1_min",
+  "value": 0.0,
+  "source": "outputs/task2/tail_assurance.csv",
+  "field": "centered_within_session_lag1_rtt_correlation"
+ },
+ {
+  "key": "lag1_max",
+  "value": 0.39,
+  "source": "outputs/task2/tail_assurance.csv",
+  "field": "centered_within_session_lag1_rtt_correlation"
+ },
+ {
+  "key": "quay_nrsa_c",
+  "value": 73.616,
+  "source": "outputs/task2/denominator_sensitivity.csv",
+  "field": "ul_availability_pct"
+ },
+ {
+  "key": "yard_wifi_equal_ul",
+  "value": 79.811,
+  "source": "outputs/task2/robustness_results.csv",
+  "field": "ul_availability_pct"
+ },
+ {
+  "key": "t3_eligible_seconds",
+  "value": 83640,
+  "source": "outputs/task3/target_reconciliation.csv",
+  "field": "eligible_seconds"
+ },
+ {
+  "key": "t3_history_anchors",
+  "value": 74628,
+  "source": "outputs/task3/target_reconciliation.csv",
+  "field": "valid_60s_histories"
+ },
+ {
+  "key": "t3_healthy_anchors",
+  "value": 42921,
+  "source": "outputs/task3/target_reconciliation.csv",
+  "field": "healthy_anchors"
+ },
+ {
+  "key": "t3_positive",
+  "value": 2314,
+  "source": "outputs/task3/target_reconciliation.csv",
+  "field": "positive_anchors"
+ },
+ {
+  "key": "t3_negative",
+  "value": 39945,
+  "source": "outputs/task3/target_reconciliation.csv",
+  "field": "negative_anchors"
+ },
+ {
+  "key": "t3_unknown",
+  "value": 662,
+  "source": "outputs/task3/target_reconciliation.csv",
+  "field": "unresolved_anchors"
+ },
+ {
+  "key": "t3_positive_episodes",
+  "value": 316,
+  "source": "outputs/task3/target_reconciliation.csv",
+  "field": "positive_distinct_episodes"
+ },
+ {
+  "key": "ap_M0",
+  "value": 0.055,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "average_precision"
+ },
+ {
+  "key": "brier_M0",
+  "value": 0.0519,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "brier"
+ },
+ {
+  "key": "valap_M0",
+  "value": 0.053,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "validation_ap"
+ },
+ {
+  "key": "nfeat_M0",
+  "value": 0,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "features"
+ },
+ {
+  "key": "ap_M1",
+  "value": 0.072,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "average_precision"
+ },
+ {
+  "key": "brier_M1",
+  "value": 0.0524,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "brier"
+ },
+ {
+  "key": "valap_M1",
+  "value": 0.07,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "validation_ap"
+ },
+ {
+  "key": "nfeat_M1",
+  "value": 3,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "features"
+ },
+ {
+  "key": "ap_M2",
+  "value": 0.3,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "average_precision"
+ },
+ {
+  "key": "brier_M2",
+  "value": 0.046,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "brier"
+ },
+ {
+  "key": "valap_M2",
+  "value": 0.529,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "validation_ap"
+ },
+ {
+  "key": "nfeat_M2",
+  "value": 278,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "features"
+ },
+ {
+  "key": "ap_M2_WEIGHTED",
+  "value": 0.256,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "average_precision"
+ },
+ {
+  "key": "brier_M2_WEIGHTED",
+  "value": 0.0465,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "brier"
+ },
+ {
+  "key": "valap_M2_WEIGHTED",
+  "value": 0.424,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "validation_ap"
+ },
+ {
+  "key": "nfeat_M2_WEIGHTED",
+  "value": 278,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "features"
+ },
+ {
+  "key": "ap_M3",
+  "value": 0.321,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "average_precision"
+ },
+ {
+  "key": "brier_M3",
+  "value": 0.0442,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "brier"
+ },
+ {
+  "key": "valap_M3",
+  "value": 0.375,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "validation_ap"
+ },
+ {
+  "key": "nfeat_M3",
+  "value": 278,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "features"
+ },
+ {
+  "key": "ap_M4",
+  "value": 0.352,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "average_precision"
+ },
+ {
+  "key": "brier_M4",
+  "value": 0.0428,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "brier"
+ },
+ {
+  "key": "valap_M4",
+  "value": 0.398,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "validation_ap"
+ },
+ {
+  "key": "nfeat_M4",
+  "value": 278,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "features"
+ },
+ {
+  "key": "t3_n",
+  "value": 14407,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "n"
+ },
+ {
+  "key": "t3_pos",
+  "value": 790,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "positives"
+ },
+ {
+  "key": "t3_prevalence",
+  "value": 5.48,
+  "source": "outputs/task3/model_comparison.csv",
+  "field": "prevalence"
+ },
+ {
+  "key": "recall_M1_0.01",
+  "value": 1.01,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "recall"
+ },
+ {
+  "key": "fpr_M1_0.01",
+  "value": 1.0,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "achieved_fpr"
+ },
+ {
+  "key": "recall_M1_0.05",
+  "value": 8.1,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "recall"
+ },
+ {
+  "key": "fpr_M1_0.05",
+  "value": 4.99,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "achieved_fpr"
+ },
+ {
+  "key": "recall_M1_0.1",
+  "value": 16.96,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "recall"
+ },
+ {
+  "key": "fpr_M1_0.1",
+  "value": 9.99,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "achieved_fpr"
+ },
+ {
+  "key": "recall_M2_0.01",
+  "value": 20.76,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "recall"
+ },
+ {
+  "key": "fpr_M2_0.01",
+  "value": 1.0,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "achieved_fpr"
+ },
+ {
+  "key": "recall_M2_0.05",
+  "value": 35.19,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "recall"
+ },
+ {
+  "key": "fpr_M2_0.05",
+  "value": 4.99,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "achieved_fpr"
+ },
+ {
+  "key": "recall_M2_0.1",
+  "value": 44.05,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "recall"
+ },
+ {
+  "key": "fpr_M2_0.1",
+  "value": 9.99,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "achieved_fpr"
+ },
+ {
+  "key": "recall_M3_0.01",
+  "value": 23.67,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "recall"
+ },
+ {
+  "key": "fpr_M3_0.01",
+  "value": 1.0,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "achieved_fpr"
+ },
+ {
+  "key": "recall_M3_0.05",
+  "value": 36.46,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "recall"
+ },
+ {
+  "key": "fpr_M3_0.05",
+  "value": 4.97,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "achieved_fpr"
+ },
+ {
+  "key": "recall_M3_0.1",
+  "value": 41.01,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "recall"
+ },
+ {
+  "key": "fpr_M3_0.1",
+  "value": 9.99,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "achieved_fpr"
+ },
+ {
+  "key": "recall_M4_0.01",
+  "value": 27.59,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "recall"
+ },
+ {
+  "key": "fpr_M4_0.01",
+  "value": 1.0,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "achieved_fpr"
+ },
+ {
+  "key": "recall_M4_0.05",
+  "value": 38.1,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "recall"
+ },
+ {
+  "key": "fpr_M4_0.05",
+  "value": 4.99,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "achieved_fpr"
+ },
+ {
+  "key": "recall_M4_0.1",
+  "value": 44.18,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "recall"
+ },
+ {
+  "key": "fpr_M4_0.1",
+  "value": 9.99,
+  "source": "outputs/task3/fixed_fpr_comparison.csv",
+  "field": "achieved_fpr"
+ },
+ {
+  "key": "oprecall_M1",
+  "value": 7.34,
+  "source": "outputs/task3/operating_thresholds_evaluation.csv",
+  "field": "recall"
+ },
+ {
+  "key": "opfpr_M1",
+  "value": 4.08,
+  "source": "outputs/task3/operating_thresholds_evaluation.csv",
+  "field": "fpr"
+ },
+ {
+  "key": "oprecall_M2",
+  "value": 37.72,
+  "source": "outputs/task3/operating_thresholds_evaluation.csv",
+  "field": "recall"
+ },
+ {
+  "key": "opfpr_M2",
+  "value": 6.1,
+  "source": "outputs/task3/operating_thresholds_evaluation.csv",
+  "field": "fpr"
+ },
+ {
+  "key": "oprecall_M3",
+  "value": 32.41,
+  "source": "outputs/task3/operating_thresholds_evaluation.csv",
+  "field": "recall"
+ },
+ {
+  "key": "opfpr_M3",
+  "value": 2.77,
+  "source": "outputs/task3/operating_thresholds_evaluation.csv",
+  "field": "fpr"
+ },
+ {
+  "key": "oprecall_M4",
+  "value": 33.54,
+  "source": "outputs/task3/operating_thresholds_evaluation.csv",
+  "field": "recall"
+ },
+ {
+  "key": "opfpr_M4",
+  "value": 2.46,
+  "source": "outputs/task3/operating_thresholds_evaluation.csv",
+  "field": "fpr"
+ },
+ {
+  "key": "cutoff_5",
+  "value": 0.161,
+  "source": "outputs/task3/final_model_selection.json",
+  "field": "cutoff.0.05"
+ },
+ {
+  "key": "episodes_onset",
+  "value": 477,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "episodes_opportunity",
+  "value": 103,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "episodes_timely_opportunity",
+  "value": 81,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "episodes_detected",
+  "value": 50,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "episodes_timely",
+  "value": 29,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "detected_fraction",
+  "value": 10.48,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "recall_opportunity",
+  "value": 48.54,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "timely_fraction",
+  "value": 6.08,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "timely_given_opportunity",
+  "value": 35.8,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "false_runs",
+  "value": 253,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "false_seconds",
+  "value": 830,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "labelled_hours",
+  "value": 4.0,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "clusters_per_hour",
+  "value": 63.2,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "missed_with_opportunity",
+  "value": 53,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "no_anchor_prior10",
+  "value": 344,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "credited_earlier",
+  "value": 30,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "episodes_any_eligible",
+  "value": 133,
+  "source": "outputs/task3/event_metric_reconciliation.csv",
+  "field": "value"
+ },
+ {
+  "key": "pmin",
+  "value": 1.73282e-07,
+  "source": "outputs/task3/prediction_validation.json",
+  "field": "minimum"
+ },
+ {
+  "key": "pmax",
+  "value": 0.974,
+  "source": "outputs/task3/prediction_validation.json",
+  "field": "maximum"
+ },
+ {
+  "key": "pred_sha",
+  "value": "4e263826720f24fbeec6d2a7d8b5d3ce395d1fd59be68f33ccaa34ba6a116f39",
+  "source": "outputs/task3/prediction_validation.json",
+  "field": "sha256"
+ },
+ {
+  "key": "abl_short_ap",
+  "value": 0.057,
+  "source": "outputs/task3/ablation_results.csv",
+  "field": "average_precision"
+ },
+ {
+  "key": "abl_long_ap",
+  "value": 0.324,
+  "source": "outputs/task3/ablation_results.csv",
+  "field": "average_precision"
+ },
+ {
+  "key": "abl_long_val",
+  "value": 0.495,
+  "source": "outputs/task3/ablation_results.csv",
+  "field": "validation_ap"
+ },
+ {
+  "key": "grp_F1",
+  "value": 0.134,
+  "source": "outputs/task3/feature_importance.csv",
+  "field": "value"
+ },
+ {
+  "key": "grp_F2",
+  "value": 0.083,
+  "source": "outputs/task3/feature_importance.csv",
+  "field": "value"
+ },
+ {
+  "key": "grp_F3",
+  "value": 0.205,
+  "source": "outputs/task3/feature_importance.csv",
+  "field": "value"
+ },
+ {
+  "key": "grp_F4",
+  "value": 0.058,
+  "source": "outputs/task3/feature_importance.csv",
+  "field": "value"
+ },
+ {
+  "key": "grp_F5",
+  "value": -0.0,
+  "source": "outputs/task3/feature_importance.csv",
+  "field": "value"
+ },
+ {
+  "key": "top_features",
+  "value": "loss_mean_60, ul_p10_60, rtt_median_60, loss_median_60, loss_slope_60",
+  "source": "outputs/task3/feature_importance.csv",
+  "field": "feature"
+ },
+ {
+  "key": "cal_hi_pred",
+  "value": 0.42,
+  "source": "outputs/task3/calibration_metrics.csv",
+  "field": "mean_probability"
+ },
+ {
+  "key": "cal_hi_obs",
+  "value": 0.26,
+  "source": "outputs/task3/calibration_metrics.csv",
+  "field": "observed_fraction"
+ },
+ {
+  "key": "cal_lo_pred",
+  "value": 0.004,
+  "source": "outputs/task3/calibration_metrics.csv",
+  "field": "mean_probability"
+ },
+ {
+  "key": "cal_lo_obs",
+  "value": 0.023,
+  "source": "outputs/task3/calibration_metrics.csv",
+  "field": "observed_fraction"
+ },
+ {
+  "key": "abort_last_ul_below30",
+  "value": 35,
+  "source": "data/audited/audited_measurements.parquet",
+  "field": "last ul_mbps per aborted session"
+ },
+ {
+  "key": "abort_last_ul_max",
+  "value": 3.6,
+  "source": "data/audited/audited_measurements.parquet",
+  "field": "last ul_mbps per aborted session"
+ },
+ {
+  "key": "abort_sessions",
+  "value": 35,
+  "source": "data/audited/audited_sessions.parquet",
+  "field": "status"
+ },
+ {
+  "key": "queries_valid",
+  "value": 3455,
+  "source": "outputs/task3/prediction_validation.json",
+  "field": "valid_history_queries"
+ },
+ {
+  "key": "n_labels_fit",
+  "value": 20390,
+  "source": "docs/TASK3_FINAL_VERIFICATION.md",
+  "field": "Every arm used the same 20,390 fit labels"
+ },
+ {
+  "key": "test_count",
+  "value": 41,
+  "source": "unittest discover",
+  "field": "Ran 41 tests"
+ },
+ {
+  "key": "pins",
+  "value": 24,
+  "source": "requirements-task3.txt",
+  "field": "pinned packages"
+ },
+ {
+  "key": "fit_folds",
+  "value": 2,
+  "source": "outputs/task3/fold_summary.csv",
+  "field": "forward_4, forward_5"
+ },
+ {
+  "key": "n_l_labels",
+  "value": 20390,
+  "source": "docs/TASK3_FINAL_VERIFICATION.md",
+  "field": "Every arm used the same 20,390 fit labels"
+ }
+]

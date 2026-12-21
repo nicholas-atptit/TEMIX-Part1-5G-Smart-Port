@@ -1,0 +1,7 @@
+# Byte-exact checkout for a hash-verified reproduction environment.
+#
+# The sealed Candidate_Package archive, its extracted members, every generated
+# CSV/Parquet/PNG and the manifests are checked with SHA-256. Some supplied
+# files use CRLF and others LF, so Git must not apply end-of-line conversion
+# to anything in this repository.
+* -text

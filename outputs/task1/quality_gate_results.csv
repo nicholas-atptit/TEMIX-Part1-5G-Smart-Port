@@ -1,0 +1,15 @@
+gate_id,scope,status,reason,evidence
+G1,Source integrity,PASS,Archive and eight input datasets verified against baseline and source inventory.,data_inventory.csv
+G2,Structural and referential integrity,PASS_WITH_WARNINGS,Row-conserving joins; exact repeats flagged; generic Wi-Fi AP has no exact site identifier.,referential_integrity.csv; join_audit.csv
+G3,Temporal integrity,PASS_WITH_WARNINGS,UTC and half-open campaign bounds checked; cross-session same-device timestamp overlap remains.,temporal_integrity.csv
+G4,Session integrity,PASS_WITH_WARNINGS,"Abort event is known, remainder after early termination is unobserved, held-out end remains null.",session_integrity.csv
+G5,Measurement validity,PASS_WITH_WARNINGS,"KPI eligibility is field-specific; OWD, UL magnitude and coordinates have distinct treatments.",measurement_quality.csv
+G6,Campaign coverage,PASS_WITH_WARNINGS,Four technologies and three device types covered; realised exposures unequal.,campaign_coverage.csv; campaign_imbalance.csv
+G7,Technology comparability,PASS_WITH_WARNINGS,13/18 fine pair rows lack adequate shared support under the locked rule.,comparability_matrix.csv; common_support.csv
+G7,Fine comparisons lacking adequate support,INSUFFICIENT_EVIDENCE,Fine comparisons require both arms to satisfy the locked coverage rule.,comparability_matrix.csv
+G8,Held-out isolation and leakage controls,PASS_WITH_WARNINGS,Session and query contracts checked. Device-time overlap is guarded; future split validation still needed.,temporal_integrity.csv; data/audited/analysis_eligibility.parquet
+G9,Task 2 observed RTT and session exposure,PASS_WITH_WARNINGS,Observed estimands may proceed if approved; post-termination telemetry absent.,tail_evidence_readiness.csv; session_integrity.csv
+G9,Requested extreme-tail assurance,INSUFFICIENT_EVIDENCE,"Raw counts are not independent exposures, and rare-event sufficiency has not been demonstrated.",tail_evidence_readiness.csv
+G9,UL throughput and availability,PASS_WITH_WARNINGS,Strict UL and disputed-exposure treatments are specified. Unconditional estimates have unresolved scale risk.,measurement_quality.csv
+G9,Task 3 candidate preparation,PASS_WITH_WARNINGS,Eligibility is sample-level only. Chronological window/label construction remains downstream.,data/audited/analysis_eligibility.parquet
+G10,Reproducibility,PASS,Independent raw CSV/SQLite reconciliation and staged evidence manifest validation.,artifact_manifest.csv

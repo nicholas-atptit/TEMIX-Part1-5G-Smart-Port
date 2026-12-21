@@ -1,0 +1,8 @@
+metric,task3,eda_reference,difference
+eligible_seconds,83640,83640,0
+valid_60s_histories,74628,74628,0
+healthy_anchors,42921,42921,0
+positive_anchors,2314,2314,0
+negative_anchors,39945,39945,0
+unresolved_anchors,662,662,0
+positive_distinct_episodes,316,316,0

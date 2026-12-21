@@ -1,0 +1,12 @@
+join,key,expectation,left_rows,right_rows,usable_right_rows,output_rows,unmatched_left_rows,unmatched_left_distinct_keys,unmatched_key_examples,ambiguous_parent_rows,extra_rows,eligible_left_rows
+devices -> requirements,device_type,many_to_one left,12,3,3,12,0,0,,0,0,
+sessions -> devices,device_id,many_to_one left,840,12,12,840,0,0,,0,0,
+measurements -> sessions,session_id,many_to_one left,329524,840,840,329524,0,0,,0,0,
+measurements -> devices,device_id,many_to_one left,329524,12,12,329524,0,0,,0,0,
+measurements -> sites (exact ID),serving,many_to_one left,329524,10,10,329524,66201,1,AP,0,0,
+measurement berth exposure,"UTC interval [start,end) and quay x span","many matches counted in place, no row expansion",329524,34,34,329524,258437,,"No active spatial overlap, including non-quayside rows",0,0,167405.0
+queries -> sessions,session_id,many_to_one left,3455,840,840,3455,0,0,,0,0,
+queries -> devices,device_id,many_to_one left,3455,12,12,3455,0,0,,0,0,
+history -> queries,query_id,many_to_one left,207300,3455,3455,207300,0,0,,0,0,
+history -> devices,device_id,many_to_one left,207300,12,12,207300,0,0,,0,0,
+history -> sites (exact ID),serving,many_to_one left,207300,10,10,207300,0,0,,0,0,

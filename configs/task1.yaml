@@ -1,0 +1,22 @@
+# Task 1 audit conventions. See docs/TASK1_DOWNSTREAM_DATA_POLICY.md.
+local_utc_offset_hours: 7
+nominal_session_seconds: 600
+expected_sample_seconds: 1
+quayside_max_y_m: 40
+x_band_m: 300
+shift_hours: 6
+ulp_suspect_mbps_above: 500
+rtt_diagnostic_ms_above: 150
+position_step_diagnostic_m_above: 100
+comparison:
+  min_shared_strata: 2
+  min_sessions_per_arm: 3
+  min_days_per_arm: 2
+  min_observation_share_per_arm: 0.10
+tail:
+  min_expected_tail_rows_diagnostic: 1.0
+pqos:
+  history_seconds: 60
+  healthy_seconds: 10
+  healthy_ul_min_mbps: 40
+  horizon_seconds: 10

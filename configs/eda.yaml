@@ -1,0 +1,22 @@
+# Exploratory conventions. Official target and history are read from project settings.
+lags_seconds: [1, 5, 10, 20, 30, 60]
+event_gap_sensitivity_seconds: [0, 2, 5]
+sustained_bad_seconds: 5
+persistent_bad_seconds: 10
+recovery_consecutive_healthy_seconds: 10
+pre_failure_seconds: 60
+initial_throughput_tolerance_mbps: 15
+gradual_drop_mbps: 8
+abrupt_step_mbps: 10
+sinr_deterioration_db: 3
+rsrp_deterioration_db: 3
+rtt_rise_ms: 10
+loss_rise_percentage_points: 0.5
+warning_ul_fall_mbps: 5
+warning_min_consecutive_seconds: 3
+minimum_days_for_interval: 8
+date_block_days: 2
+bootstrap_replications: 1000
+seed: 20261210
+chronological_development_days: 5
+chronological_calibration_days: 2

@@ -1,0 +1,4 @@
+device_type,ul_min_mbps,ul_availability_pct,rtt_max_ms,rtt_percentile
+quay_crane,30.0,99.0,50.0,99.9
+yard_crane,20.0,99.0,50.0,99.9
+agv,2.0,99.9,30.0,99.99

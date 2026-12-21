@@ -1,0 +1,58 @@
+# Local environments and interpreter caches
+.venv*/
+venv/
+/.venv-task2/
+/.venv-task3/
+
+# Python bytecode, tool caches, notebook checkpoints
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Matplotlib and other analysis caches
+mpl-cache/
+.mplconfig/
+*.mplcache/
+
+# Temporary staging trees written inside outputs/ by the runners
+outputs/.*-stage-*/
+*.tmp
+.*.tmp
+*.log.tmp
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Regenerable binary intermediates (rebuilt by scripts/reproduce.py --all)
+data/audited/
+data/task3/
+
+# Supplementary Colab optimisation payloads (large, not needed to reproduce Part 1)
+outputs/task3_optimization/colab_training_bundle.zip
+outputs/task3_optimization/.colab-checkpoint.tar.gz
+outputs/task3_optimization/candidate_model.joblib
+outputs/task3_optimization/candidate_predictions.csv
+outputs/task3_optimization/optimization_trials.csv
+outputs/task3_optimization/seed_results.csv
+
+# LaTeX build intermediates (docs/latex/*.tex and the built PDFs are tracked)
+docs/latex/*.aux
+docs/latex/*.log
+docs/latex/*.out
+docs/latex/*.toc
+docs/latex/*.nav
+docs/latex/*.snm
+docs/latex/*.vrb
+docs/latex/*.fls
+docs/latex/*.fdb_latexmk
+docs/latex/*.synctex.gz
+docs/latex/.*.pandoc.tex
+submission/*.pandoc.tmp.docx
+submission/*.tmp

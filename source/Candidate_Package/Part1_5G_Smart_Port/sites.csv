@@ -1,0 +1,11 @@
+site_id,kind,x_m,y_m
+gNB-1,public macro (LTE B3 + NR n78),250.0,320.0
+gNB-2,public macro (LTE B3 + NR n78),950.0,320.0
+AP-1,Wi-Fi 6 private,100.0,12.0
+AP-2,Wi-Fi 6 private,400.0,12.0
+AP-3,Wi-Fi 6 private,700.0,12.0
+AP-4,Wi-Fi 6 private,1000.0,12.0
+AP-5,Wi-Fi 6 private,150.0,150.0
+AP-6,Wi-Fi 6 private,450.0,150.0
+AP-7,Wi-Fi 6 private,750.0,150.0
+AP-8,Wi-Fi 6 private,1050.0,150.0

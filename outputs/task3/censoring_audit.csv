@@ -1,0 +1,6 @@
+session_status,label_state,anchors,complete_futures,partial_positive_windows,additional_boundary_marker_positives,near_abort_guard_anchors
+aborted,OBSERVED_NO_TARGET_EVENT,573,573,0,0,6
+aborted,OBSERVED_UL_DEGRADATION,228,222,6,0,31
+completed,OBSERVED_NO_TARGET_EVENT,39372,39372,0,0,0
+completed,OBSERVED_UL_DEGRADATION,2086,2060,26,0,0
+completed,UNKNOWN_INCOMPLETE_FUTURE,662,0,0,0,0

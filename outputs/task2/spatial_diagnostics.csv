@@ -1,0 +1,173 @@
+device_type,tech,dimension,stratum,observed_seconds,sessions,unique_devices,ul_eligible_seconds,ul_below_threshold_seconds,ul_below_threshold_pct,rtt_eligible_seconds,rtt_threshold_exceedances,rtt_threshold_exceedance_pct,packet_loss_median_pct,screen_flag_seconds,comparison_quality,scope
+agv,LTE,zone,inland,17219,39,4,17219,3,0.01742261455369069,17219,13107,76.11940298507463,0.1,0,DESCRIPTIVE,Task 1 region proxy
+agv,LTE,zone,quayside,6105,39,4,6105,5,0.0819000819000819,6105,4664,76.3963963963964,0.1,0,DESCRIPTIVE,Task 1 region proxy
+agv,LTE,zone,unknown,76,36,4,76,0,0.0,76,58,76.3157894736842,0.1,0,SPARSE_DESCRIPTIVE_ONLY,Task 1 region proxy
+agv,NR_NSA,zone,inland,9210,21,4,9210,6,0.06514657980456026,9210,3543,38.469055374592834,0.1,0,DESCRIPTIVE,Task 1 region proxy
+agv,NR_NSA,zone,quayside,3342,21,4,3342,3,0.08976660682226212,3342,1336,39.97606223818073,0.1,0,DESCRIPTIVE,Task 1 region proxy
+agv,NR_NSA,zone,unknown,48,18,4,48,0,0.0,48,22,45.833333333333336,0.1,0,SPARSE_DESCRIPTIVE_ONLY,Task 1 region proxy
+agv,NR_SA,zone,inland,27990,64,4,27990,0,0.0,27990,2998,10.710968202929617,0.1,0,DESCRIPTIVE,Task 1 region proxy
+agv,NR_SA,zone,quayside,10253,64,4,10253,0,0.0,10253,1259,12.279332878181995,0.1,0,DESCRIPTIVE,Task 1 region proxy
+agv,NR_SA,zone,unknown,157,61,4,157,0,0.0,157,16,10.19108280254777,0.1,0,DESCRIPTIVE,Task 1 region proxy
+agv,WIFI6,zone,inland,20449,46,4,20449,1192,5.829135899065969,20449,1509,7.379333952760526,0.1,0,DESCRIPTIVE,Task 1 region proxy
+agv,WIFI6,zone,quayside,7033,46,4,7033,367,5.218256789421299,7033,463,6.5832503910137925,0.1,0,DESCRIPTIVE,Task 1 region proxy
+agv,WIFI6,zone,unknown,118,43,4,118,7,5.932203389830509,118,8,6.779661016949152,0.1,0,DESCRIPTIVE,Task 1 region proxy
+quay_crane,LTE,zone,quayside,26647,46,4,26647,25699,96.44237625248621,26647,1451,5.445265883589147,0.1,0,DESCRIPTIVE,Task 1 region proxy
+quay_crane,LTE,zone,unknown,103,40,4,103,100,97.0873786407767,103,3,2.912621359223301,0.11,0,DESCRIPTIVE,Task 1 region proxy
+quay_crane,NR_NSA,zone,quayside,14098,29,4,14098,12126,86.012200312101,14098,771,5.468860831323592,0.11,0,DESCRIPTIVE,Task 1 region proxy
+quay_crane,NR_NSA,zone,unknown,52,20,4,52,49,94.23076923076923,52,2,3.8461538461538463,0.10500000000000001,0,SPARSE_DESCRIPTIVE_ONLY,Task 1 region proxy
+quay_crane,NR_SA,zone,quayside,83292,158,4,83292,13813,16.583825577486433,83292,475,0.5702828602987081,0.11,0,DESCRIPTIVE,Task 1 region proxy
+quay_crane,NR_SA,zone,unknown,348,138,4,348,39,11.206896551724139,348,3,0.8620689655172413,0.11,0,DESCRIPTIVE,Task 1 region proxy
+quay_crane,WIFI6,zone,quayside,16140,27,4,16140,22,0.13630731102850063,16140,3,0.01858736059479554,0.1,0,DESCRIPTIVE,Task 1 region proxy
+quay_crane,WIFI6,zone,unknown,60,24,4,60,0,0.0,60,0,0.0,0.1,0,SPARSE_DESCRIPTIVE_ONLY,Task 1 region proxy
+yard_crane,LTE,zone,inland,14932,25,4,9560,826,8.640167364016737,14932,1174,7.862309134744174,0.1,5372,DESCRIPTIVE,Task 1 region proxy
+yard_crane,LTE,zone,unknown,68,23,4,40,1,2.5,68,5,7.352941176470588,0.1,28,SPARSE_DESCRIPTIVE_ONLY,Task 1 region proxy
+yard_crane,NR_NSA,zone,inland,17926,30,4,14942,1621,10.848614643287378,17926,603,3.363829075086467,0.1,2984,DESCRIPTIVE,Task 1 region proxy
+yard_crane,NR_NSA,zone,unknown,74,29,4,58,8,13.793103448275861,74,2,2.7027027027027026,0.11,16,SPARSE_DESCRIPTIVE_ONLY,Task 1 region proxy
+yard_crane,NR_SA,zone,inland,30475,51,4,23904,5,0.020917001338688086,30475,6,0.019688269073010665,0.1,6571,DESCRIPTIVE,Task 1 region proxy
+yard_crane,NR_SA,zone,unknown,125,49,4,96,0,0.0,125,0,0.0,0.1,29,DESCRIPTIVE,Task 1 region proxy
+yard_crane,WIFI6,zone,inland,22106,37,4,14352,44,0.30657748049052397,22106,46,0.20808830181851082,0.1,7754,DESCRIPTIVE,Task 1 region proxy
+yard_crane,WIFI6,zone,unknown,94,35,4,58,0,0.0,94,0,0.0,0.1,36,SPARSE_DESCRIPTIVE_ONLY,Task 1 region proxy
+agv,LTE,x_band_m,0,4573,39,4,4573,0,0.0,4573,3439,75.20227421823748,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,LTE,x_band_m,300,6799,39,4,6799,4,0.0588321812031181,6799,5239,77.05544933078394,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,LTE,x_band_m,600,7047,39,4,7047,4,0.05676174258549738,7047,5374,76.25940116361572,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,LTE,x_band_m,900,4905,39,4,4905,0,0.0,4905,3719,75.82059123343527,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,LTE,x_band_m,,76,36,4,76,0,0.0,76,58,76.3157894736842,0.1,0,SPARSE_DESCRIPTIVE_ONLY,Task 1 300 m band beginning at the displayed x coordinate
+agv,NR_NSA,x_band_m,0,2531,21,4,2531,0,0.0,2531,1016,40.142236270248915,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,NR_NSA,x_band_m,300,3696,21,4,3696,5,0.13528138528138528,3696,1498,40.53030303030303,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,NR_NSA,x_band_m,600,3743,21,4,3743,4,0.10686615014694095,3743,1438,38.41838097782527,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,NR_NSA,x_band_m,900,2582,21,4,2582,0,0.0,2582,927,35.902401239349345,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,NR_NSA,x_band_m,,48,18,4,48,0,0.0,48,22,45.833333333333336,0.1,0,SPARSE_DESCRIPTIVE_ONLY,Task 1 300 m band beginning at the displayed x coordinate
+agv,NR_SA,x_band_m,0,7640,64,4,7640,0,0.0,7640,825,10.798429319371728,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,NR_SA,x_band_m,300,11534,64,4,11534,0,0.0,11534,1310,11.357724986994972,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,NR_SA,x_band_m,600,11468,64,4,11468,0,0.0,11468,1291,11.257411928845483,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,NR_SA,x_band_m,900,7601,64,4,7601,0,0.0,7601,831,10.932772003683725,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,NR_SA,x_band_m,,157,61,4,157,0,0.0,157,16,10.19108280254777,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,WIFI6,x_band_m,0,5493,46,4,5493,438,7.973784817039869,5493,504,9.175314036045876,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,WIFI6,x_band_m,300,8131,46,4,8131,452,5.558971836182511,8131,580,7.133193949083753,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,WIFI6,x_band_m,600,8223,46,4,8223,440,5.350845190319834,8223,582,7.077708865377599,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,WIFI6,x_band_m,900,5635,46,4,5635,229,4.063886424134871,5635,306,5.430346051464064,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+agv,WIFI6,x_band_m,,118,43,4,118,7,5.932203389830509,118,8,6.779661016949152,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,LTE,x_band_m,0,6020,11,1,6020,5669,94.16943521594685,6020,283,4.700996677740863,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,LTE,x_band_m,300,8074,14,1,8074,8036,99.52935348030717,8074,365,4.520683675997027,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,LTE,x_band_m,600,6576,11,1,6576,6515,99.07238442822384,6576,587,8.92639902676399,0.11,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,LTE,x_band_m,900,5977,10,1,5977,5479,91.66806090011711,5977,216,3.6138531035636605,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,LTE,x_band_m,,103,40,4,103,100,97.0873786407767,103,3,2.912621359223301,0.11,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,NR_NSA,x_band_m,0,4185,7,1,4185,3338,79.7610513739546,4185,155,3.7037037037037037,0.11,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,NR_NSA,x_band_m,300,2362,7,1,2362,2337,98.94157493649449,2362,402,17.0194750211685,0.11,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,NR_NSA,x_band_m,600,3849,8,1,3849,3369,87.52922837100546,3849,154,4.0010392309690825,0.11,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,NR_NSA,x_band_m,900,3702,7,1,3702,3082,83.25229605618584,3702,60,1.6207455429497568,0.11,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,NR_NSA,x_band_m,,52,20,4,52,49,94.23076923076923,52,2,3.8461538461538463,0.10500000000000001,0,SPARSE_DESCRIPTIVE_ONLY,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,NR_SA,x_band_m,0,16920,30,1,16920,2776,16.40661938534279,16920,91,0.5378250591016549,0.11,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,NR_SA,x_band_m,300,19382,40,1,19382,3413,17.60912186564854,19382,187,0.9648127128263337,0.11,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,NR_SA,x_band_m,600,20412,40,1,20412,3720,18.224573780129337,20412,102,0.4997060552616108,0.11,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,NR_SA,x_band_m,900,26578,48,1,26578,3904,14.688840394311084,26578,95,0.35743848295582814,0.11,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,NR_SA,x_band_m,,348,138,4,348,39,11.206896551724139,348,3,0.8620689655172413,0.11,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,WIFI6,x_band_m,0,5380,9,1,5380,9,0.16728624535315986,5380,1,0.01858736059479554,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,WIFI6,x_band_m,300,5381,9,1,5381,9,0.16725515703400856,5381,0,0.0,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,WIFI6,x_band_m,600,3584,6,1,3584,4,0.11160714285714286,3584,0,0.0,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,WIFI6,x_band_m,900,1795,3,1,1795,0,0.0,1795,2,0.11142061281337047,0.1,0,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+quay_crane,WIFI6,x_band_m,,60,24,4,60,0,0.0,60,0,0.0,0.1,0,SPARSE_DESCRIPTIVE_ONLY,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,LTE,x_band_m,0,3050,7,3,606,1,0.16501650165016502,3050,759,24.885245901639344,0.1,2444,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,LTE,x_band_m,300,2187,9,4,1595,467,29.278996865203762,2187,112,5.121170553269319,0.1,592,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,LTE,x_band_m,600,6736,14,4,4776,331,6.930485762144054,6736,211,3.1324228028503565,0.1,1960,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,LTE,x_band_m,900,2959,8,4,2583,27,1.0452961672473868,2959,92,3.109158499493072,0.1,376,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,LTE,x_band_m,,68,23,4,40,1,2.5,68,5,7.352941176470588,0.1,28,SPARSE_DESCRIPTIVE_ONLY,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,NR_NSA,x_band_m,0,5560,12,4,4964,363,7.312651087832394,5560,246,4.424460431654676,0.1,596,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,NR_NSA,x_band_m,300,4644,12,4,4118,1023,24.842156386595434,4644,179,3.8544358311800173,0.1,526,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,NR_NSA,x_band_m,600,3645,11,3,2377,175,7.362221287336979,3645,146,4.005486968449931,0.1,1268,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,NR_NSA,x_band_m,900,4077,10,4,3483,60,1.7226528854435832,4077,32,0.7848908511160166,0.1,594,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,NR_NSA,x_band_m,,74,29,4,58,8,13.793103448275861,74,2,2.7027027027027026,0.11,16,SPARSE_DESCRIPTIVE_ONLY,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,NR_SA,x_band_m,0,10071,23,4,6703,3,0.04475607936744741,10071,0,0.0,0.1,3368,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,NR_SA,x_band_m,300,8156,25,4,5875,2,0.03404255319148936,8156,4,0.04904364884747425,0.1,2281,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,NR_SA,x_band_m,600,6610,20,4,5771,0,0.0,6610,1,0.015128593040847202,0.1,839,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,NR_SA,x_band_m,900,5638,13,4,5555,0,0.0,5638,1,0.0177367860943597,0.1,83,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,NR_SA,x_band_m,,125,49,4,96,0,0.0,125,0,0.0,0.1,29,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,WIFI6,x_band_m,0,6584,15,4,4329,22,0.5082005082005082,6584,18,0.2733900364520049,0.1,2255,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,WIFI6,x_band_m,300,7581,20,4,5324,8,0.15026296018031554,7581,11,0.14509959108297057,0.1,2257,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,WIFI6,x_band_m,600,5001,11,4,2953,12,0.4063664070436844,5001,14,0.27994401119776047,0.1,2048,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,WIFI6,x_band_m,900,2940,6,4,1746,2,0.1145475372279496,2940,3,0.10204081632653061,0.1,1194,DESCRIPTIVE,Task 1 300 m band beginning at the displayed x coordinate
+yard_crane,WIFI6,x_band_m,,94,35,4,58,0,0.0,94,0,0.0,0.1,36,SPARSE_DESCRIPTIVE_ONLY,Task 1 300 m band beginning at the displayed x coordinate
+agv,LTE,serving_label,gNB-1,11411,39,4,11411,4,0.03505389536412234,11411,8708,76.31233020769433,0.1,0,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+agv,LTE,serving_label,gNB-2,11989,39,4,11989,4,0.03336391692384686,11989,9121,76.0780715656018,0.1,0,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+agv,NR_NSA,serving_label,gNB-1,6245,21,4,6245,5,0.08006405124099279,6245,2523,40.400320256204964,0.1,0,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+agv,NR_NSA,serving_label,gNB-2,6355,21,4,6355,4,0.06294256490952006,6355,2378,37.41935483870968,0.1,0,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+agv,NR_SA,serving_label,gNB-1,19259,64,4,19259,0,0.0,19259,2145,11.137649929902903,0.1,0,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+agv,NR_SA,serving_label,gNB-2,19141,64,4,19141,0,0.0,19141,2128,11.117496473538477,0.1,0,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+agv,WIFI6,serving_label,AP,27600,46,4,27600,1566,5.673913043478261,27600,1980,7.173913043478261,0.1,0,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+quay_crane,LTE,serving_label,gNB-1,14150,25,2,14150,13761,97.25088339222614,14150,651,4.6007067137809186,0.1,0,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+quay_crane,LTE,serving_label,gNB-2,12600,21,2,12600,12038,95.53968253968254,12600,803,6.373015873015873,0.1,0,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+quay_crane,NR_NSA,serving_label,gNB-1,6568,14,2,6568,5695,86.70828258221681,6568,558,8.495736906211937,0.11,0,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+quay_crane,NR_NSA,serving_label,gNB-2,7582,15,2,7582,6480,85.46557636507518,7582,215,2.835663413347402,0.11,0,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+quay_crane,NR_SA,serving_label,gNB-1,36451,70,2,36451,6206,17.025596005596555,36451,280,0.7681545087926257,0.11,0,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+quay_crane,NR_SA,serving_label,gNB-2,47189,88,2,47189,7646,16.20292864862574,47189,198,0.4195893110682574,0.11,0,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+quay_crane,WIFI6,serving_label,AP,16200,27,4,16200,22,0.13580246913580246,16200,3,0.018518518518518517,0.1,0,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+yard_crane,LTE,serving_label,gNB-1,5263,11,4,2213,469,21.192950745594217,5263,873,16.587497624928748,0.1,3050,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+yard_crane,LTE,serving_label,gNB-2,9737,17,4,7387,358,4.846351698930554,9737,306,3.142651740782582,0.1,2350,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+yard_crane,NR_NSA,serving_label,gNB-1,10245,18,4,9116,1391,15.258885476086002,10245,426,4.158125915080527,0.1,1129,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+yard_crane,NR_NSA,serving_label,gNB-2,7755,16,4,5884,238,4.044867437117607,7755,179,2.3081882656350743,0.1,1871,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+yard_crane,NR_SA,serving_label,gNB-1,18295,34,4,12621,5,0.03961651216226923,18295,4,0.021863897239682975,0.1,5674,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+yard_crane,NR_SA,serving_label,gNB-2,12305,26,4,11379,0,0.0,12305,2,0.016253555465258026,0.1,926,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+yard_crane,WIFI6,serving_label,AP,22200,37,4,14410,44,0.3053435114503817,22200,46,0.2072072072072072,0.1,7790,DESCRIPTIVE,Recorded macro ID for cellular; Wi-Fi AP is generic
+agv,LTE,local_planar_distance_to_cell_m,"[0.0, 250.0)",6369,39,4,6369,0,0.0,6369,4858,76.27571047260166,0.1,0,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+agv,LTE,local_planar_distance_to_cell_m,"[250.0, 500.0)",16955,39,4,16955,8,0.047183721616042465,16955,12913,76.16042465349454,0.1,0,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+agv,LTE,local_planar_distance_to_cell_m,,76,36,4,76,0,0.0,76,58,76.3157894736842,0.1,0,SPARSE_DESCRIPTIVE_ONLY,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+agv,NR_NSA,local_planar_distance_to_cell_m,"[0.0, 250.0)",3424,21,4,3424,0,0.0,3424,1323,38.63901869158879,0.1,0,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+agv,NR_NSA,local_planar_distance_to_cell_m,"[250.0, 500.0)",9128,21,4,9128,9,0.0985977212971078,9128,3556,38.95705521472393,0.1,0,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+agv,NR_NSA,local_planar_distance_to_cell_m,,48,18,4,48,0,0.0,48,22,45.833333333333336,0.1,0,SPARSE_DESCRIPTIVE_ONLY,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+agv,NR_SA,local_planar_distance_to_cell_m,"[0.0, 250.0)",10179,64,4,10179,0,0.0,10179,1081,10.619903723352,0.1,0,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+agv,NR_SA,local_planar_distance_to_cell_m,"[250.0, 500.0)",28064,64,4,28064,0,0.0,28064,3176,11.316989737742304,0.1,0,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+agv,NR_SA,local_planar_distance_to_cell_m,,157,61,4,157,0,0.0,157,16,10.19108280254777,0.1,0,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+agv,WIFI6,local_planar_distance_to_cell_m,,27600,46,4,27600,1566,5.673913043478261,27600,1980,7.173913043478261,0.1,0,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+quay_crane,LTE,local_planar_distance_to_cell_m,"[250.0, 500.0)",26647,46,4,26647,25699,96.44237625248621,26647,1451,5.445265883589147,0.1,0,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+quay_crane,LTE,local_planar_distance_to_cell_m,,103,40,4,103,100,97.0873786407767,103,3,2.912621359223301,0.11,0,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+quay_crane,NR_NSA,local_planar_distance_to_cell_m,"[250.0, 500.0)",14098,29,4,14098,12126,86.012200312101,14098,771,5.468860831323592,0.11,0,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+quay_crane,NR_NSA,local_planar_distance_to_cell_m,,52,20,4,52,49,94.23076923076923,52,2,3.8461538461538463,0.10500000000000001,0,SPARSE_DESCRIPTIVE_ONLY,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+quay_crane,NR_SA,local_planar_distance_to_cell_m,"[250.0, 500.0)",83292,158,4,83292,13813,16.583825577486433,83292,475,0.5702828602987081,0.11,0,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+quay_crane,NR_SA,local_planar_distance_to_cell_m,,348,138,4,348,39,11.206896551724139,348,3,0.8620689655172413,0.11,0,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+quay_crane,WIFI6,local_planar_distance_to_cell_m,,16200,27,4,16200,22,0.13580246913580246,16200,3,0.018518518518518517,0.1,0,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+yard_crane,LTE,local_planar_distance_to_cell_m,"[0.0, 250.0)",10313,22,4,6413,272,4.241384687353812,10313,938,9.095316590710754,0.1,3900,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+yard_crane,LTE,local_planar_distance_to_cell_m,"[250.0, 500.0)",4619,16,4,3147,554,17.604067365745156,4619,236,5.109331024031175,0.1,1472,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+yard_crane,LTE,local_planar_distance_to_cell_m,,68,23,4,40,1,2.5,68,5,7.352941176470588,0.1,28,SPARSE_DESCRIPTIVE_ONLY,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+yard_crane,NR_NSA,local_planar_distance_to_cell_m,"[0.0, 250.0)",11722,25,4,10922,676,6.189342611243362,11722,361,3.0796792356253198,0.1,800,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+yard_crane,NR_NSA,local_planar_distance_to_cell_m,"[250.0, 500.0)",6204,17,4,4020,945,23.507462686567163,6204,242,3.900709219858156,0.1,2184,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+yard_crane,NR_NSA,local_planar_distance_to_cell_m,,74,29,4,58,8,13.793103448275861,74,2,2.7027027027027026,0.11,16,SPARSE_DESCRIPTIVE_ONLY,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+yard_crane,NR_SA,local_planar_distance_to_cell_m,"[0.0, 250.0)",18637,39,4,13861,0,0.0,18637,2,0.010731340881043086,0.1,4776,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+yard_crane,NR_SA,local_planar_distance_to_cell_m,"[250.0, 500.0)",11838,29,4,10043,5,0.04978592054167082,11838,4,0.0337894914681534,0.1,1795,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+yard_crane,NR_SA,local_planar_distance_to_cell_m,,125,49,4,96,0,0.0,125,0,0.0,0.1,29,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+yard_crane,WIFI6,local_planar_distance_to_cell_m,,22200,37,4,14410,44,0.3053435114503817,22200,46,0.2072072072072072,0.1,7790,DESCRIPTIVE,Euclidean horizontal distance to recorded serving macro; Wi-Fi distance unknown
+agv,LTE,berth_schedule_proxy,absent,3832,39,4,3832,3,0.07828810020876827,3832,2930,76.46137787056368,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+agv,LTE,berth_schedule_proxy,not_applicable,17219,39,4,17219,3,0.01742261455369069,17219,13107,76.11940298507463,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+agv,LTE,berth_schedule_proxy,present,2273,36,4,2273,2,0.08798944126704795,2273,1734,76.28684557853057,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+agv,LTE,berth_schedule_proxy,unknown,76,36,4,76,0,0.0,76,58,76.3157894736842,0.1,0,SPARSE_DESCRIPTIVE_ONLY,UTC berth window and quay-span overlap; no verified obstruction
+agv,NR_NSA,berth_schedule_proxy,absent,1756,21,4,1756,1,0.05694760820045558,1756,626,35.6492027334852,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+agv,NR_NSA,berth_schedule_proxy,not_applicable,9210,21,4,9210,6,0.06514657980456026,9210,3543,38.469055374592834,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+agv,NR_NSA,berth_schedule_proxy,present,1586,21,4,1586,2,0.12610340479192939,1586,710,44.76670870113493,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+agv,NR_NSA,berth_schedule_proxy,unknown,48,18,4,48,0,0.0,48,22,45.833333333333336,0.1,0,SPARSE_DESCRIPTIVE_ONLY,UTC berth window and quay-span overlap; no verified obstruction
+agv,NR_SA,berth_schedule_proxy,absent,5604,64,4,5604,0,0.0,5604,595,10.61741613133476,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+agv,NR_SA,berth_schedule_proxy,not_applicable,27990,64,4,27990,0,0.0,27990,2998,10.710968202929617,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+agv,NR_SA,berth_schedule_proxy,present,4649,64,4,4649,0,0.0,4649,664,14.282641428264142,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+agv,NR_SA,berth_schedule_proxy,unknown,157,61,4,157,0,0.0,157,16,10.19108280254777,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+agv,WIFI6,berth_schedule_proxy,absent,3767,46,4,3767,208,5.521635253517388,3767,262,6.955136713565171,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+agv,WIFI6,berth_schedule_proxy,not_applicable,20449,46,4,20449,1192,5.829135899065969,20449,1509,7.379333952760526,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+agv,WIFI6,berth_schedule_proxy,present,3266,46,4,3266,159,4.868340477648499,3266,201,6.154317207593387,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+agv,WIFI6,berth_schedule_proxy,unknown,118,43,4,118,7,5.932203389830509,118,8,6.779661016949152,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+quay_crane,LTE,berth_schedule_proxy,absent,14376,25,4,14376,13609,94.66471897607123,14376,485,3.373678352810239,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+quay_crane,LTE,berth_schedule_proxy,present,12271,23,4,12271,12090,98.5249775894385,12271,966,7.872219053051911,0.11,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+quay_crane,LTE,berth_schedule_proxy,unknown,103,40,4,103,100,97.0873786407767,103,3,2.912621359223301,0.11,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+quay_crane,NR_NSA,berth_schedule_proxy,absent,9343,17,4,9343,7829,83.79535481108852,9343,424,4.538156908915766,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+quay_crane,NR_NSA,berth_schedule_proxy,present,4755,12,4,4755,4297,90.36803364879074,4755,347,7.297581493165089,0.13,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+quay_crane,NR_NSA,berth_schedule_proxy,unknown,52,20,4,52,49,94.23076923076923,52,2,3.8461538461538463,0.10500000000000001,0,SPARSE_DESCRIPTIVE_ONLY,UTC berth window and quay-span overlap; no verified obstruction
+quay_crane,NR_SA,berth_schedule_proxy,absent,48395,81,4,48395,1371,2.8329372869098046,48395,23,0.04752557082343217,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+quay_crane,NR_SA,berth_schedule_proxy,present,34897,77,4,34897,12442,35.65349456973379,34897,452,1.2952402785339714,0.12,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+quay_crane,NR_SA,berth_schedule_proxy,unknown,348,138,4,348,39,11.206896551724139,348,3,0.8620689655172413,0.11,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+quay_crane,WIFI6,berth_schedule_proxy,absent,8965,15,4,8965,7,0.0780814277746793,8965,3,0.03346346904629113,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+quay_crane,WIFI6,berth_schedule_proxy,present,7175,12,4,7175,15,0.20905923344947736,7175,0,0.0,0.1,0,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+quay_crane,WIFI6,berth_schedule_proxy,unknown,60,24,4,60,0,0.0,60,0,0.0,0.1,0,SPARSE_DESCRIPTIVE_ONLY,UTC berth window and quay-span overlap; no verified obstruction
+yard_crane,LTE,berth_schedule_proxy,not_applicable,14932,25,4,9560,826,8.640167364016737,14932,1174,7.862309134744174,0.1,5372,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+yard_crane,LTE,berth_schedule_proxy,unknown,68,23,4,40,1,2.5,68,5,7.352941176470588,0.1,28,SPARSE_DESCRIPTIVE_ONLY,UTC berth window and quay-span overlap; no verified obstruction
+yard_crane,NR_NSA,berth_schedule_proxy,not_applicable,17926,30,4,14942,1621,10.848614643287378,17926,603,3.363829075086467,0.1,2984,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+yard_crane,NR_NSA,berth_schedule_proxy,unknown,74,29,4,58,8,13.793103448275861,74,2,2.7027027027027026,0.11,16,SPARSE_DESCRIPTIVE_ONLY,UTC berth window and quay-span overlap; no verified obstruction
+yard_crane,NR_SA,berth_schedule_proxy,not_applicable,30475,51,4,23904,5,0.020917001338688086,30475,6,0.019688269073010665,0.1,6571,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+yard_crane,NR_SA,berth_schedule_proxy,unknown,125,49,4,96,0,0.0,125,0,0.0,0.1,29,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+yard_crane,WIFI6,berth_schedule_proxy,not_applicable,22106,37,4,14352,44,0.30657748049052397,22106,46,0.20808830181851082,0.1,7754,DESCRIPTIVE,UTC berth window and quay-span overlap; no verified obstruction
+yard_crane,WIFI6,berth_schedule_proxy,unknown,94,35,4,58,0,0.0,94,0,0.0,0.1,36,SPARSE_DESCRIPTIVE_ONLY,UTC berth window and quay-span overlap; no verified obstruction

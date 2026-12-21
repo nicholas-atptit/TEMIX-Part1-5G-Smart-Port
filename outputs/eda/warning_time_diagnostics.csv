@@ -1,0 +1,141 @@
+record_type,relative_or_lead_seconds,positive_anchors,distinct_episodes,sessions,devices,result,timing_category,episodes_with_exact_10s_healthy_anchor,episodes_with_clean_pre_window_eligible_at_minus_10,pair_id,arm,trigger_by_minus_10
+OFFICIAL_HORIZON_LEAD,1.0,187.0,187.0,98.0,4.0,Less than ten seconds from anchor,,,,,,
+OFFICIAL_HORIZON_LEAD,2.0,206.0,206.0,104.0,4.0,Less than ten seconds from anchor,,,,,,
+OFFICIAL_HORIZON_LEAD,3.0,225.0,225.0,106.0,4.0,Less than ten seconds from anchor,,,,,,
+OFFICIAL_HORIZON_LEAD,4.0,227.0,227.0,106.0,4.0,Less than ten seconds from anchor,,,,,,
+OFFICIAL_HORIZON_LEAD,5.0,232.0,232.0,108.0,4.0,Less than ten seconds from anchor,,,,,,
+OFFICIAL_HORIZON_LEAD,6.0,238.0,238.0,109.0,4.0,Less than ten seconds from anchor,,,,,,
+OFFICIAL_HORIZON_LEAD,7.0,246.0,246.0,109.0,4.0,Less than ten seconds from anchor,,,,,,
+OFFICIAL_HORIZON_LEAD,8.0,252.0,252.0,111.0,4.0,Less than ten seconds from anchor,,,,,,
+OFFICIAL_HORIZON_LEAD,9.0,251.0,251.0,111.0,4.0,Less than ten seconds from anchor,,,,,,
+OFFICIAL_HORIZON_LEAD,10.0,250.0,250.0,110.0,4.0,Only the +10 endpoint can meet a full 10 seconds at this single anchor,,,,,,
+TAXONOMY_WARNING_OPPORTUNITY,,,345.0,,,Retrospective structural opportunity; detection and intervention not tested,abrupt_observed_step,171.0,69.0,,,
+TAXONOMY_WARNING_OPPORTUNITY,,,556.0,,,Retrospective structural opportunity; detection and intervention not tested,ambiguous_pattern,55.0,27.0,,,
+TAXONOMY_WARNING_OPPORTUNITY,,,667.0,,,Retrospective structural opportunity; detection and intervention not tested,gradual_observed_decline,24.0,15.0,,,
+TAXONOMY_WARNING_OPPORTUNITY,,,175.0,,,Retrospective structural opportunity; detection and intervention not tested,insufficient_pre_history,0.0,0.0,,,
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P001,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P001,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P002,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-4.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P002,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P003,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P003,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P004,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-3.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P004,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P005,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-35.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P005,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-44.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P006,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-39.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P006,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-30.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P007,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-40.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P007,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P008,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P008,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P009,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P009,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P010,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P010,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-46.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P011,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P011,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P012,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-1.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P012,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P013,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P013,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P014,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-42.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P014,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P015,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-46.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P015,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-5.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P016,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P016,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-20.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P017,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-19.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P017,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-23.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P018,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P018,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-42.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P019,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-45.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P019,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-37.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P020,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-7.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P020,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P021,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-43.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P021,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P022,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P022,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P023,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-47.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P023,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P024,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-44.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P024,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P025,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P025,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P026,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P026,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P027,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-41.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P027,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-47.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P028,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P028,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-45.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P029,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-45.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P029,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P030,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P030,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-42.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P031,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P031,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P032,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-42.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P032,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-42.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P033,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-27.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P033,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P034,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-47.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P034,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P035,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P035,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P036,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P036,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-13.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P037,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-33.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P037,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-23.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P038,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-1.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P038,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P039,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-1.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P039,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-34.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P040,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P040,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P041,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-44.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P041,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P042,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-29.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P042,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P043,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-23.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P043,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-34.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P044,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-4.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P044,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P045,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-6.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P045,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-43.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P046,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P046,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-2.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P047,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-2.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P047,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-35.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P048,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P048,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P049,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-38.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P049,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-39.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P050,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P050,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P051,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P051,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-40.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P052,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-40.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P052,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-1.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P053,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P053,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P054,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-5.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P054,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P055,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P055,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-30.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P056,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-44.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P056,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-33.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P057,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P057,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P058,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P058,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P059,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P059,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P060,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P060,event,False
+MATCHED_PRECURSOR_DIAGNOSTIC,,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P061,control,False
+MATCHED_PRECURSOR_DIAGNOSTIC,-38.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P061,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P062,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-47.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P062,event,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-46.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P063,control,True
+MATCHED_PRECURSOR_DIAGNOSTIC,-48.0,,,,,Retrospective UL fall relative to the first ten seconds of this window,,,,P063,event,True

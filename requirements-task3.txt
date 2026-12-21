@@ -1,0 +1,6 @@
+-r requirements-eda.txt
+joblib==1.5.2
+threadpoolctl==3.6.0
+scikit-learn==1.8.0
+lightgbm==4.6.0
+xgboost==3.2.0

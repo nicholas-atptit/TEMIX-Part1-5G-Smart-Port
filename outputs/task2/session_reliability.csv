@@ -1,0 +1,13 @@
+device_type,tech,sessions,completed_sessions,aborted_sessions,unique_devices,nominal_scheduled_seconds,recorded_window_seconds,observed_seconds,missing_in_recorded_window_seconds,completion_pct,link_loss_session_pct,observed_seconds_in_aborted_sessions,nominal_unobserved_post_abort_seconds,observed_abort_duration_min_s,observed_abort_duration_median_s,observed_abort_duration_max_s,last_observed_abort_ul_zero,last_observed_abort_full_packet_loss
+agv,LTE,39,39,0,4,23400,23400,23400,0,100.0,0.0,0,0,,,,0,0
+agv,NR_NSA,21,21,0,4,12600,12600,12600,0,100.0,0.0,0,0,,,,0,0
+agv,NR_SA,64,64,0,4,38400,38400,38400,0,100.0,0.0,0,0,,,,0,0
+agv,WIFI6,46,46,0,4,27600,27600,27600,0,100.0,0.0,0,0,,,,0,0
+quay_crane,LTE,46,44,2,4,27600,26750,26750,0,95.65217391304348,4.3478260869565215,350,850,47,175.0,303,0,0
+quay_crane,NR_NSA,29,22,7,4,17400,14150,14150,0,75.86206896551724,24.137931034482758,950,3250,3,118.0,266,0,0
+quay_crane,NR_SA,158,132,26,4,94800,83640,83640,0,83.54430379746836,16.455696202531644,4440,11160,3,166.0,467,0,0
+quay_crane,WIFI6,27,27,0,4,16200,16200,16200,0,100.0,0.0,0,0,,,,0,0
+yard_crane,LTE,25,25,0,4,15000,15000,15000,0,100.0,0.0,0,0,,,,0,0
+yard_crane,NR_NSA,30,30,0,4,18000,18000,18000,0,100.0,0.0,0,0,,,,0,0
+yard_crane,NR_SA,51,51,0,4,30600,30600,30600,0,100.0,0.0,0,0,,,,0,0
+yard_crane,WIFI6,37,37,0,4,22200,22200,22200,0,100.0,0.0,0,0,,,,0,0

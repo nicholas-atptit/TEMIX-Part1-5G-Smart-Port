@@ -1,0 +1,12 @@
+{
+  "expected_rows": 3455,
+  "fallback_queries": 0,
+  "maximum": 0.97434809231,
+  "minimum": 1.73282e-07,
+  "model_lock_sha256": "14b47191356b54e9be440e86709f42406555db24a8fdd696d482d1e8cb8b3c73",
+  "session_end_supplied_queries": 0,
+  "sha256": "4e263826720f24fbeec6d2a7d8b5d3ce395d1fd59be68f33ccaa34ba6a116f39",
+  "unique_queries": 3455,
+  "valid_history_queries": 3455,
+  "written_rows": 3455
+}

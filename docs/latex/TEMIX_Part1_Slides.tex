@@ -1,0 +1,444 @@
+% TEMIX Part 1 presentation.
+% Single source for TEMIX_Part1_Slides.pdf (pdflatex, 8 frames, 16:9).
+% The eight-frame narrative matches submission/TEMIX_Part1_Slides.pptx, which is
+% retained as the alternative presentation format.
+\documentclass[aspectratio=169,10pt,table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{newunicodechar}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{·}{\textperiodcentered}
+\newunicodechar{…}{\ldots}
+\newunicodechar{¹}{\textsuperscript{1}}
+\newunicodechar{²}{\textsuperscript{2}}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{graphicx}
+
+\graphicspath{{../../outputs/part1_slides/}{../../docs/assets/}}
+
+\definecolor{navy}{HTML}{16324A}
+\definecolor{teal}{HTML}{16736B}
+\definecolor{muted}{HTML}{526575}
+\definecolor{ink}{HTML}{1C2B38}
+\definecolor{rule}{HTML}{C3D0DA}
+\definecolor{pale}{HTML}{EEF4F8}
+\definecolor{rowalt}{HTML}{F6F9FB}
+\definecolor{passbg}{HTML}{D8EFDD}
+\definecolor{passfg}{HTML}{146B2E}
+\definecolor{amberbg}{HTML}{F7ECD2}
+\definecolor{amberfg}{HTML}{7D5A0A}
+\definecolor{failbg}{HTML}{F3DEDE}
+\definecolor{failfg}{HTML}{9D2B24}
+
+\useoutertheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamersize{text margin left=5mm,text margin right=5mm}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{1.4mm}%
+  {\scriptsize\bfseries\color{teal}\insertframesubtitle}\par\vspace{0.4mm}%
+  {\normalsize\bfseries\color{navy}\insertframetitle}\par
+}
+
+\setbeamertemplate{footline}{%
+  \hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.6mm,dp=1.6mm]{footlinebox}%
+      \hspace{5mm}{\tiny\color{muted}TEMIX · Part 1 · 5G connectivity feasibility and predictive QoS}%
+      \hfill{\tiny\color{muted}\insertframenumber{} / \inserttotalframenumber}\hspace{5mm}%
+    \end{beamercolorbox}}%
+}
+
+\setbeamercolor{footlinebox}{bg=white}
+
+\setbeamertemplate{itemize item}{\color{teal}\raisebox{0.15ex}{\tiny$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\color{teal}\tiny$\bullet$}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.02}
+
+\newenvironment{tight}{%
+  \begin{itemize}\setlength{\itemsep}{1.2pt}\setlength{\parskip}{0pt}\setlength{\topsep}{1pt}%
+  \setlength{\leftmargini}{3.4mm}}{\end{itemize}}
+
+\newcommand{\kicker}[1]{{\scriptsize\bfseries\color{teal}#1}}
+\newcommand{\sechead}[1]{{\scriptsize\bfseries\color{teal}#1}}
+\newcommand{\smallnote}[1]{{\tiny\color{muted}\raggedright #1\par}}
+
+\newtcolorbox{notebox}[1][]{colback=pale,colframe=navy,boxrule=0pt,arc=0pt,
+  left=3pt,right=3pt,top=2.2pt,bottom=2.2pt,boxsep=0.5pt,
+  leftrule=1.6pt,toprule=0pt,bottomrule=0pt,rightrule=0pt,#1}
+
+% Coloured verdict cell used by the 12-cell matrix (p-column content).
+\newcommand{\mcell}[3]{%
+  \cellcolor{#1}%
+  \parbox[c][1.35cm][c]{0.98\linewidth}{\centering
+    {\scriptsize #2}\par\vspace{0.4mm}{\scriptsize\bfseries\color{#3}#3}}%
+}
+
+\begin{document}
+
+% ------------------------------------------------------------------- 1 title
+\begin{frame}[t]
+\vspace{-2mm}
+\kicker{TEMIX · PART 1 · 5G SMART PORT ASSESSMENT}\par\vspace{1mm}
+{\fontsize{25}{28}\selectfont\bfseries\color{navy}Is 5G really needed?}\par\vspace{0.5mm}
+{\footnotesize\color{muted}Connectivity feasibility and 10-second early warning for remote cranes and AGVs at a Vietnamese container terminal}\par
+\vspace{1mm}
+{\color{rule}\rule{\linewidth}{0.4pt}}
+\vspace{1.5mm}
+
+\begin{columns}[T]
+\begin{column}{0.47\linewidth}
+\sechead{THE QUESTION}\par\vspace{1pt}
+\begin{tight}
+\scriptsize
+\item \textbf{Remote cranes:} 4 HD camera streams need uplink; remote commands need low latency.
+\item \textbf{AGVs:} telemetry plus a hard safety-stop latency bound.
+\item \textbf{Options on the table:} public LTE, 5G NSA, 5G SA, private Wi-Fi 6, or a mix.
+\item \textbf{Management asks:} which connectivity for which machine, what evidence, and what happens when the link degrades?
+\end{tight}
+\end{column}
+\begin{column}{0.47\linewidth}
+\sechead{ASSESSMENT OBJECTIVES}\par\vspace{1pt}
+\begin{tight}
+\scriptsize
+\item \textbf{Task 1 —} audit a 14-day synthetic campaign: coverage, quality, fair comparisons.
+\item \textbf{Task 2 —} decide 12 device × technology cells against the supplied requirements.
+\item \textbf{Task 3 —} predict P(UL < 30 Mbps or link loss) within the next 10 s.
+\item \textbf{Task 4 —} a two-page pilot proposal with fallback and responsible-AI rules.
+\end{tight}
+\end{column}
+\end{columns}
+
+\vspace{1.5mm}
+\begin{notebox}
+{\scriptsize\bfseries\color{navy}Requirements (requirements.csv)\quad}
+{\scriptsize Quay crane ≥30 Mbps UL for 99\% · RTT ≤50 ms at P99.9 \quad|\quad Yard crane ≥20 Mbps for 99\% · ≤50 ms at P99.9 \quad|\quad AGV ≥2 Mbps for 99.9\% · ≤30 ms at P99.99}
+\end{notebox}
+\vspace{0.5mm}
+\smallnote{All campaign data are synthetic. Evidence from Tasks 1–3 of the candidate package; presentation 10 min + Q\&A.}
+\end{frame}
+
+% ------------------------------------------------------------------- 2 audit
+\begin{frame}[t]
+\frametitle{Campaign overview and data-quality findings}
+\framesubtitle{TASK 1 · DATA AUDIT}
+
+\begin{columns}[T]
+\begin{column}{0.47\linewidth}
+\includegraphics[width=\linewidth]{slide2_coverage.png}\par
+\vspace{0.5mm}
+\smallnote{Uneven exposure dominates pooled summaries: 12.6k–83.6k s per cell; 43 of 224 tech × day × shift cells empty.}\par
+\vspace{1.5mm}
+\begin{tight}
+\footnotesize
+\item \textbf{5–18 Oct 2026 (UTC+7),} 12 probes, 4 technologies, 1 Hz, 329,524 rows
+\item \textbf{573 campaign sessions} (538 completed, 35 aborted, 0 missing) + 267 held out from Task 3
+\item \textbf{34 ship calls} as a schedule-based berth proxy
+\end{tight}
+\end{column}
+\begin{column}{0.50\linewidth}
+\sechead{ISSUES THAT CHANGE CONCLUSIONS}\par\vspace{1mm}
+{\tiny
+\begin{tabular}{@{}p{3.55cm}p{3.05cm}@{}}
+\toprule
+\rowcolor{navy}\color{white}\textbf{Issue (evidence)} & \color{white}\textbf{Handling} \\
+\midrule
+\textbf{984 exact duplicate rows} & one representative per session-second \\
+\rowcolor{rowalt}
+\textbf{22,872 UL rows > 500 Mbps — all on R03, integers, median 92,299} & unit suspect; excluded from strict UL, bounds reported \\
+\textbf{24,827 negative one-way delays (one device)} & OWD unused; RTT retained \\
+\rowcolor{rowalt}
+\textbf{1,609 zero-UL rows, all Wi-Fi 6} & kept as recorded UL \\
+\textbf{1,325 origin coordinates; 66,201 rows with AP label only} & geometry/spatial only; no AP attribution \\
+\rowcolor{rowalt}
+\textbf{35 aborts only on quay cranes (26/158 on 5G SA); 15,260 s unobserved} & kept as failure evidence; conservative scenario C \\
+\textbf{7,538 coincident device-seconds across sessions} & distinct sessions; block resampling \\
+\bottomrule
+\end{tabular}}
+\par
+\vspace{1.5mm}
+\smallnote{Fair comparisons: 3 pre-set levels — all 18 pairs descriptive (A); 18/18 coarse conditional (B); only 5/18 fine contrasts supported (C), 12 insufficient, 1 not comparable. Technology assignment was not randomised.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% --------------------------------------------------------------- 3 feasibility
+\begin{frame}[t]
+\frametitle{Feasibility results: 2 of 12 cells meet both observed thresholds}
+\framesubtitle{TASK 2 · FEASIBILITY}
+
+\begin{columns}[T]
+\begin{column}{0.66\linewidth}
+{\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}p{1.0cm}p{2.02cm}p{2.02cm}p{2.02cm}p{2.02cm}@{}}
+\toprule
+\rowcolor{navy}\color{white}\textbf{Device} & \color{white}\textbf{LTE} & \color{white}\textbf{5G NSA} & \color{white}\textbf{5G SA} & \color{white}\textbf{Wi-Fi 6} \\
+\midrule
+\cellcolor{navy}\color{white}\textbf{Quay crane} &
+\cellcolor{failbg}{\scriptsize 3.56\% UL\newline 209.3 ms P99.9\newline \textbf{\color{failfg}Fails}} &
+\cellcolor{failbg}{\scriptsize 13.96\% UL\newline 183.6 ms P99.9\newline \textbf{\color{failfg}Fails}} &
+\cellcolor{failbg}{\scriptsize 83.44\% UL\newline 60.4 ms P99.9\newline \textbf{\color{failfg}Fails}} &
+\cellcolor{passbg}{\scriptsize 99.86\% UL\newline 40.0 ms P99.9\newline \textbf{\color{passfg}Meets}} \\
+\rowcolor{rowalt}
+\cellcolor{navy}\color{white}\textbf{Yard crane} &
+\cellcolor{amberbg}{\scriptsize 91.39\% UL\newline 209.8 ms P99.9\newline \textbf{\color{amberfg}Fails*}} &
+\cellcolor{amberbg}{\scriptsize 89.14\% UL\newline 140.6 ms P99.9\newline \textbf{\color{amberfg}Fails*}} &
+\cellcolor{passbg}{\scriptsize 99.98\% UL\newline 45.0 ms P99.9\newline \textbf{\color{passfg}Meets*}} &
+\cellcolor{amberbg}{\scriptsize 99.69\% UL\newline 239.6 ms P99.9\newline \textbf{\color{amberfg}Fails*}} \\
+\cellcolor{navy}\color{white}\textbf{AGV} &
+\cellcolor{failbg}{\scriptsize 99.97\% UL\newline 273.0 ms P99.99\newline \textbf{\color{failfg}Fails}} &
+\cellcolor{failbg}{\scriptsize 99.93\% UL\newline 263.1 ms P99.99\newline \textbf{\color{failfg}Fails}} &
+\cellcolor{failbg}{\scriptsize 100.00\% UL\newline 182.3 ms P99.99\newline \textbf{\color{failfg}Fails}} &
+\cellcolor{failbg}{\scriptsize 94.33\% UL\newline 619.3 ms P99.99\newline \textbf{\color{failfg}Fails}} \\
+\bottomrule
+\end{tabular}}
+\vspace{1mm}
+
+\smallnote{Cell: observed UL time-availability · RTT at the required percentile · verdict. \textbf{*} Yard-crane UL magnitude unresolved (device R03): strict estimates shown, scheduled bounds 78.4–99.98\% for 5G SA.}
+\end{column}
+\begin{column}{0.32\linewidth}
+\begin{tight}
+\scriptsize
+\item \textbf{Two observed passes:} quay Wi-Fi 6 (99.864\%, 40.0 ms) and yard 5G SA (99.979\%, 45.0 ms).
+\item \textbf{All AGV arms miss 30 ms P99.99:} best is 5G SA at 182.3 ms.
+\item \textbf{Assurance insufficient everywhere:} 1.26–83.64 expected tail rows per cell.
+\item \textbf{Conservative abort scenario:} quay 5G SA UL drops to 73.6\%, cellular RTT quantiles infinite; Wi-Fi 6 unchanged.
+\item \textbf{Where it fails:} berth proxy 35.7\% vs 2.8\% UL misses; 06–12h 24.4\% vs 2.1\% at night.
+\end{tight}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------ 4 recommendations
+\begin{frame}[t]
+\frametitle{Technology recommendations across all three device categories}
+\framesubtitle{TASK 2 · RECOMMENDATIONS}
+
+{\tiny
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.15cm}p{3.95cm}p{4.25cm}p{4.95cm}@{}}
+\toprule
+\rowcolor{navy}\color{white}\textbf{Device} & \color{white}\textbf{Recommendation (pilot basis)} & \color{white}\textbf{Evidence} & \color{white}\textbf{What must change / be assumed} \\
+\midrule
+\cellcolor{navy}\color{white}\textbf{Quay cranes} &
+Private Wi-Fi 6 on the measured crane corridor, with an independently enforced local safe pause. &
+Wi-Fi 6 99.864\% UL, 40.0 ms P99.9, 0/27 aborts; 5G SA 83.439\%, 60.4 ms, 26/158 aborts. &
+Instrument AP identity and roaming; test interference, concurrent camera load and redundant coverage; fail-safe handoff at berth extremes. 5G SA secondary only after failover tests. \\
+\rowcolor{rowalt}
+\cellcolor{navy}\color{white}\textbf{Yard cranes} &
+Conditional 5G SA pilot after re-measuring the disputed uplink scale and all scheduled exposure. &
+5G SA 99.979\% strict UL, 45.0 ms P99.9; scheduled bounds 78.4–99.98\%. Wi-Fi 6 missed RTT (239.6 ms). &
+Recalibrate UL units across stack geometries; confirm operator coverage and QoS commitments; test handovers and cell-edge coverage; local safe hold and supervised handback. \\
+\cellcolor{navy}\color{white}\textbf{AGVs} &
+Keep time-critical control on-board; wireless only for supervised traffic and telemetry until a route trial verifies P99.99. &
+All four miss 30 ms P99.99: 182.3 (5G SA), 263.1 (NSA), 273.0 (LTE), 619.3 (Wi-Fi 6) ms; Wi-Fi 6 also misses UL (94.33\%). &
+Route trials with added cells, private 5G SA and on-site edge breakout; verify fail-safe with independent route traversals and measured switchover. \\
+\bottomrule
+\end{tabular}}
+\vspace{1.2mm}
+\begin{notebox}
+{\scriptsize\bfseries\color{navy}Assumptions:\quad}
+{\scriptsize\raggedright synthetic campaign; no network slicing, QoS flow or operator SLA is assumed; LTE and 5G NSA failed both crane requirements in every tested cell configuration; fallbacks are local and independent of the network. These are pilot candidates, not deployment approvals.\par}
+\end{notebox}
+\end{frame}
+
+
+
+% ------------------------------------------------------------------ 5 method
+\begin{frame}[t]
+\frametitle{Predictive QoS: a 10-second drop warning from trailing history}
+\framesubtitle{TASK 3 · METHOD}
+
+\begin{columns}[T]
+\begin{column}{0.435\linewidth}
+\sechead{TARGET}\par\vspace{0.5mm}
+\begin{tight}
+\scriptsize
+\setlength{\itemsep}{0.2pt}
+\item For each query: quay crane on 5G SA with a healthy link (UL ≥ 40 Mbps over the last 10 s) and 60 s of 1 Hz history.
+\item Predict P(UL < 30 Mbps at any second in t+1…t+10 s, or the link is lost).
+\item Only the UL part is observable: 35 aborts have no loss-onset timestamp; all end below 30 Mbps (max 3.6).
+\end{tight}
+\vspace{0.3mm}
+\sechead{FEATURES (278, FIVE GROUPS)}\par\vspace{0.5mm}
+\begin{tight}
+\scriptsize
+\setlength{\itemsep}{0.2pt}
+\item \textbf{UL/DL level 76 · UL/DL change 49:} trailing means, percentiles, slopes, run lengths over 1–60 s.
+\item \textbf{Radio 72 · latency \& loss 72:} SINR/RSRP, RTT, packet loss over 5–60 s windows.
+\item \textbf{Context 9:} position, cell distance, serving changes, time of day.
+\item Only data at or before the anchor; future-perturbation test confirmed identical features.
+\end{tight}
+\end{column}
+
+\begin{column}{0.535\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
+  \fill[pale,draw=rule] (0,2.72) rectangle (6.9,4.40);
+  \node[anchor=north west,text=teal,font=\tiny\bfseries] at (0.08,4.36) {ANCHOR CONSTRUCTION (1 Hz GRID)};
+  % history segment
+  \fill[navy] (0.15,3.42) rectangle (4.65,4.05);
+  \node[text=white,align=center] at (2.40,3.735) {\textbf{60 s trailing history}\\(t−59 … t)};
+  % horizon segment
+  \fill[orange!55!brown] (4.65,3.42) rectangle (5.85,4.05);
+  \node[text=white,align=center] at (5.25,3.735) {\textbf{horizon}\\t+1 … t+10};
+  % healthy rail (last 10 s of history)
+  \fill[teal] (4.06,3.31) rectangle (4.65,3.38);
+  \node[anchor=north east,text=teal] at (3.95,3.28) {healthy 10 s = last 10 s of the history, all UL ≥ 40 Mbps};
+  % anchor marker
+  \draw[navy,line width=0.9pt] (4.65,3.22) -- (4.65,4.32);
+  \node[anchor=south,text=navy,font=\tiny\bfseries] at (4.65,4.30) {anchor t};
+  % label rule
+  \node[anchor=north west,text=muted,align=left,text width=6.7cm] at (0.15,3.02)
+    {label = 1 if UL < 30 Mbps at any second in the horizon, or the link is lost; bar not to scale (60 s : 10 s).};
+\end{tikzpicture}
+
+\vspace{0.1mm}
+\sechead{CHRONOLOGICAL VALIDATION — WHOLE DAYS, WHOLE SESSIONS}\par\vspace{0.6mm}
+{\tiny
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{@{}p{1.62cm}p{1.44cm}p{1.44cm}p{1.62cm}@{}}
+\cellcolor{navy}\color{white}\centering\textbf{Fit 5–9 Oct}\newline 20,390 labels &
+\cellcolor{blue!55!navy}\color{white}\centering\textbf{Calibrate}\newline 10 Oct &
+\cellcolor{teal}\color{white}\centering\textbf{Threshold}\newline 11 Oct &
+\cellcolor{yellow!20!black}\color{white}\centering\textbf{Evaluate}\newline 12–14 Oct\newline 14,407 labels \\
+\end{tabular}}
+\vspace{0.3mm}
+
+\smallnote{42,921 of 74,628 complete-history seconds are healthy anchors (2,314 positive anchors across 316 episodes, 39,945 negative, 662 unresolved); 267 held-out sessions (3,455 queries) were quarantined with a device-time embargo and opened only after model, calibrator and threshold lock.}
+\end{column}
+\end{columns}
+
+\vspace{-1.4mm}
+\begin{notebox}
+{\scriptsize\bfseries\color{navy}Families:\quad}
+{\scriptsize prevalence baseline · 3-feature rules · L2 logistic (locked) · balanced logistic · LightGBM · XGBoost.}
+\end{notebox}
+\end{frame}
+
+% ----------------------------------------------------------------- 6 results
+\begin{frame}[t]
+\frametitle{Model performance and the limits of the warning}
+\framesubtitle{TASK 3 · RESULTS}
+
+\begin{columns}[T]
+\begin{column}{0.55\linewidth}
+\includegraphics[width=\linewidth]{slide6_models.png}\par
+\vspace{0.5mm}
+\smallnote{Temporal block: 14,407 labelled anchors, 790 positive (5.48\%); 3 evaluation days.}\par
+\vspace{1mm}
+\begin{tight}
+\scriptsize
+\item \textbf{Discrimination:} AP 0.300 vs 0.072 for the rule baseline; at a common 4.99\% FPR recall 35.19\% vs 8.10\%.
+\item \textbf{Locked operating threshold:} 37.72\% recall at 6.10\% FPR — and 63.2 false-alarm clusters per labelled session-hour.
+\item \textbf{Event coverage:} 50/477 episodes detected; exactly 10 s ahead for 29/477. 133 episodes had an eligible anchor; first-hit attribution assigns 103 of them an opportunity (81 at −10 s, 35.8\% timely).
+\end{tight}
+\end{column}
+
+\begin{column}{0.42\linewidth}
+\begin{notebox}
+\sechead{WHAT THE NUMBERS DO NOT SAY}\par\vspace{1mm}
+\begin{tight}
+\scriptsize
+\item \textbf{Link loss is unlabelled:} the target is the observable UL-drop proxy only.
+\item \textbf{Not calibrated:} top bin 0.42 predicted vs 0.26 observed; low bin 0.004 vs 0.023.
+\item \textbf{No actuation margin:} 10 s is a timestamp lead; sensing, scoring and crane reaction are extra.
+\item \textbf{Small sample:} 3 evaluation days; 344 episodes had no healthy anchor in the prior 10 s.
+\item \textbf{Colab tuning (300 trials: 186 completed)} raised development AP 0.529→0.535 with no operating-day gain; not adopted.
+\item \textbf{Rare-event tails are unverifiable} at 99.9\%/99.99\% with this exposure.
+\end{tight}
+\end{notebox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------ 7 architecture
+\begin{frame}[t]
+\frametitle{Proposed architecture: measured findings, proposed design, assumptions}
+\framesubtitle{TASK 4 · ARCHITECTURE}
+
+\includegraphics[width=\linewidth]{proposal_architecture.png}\par
+\vspace{0.3mm}
+\smallnote{Figure 1 of the two-page proposal. Independent safety controllers on every machine operate through radio, edge or model failure.}\par
+\vspace{1mm}
+
+\begin{columns}[T]
+\begin{column}{0.48\linewidth}
+\begin{tight}
+\scriptsize
+\item \textbf{Two classes of traffic:} camera uplink (capacity) and control (latency, reliability) — separated in tests.
+\item \textbf{Per-machine paths:} quay Wi-Fi 6 primary with a separate 5G SA path; yard 5G SA pilot; AGV 5G SA route trial.
+\item \textbf{Local safety independent of the network:} interlock, safe hold, onboard stop.
+\end{tight}
+\end{column}
+\begin{column}{0.48\linewidth}
+\begin{tight}
+\scriptsize
+\item \textbf{One segmented on-site OT gateway} and one edge node for video, telemetry and fleet coordination.
+\item \textbf{Only quay NR\_SA telemetry enters} the locked pQoS model; predictions are logged in shadow mode.
+\item \textbf{Proposed, not measured:} private 5G, edge breakout, extra cells and operator QoS are pilot hypotheses.
+\end{tight}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 8 pilot plan
+\begin{frame}[t]
+\frametitle{Pilot plan, measurable KPIs and conclusions}
+\framesubtitle{TASK 4 · PILOT PLAN}
+
+{\tiny
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.0cm}p{12.7cm}@{}}
+\toprule
+\rowcolor{navy}\color{white}\textbf{Pilot measure} & \color{white}\textbf{Acceptance or reporting rule (from the proposal)} \\
+\midrule
+\textbf{\color{navy}UL and tail RTT} & Quay ≥30 Mbps for 99\% and P99.9 ≤50 ms · Yard ≥20 Mbps for 99\% and P99.9 ≤50 ms · AGV ≥2 Mbps for 99.9\% and P99.99 ≤30 ms \\
+\rowcolor{rowalt}
+\textbf{\color{navy}Loss and failover} & Losses per equipment-hour; duration P95 and max; joint loss; transition P95/P99; command or video gap — limits agreed with OEMs before drills \\
+\textbf{\color{navy}Operational impact} & Interruptions per equipment-hour; halted minutes; manual handbacks — compared with the current workflow by route or shift \\
+\rowcolor{rowalt}
+\textbf{\color{navy}Prediction and safety} & AP; recall at fixed FPR; false-alarm clusters per monitored hour; end-to-end lead ≥10 s; zero unsafe motion or restart in scripted drills \\
+\bottomrule
+\end{tabular}}
+\vspace{1mm}
+\smallnote{PILOT DESIGN: one unit per category in a controlled area; calibrated UL probes; synchronized loss, recovery and heartbeat logs; repeat across independent devices, routes, shifts and days; drills before supervised trials.}
+\vspace{2mm}
+
+\begin{columns}[T]
+\begin{column}{0.47\linewidth}
+\sechead{CONCLUSIONS}\par\vspace{0.5mm}
+\begin{tight}
+\scriptsize
+\item Show, don't assume: 2/12 cells passed observed thresholds; no cell has SLA-grade assurance.
+\item Recommended pilot split: Wi-Fi 6 (quay), conditional 5G SA (yard), onboard control + supervised wireless (AGV).
+\item pQoS is a supplementary shadow-mode signal with no motion authority.
+\end{tight}
+\end{column}
+\begin{column}{0.47\linewidth}
+\sechead{ACCOUNTABILITY \& NEXT STEPS}\par\vspace{0.5mm}
+\begin{tight}
+\scriptsize
+\item Operators keep stop authority; OEMs define safe states; an independent assessor validates them; the port safety lead signs off.
+\item One command reproduces every table, figure and the 3,455-row prediction CSV; 41 tests pass.
+\end{tight}
+\end{column}
+\end{columns}
+
+\vspace{1mm}
+\begin{notebox}
+{\tiny AI use: Codex drafted code, reports and proposal; Hermes Agent (DeepSeek) ran the final audit, reproduction runner and this deck. All numbers recomputed from audited tables; see the report AI-use disclosure.}
+\end{notebox}
+\end{frame}
+
+\end{document}

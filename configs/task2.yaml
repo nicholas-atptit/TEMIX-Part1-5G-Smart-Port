@@ -1,0 +1,16 @@
+# Task 2 estimands and screens locked before final comparisons.
+# Thresholds come from the original requirements.csv, not this file.
+confidence_level: 0.95
+seed: 20261210
+bootstrap_replications: 1000
+primary_calendar_block_days: 2
+robustness_calendar_block_days: [1, 3]
+min_observed_calendar_days_per_arm: 8
+min_paired_days_for_contrast_interval: 8
+min_valid_replication_fraction: 0.90
+min_sessions_per_diagnostic_stratum: 3
+min_observations_per_diagnostic_stratum: 100
+nominal_abort_failure_markers_per_session: 1
+distance_bins_m: [0, 250, 500, 750, 1000]
+rsrp_bins_dbm: [-140, -100, -90, -80, -40]
+sinr_bins_db: [-100, 0, 10, 20, 100]

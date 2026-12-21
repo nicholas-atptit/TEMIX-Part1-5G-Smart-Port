@@ -1,0 +1,25 @@
+seed: 20261211
+backend: local_cpu
+cloud_authorization: unavailable
+threads: 1
+windows: [5, 10, 20, 30, 60]
+lags_s: [1, 5, 10, 20, 30, 59]
+# Index 0 is the first calendar day of the authorized development campaign.
+tuning_validation_days: [3, 4]
+calibration_day: 5
+operating_day: 6
+evaluation_start_day: 7
+false_positive_rates: [0.01, 0.05, 0.10]
+primary_false_positive_rate: 0.05
+simplicity_ap_margin: 0.010
+simplicity_recall_margin: 0.025
+simplicity_timely_warning_margin: 0.025
+calibration_min_brier_improvement: 0.0005
+isotonic_min_positive_episodes: 100
+isotonic_min_calendar_days: 4
+tree_budget: 220
+tree_early_stopping_rounds: 20
+learning_rate: 0.05
+logistic_c: 0.15
+lightgbm: {num_leaves: 12, max_depth: 4, min_child_samples: 100, reg_alpha: 0.5, reg_lambda: 2.0}
+xgboost: {max_depth: 3, min_child_weight: 10, reg_alpha: 0.5, reg_lambda: 3.0}

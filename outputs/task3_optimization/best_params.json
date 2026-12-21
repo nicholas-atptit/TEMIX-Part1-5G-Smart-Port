@@ -1,0 +1,67 @@
+{
+  "candidate_dev_ap": 0.5350727520674113,
+  "candidate_sha256": "dc5095b4b079ebc982998c53d443093a7cadea01683619b631bd9b56620582f3",
+  "chosen_family": "M2",
+  "chosen_feature_set": "full",
+  "deployment_rounds": null,
+  "final_seed": 20351211,
+  "locked_baseline_dev_ap": 0.5291299211803608,
+  "operating_thresholds": {
+    "0.01": 0.32671448561861277,
+    "0.05": 0.12937318029876527,
+    "0.10": 0.08886124981311261
+  },
+  "parameters": {
+    "C": 0.07379427715007912,
+    "class_weight": null
+  },
+  "per_family": {
+    "M2": {
+      "params": {
+        "C": 0.07379427715007912,
+        "class_weight": null,
+        "feature_set": "full"
+      },
+      "trial": 14,
+      "trial_mean_ap": 0.5350727520674113
+    },
+    "M3": {
+      "params": {
+        "colsample_bytree": 0.6583595206710132,
+        "feature_set": "long_30_to_60",
+        "learning_rate": 0.04980953103683727,
+        "max_bin": 63,
+        "max_depth": 5,
+        "min_child_samples": 50,
+        "n_estimators": 270,
+        "num_leaves": 7,
+        "reg_alpha": 0.03732421312728647,
+        "reg_lambda": 4.988195669361349,
+        "subsample": 0.7412153789492943
+      },
+      "trial": 13,
+      "trial_mean_ap": 0.4683303452653206
+    },
+    "M4": {
+      "params": {
+        "colsample_bytree": 0.7285936665743179,
+        "feature_set": "throughput",
+        "gamma": 0.04858811207910593,
+        "learning_rate": 0.017754278560221746,
+        "max_bin": 256,
+        "max_depth": 5,
+        "min_child_weight": 30.766318083772862,
+        "n_estimators": 210,
+        "reg_alpha": 0.09385216479505053,
+        "reg_lambda": 2.1786584202885484,
+        "scale_pos_weight": 3.417341630175535,
+        "subsample": 0.9684638115847848
+      },
+      "trial": 213,
+      "trial_mean_ap": 0.49363547489194165
+    }
+  },
+  "protocol_sha256": "639fcd768623a53cd8fc2acd1adc699a4e948f62cb3c585be517157cebdb3814",
+  "selection_scope": "TEMPORAL_DEVELOPMENT_REUSED_FOR_TUNING",
+  "training_bundle_sha256": "fbf3f0adee21f31e5463d174e92ddad7334cc1f4a15995852fedab316b9c5e6a"
+}

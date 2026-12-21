@@ -1,0 +1,12 @@
+# Install in an authorized hosted Colab runtime only.
+optuna==4.5.0
+numpy==2.2.6
+pandas==3.0.1
+pyarrow==23.0.1
+scipy==1.16.1
+scikit-learn==1.8.0
+joblib==1.5.2
+threadpoolctl==3.6.0
+xgboost==3.2.0
+lightgbm==4.6.0
+matplotlib==3.10.5
