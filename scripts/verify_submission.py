@@ -41,6 +41,11 @@ def has_term(text: str, term: str) -> bool:
     return term.lower() in norm(text).lower()
 
 
+def squash(s: str) -> str:
+    """Ignore whitespace: PyMuPDF drops some spaces between Vietnamese words."""
+    return ''.join(s.split()).lower()
+
+
 # 1. exactly seven deliverables
 expected = {'TEMIX_Part1_Report.pdf', 'TEMIX_Part1_Report.docx', 'TEMIX_Part1_Proposal.pdf',
             'TEMIX_Part1_Proposal.docx', 'TEMIX_Part1_Slides.pdf', 'TEMIX_Part1_Slides.pptx',
@@ -112,12 +117,12 @@ check('submission CSV == deliverables CSV',
 # 7. slide text invariants
 slides = [pg.get_text() for pg in pymupdf.open(str(SUB / 'TEMIX_Part1_Slides.pdf'))]
 allt = '\n'.join(slides)
-for term in ('12 device', '99.86', '40.0', '99.98', '45.0', '182.3', '619.3', '0.300', '0.072', 'AI use'):
-    check(f'slides mention: {term}', term in allt)
+for term in ('2/12', '99.86', '40.0', '99.98', '45.0', '182.3', '619.3', '0.300', '0.072', 'Sử dụng AI'):
+    check(f'slides mention: {term}', squash(term) in squash(allt))
 check('slide titles in expected order',
-      all(has_term(slides[i], k) for i, k in enumerate(['5G smart port', 'Data audit', 'Feasibility',
-                                                         'Recommendations', 'Method', 'Results',
-                                                         'Architecture', 'Pilot plan'])))
+      all(squash(k) in squash(slides[i]) for i, k in enumerate(['5G smart port', 'Kiểm tra dữ liệu', 'Khả thi',
+                                                         'Khuyến nghị', 'Phương pháp', 'Kết quả',
+                                                         'Kiến trúc', 'Kế hoạch pilot'])))
 
 ok = sum(1 for _, b, _ in results if b)
 print(f'\n{ok}/{len(results)} submission checks passed')

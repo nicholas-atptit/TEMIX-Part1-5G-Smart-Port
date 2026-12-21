@@ -215,8 +215,8 @@ def style(tmp_docx: Path, out_docx: Path, *, kind: str) -> Path:
         shape.height = int(shape.height * target / shape.width)
         shape.width = int(target)
     cp = doc.core_properties
-    cp.author = "Luong Minh Quan"
-    cp.last_modified_by = "Luong Minh Quan"
+    cp.author = "Lương Minh Quân"
+    cp.last_modified_by = "Lương Minh Quân"
     cp.title = layout["title"]
     out_docx.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out_docx))

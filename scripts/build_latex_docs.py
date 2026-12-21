@@ -6,7 +6,7 @@ Single source of truth is docs/latex/*.tex:
   TEMIX_Part1_Slides.tex   -> submission/TEMIX_Part1_Slides.pdf   (.pptx stays the
                               PowerPoint render of the same 8-slide narrative)
 
-PDF is compiled by pdflatex; DOCX is converted from the SAME .tex by pandoc and
+PDF is compiled by XeLaTeX; DOCX is converted from the SAME .tex by pandoc and
 then styled with python-docx (pandoc does not carry the page layout or the
 caption numbers).
 
@@ -44,12 +44,12 @@ def pdf_pages(pdf: Path) -> int:
 
 
 def compile_tex(tex: Path) -> Path:
-    """Run pdflatex twice (refs, LastPage) and return the PDF path."""
+    """Run xelatex twice (refs, LastPage) and return the PDF path."""
     for _ in range(2):
-        run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", tex.name], cwd=TEX_DIR)
+        run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", tex.name], cwd=TEX_DIR)
     pdf = tex.with_suffix(".pdf")
     if not pdf.exists():
-        raise RuntimeError(f"pdflatex produced no PDF for {tex.name}")
+        raise RuntimeError(f"xelatex produced no PDF for {tex.name}")
     return pdf
 
 

@@ -1,13 +1,11 @@
 % TEMIX Part 1 concept proposal.
 % Single source for:
-%   TEMIX_Part1_Proposal.pdf   (pdflatex, exactly 2 pages)
+%   TEMIX_Part1_Proposal.pdf   (XeLaTeX, exactly 2 pages)
 %   TEMIX_Part1_Proposal.docx  (pandoc from this file)
 % Figures and numbers come from the audited Task 1--3 outputs.
 \documentclass[10pt,a4paper]{article}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage{fontspec}
 \usepackage[margin=18mm,top=14mm,bottom=16mm]{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -20,7 +18,7 @@
 \newunicodechar{·}{\textperiodcentered}
 \newunicodechar{≥}{\ensuremath{\geq}}
 \newunicodechar{≤}{\ensuremath{\leq}}
-\hypersetup{pdftitle={TEMIX Part 1 - Smart Port Connectivity Proposal},pdfauthor={Luong Minh Quan}}
+\hypersetup{pdftitle={TEMIX Part 1 - Smart Port Connectivity Proposal},pdfauthor={Lương Minh Quân}}
 
 \titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{0.7em}{}
 \titlespacing*{\section}{0pt}{7pt plus 2pt}{3pt}
@@ -30,7 +28,7 @@
 
 \title{\Large\bfseries Smart Port Connectivity: A Staged Pilot for Remote Cranes\\
 and Automated Guided Vehicles at a Vietnamese Container Terminal\vspace{-6pt}}
-\author{Luong Minh Quan\\[1pt]\small Independent researcher, Hanoi, Vietnam\vspace{-8pt}}
+\author{Lương Minh Quân\vspace{-8pt}}
 \date{\small Round 1 concept proposal, December 2026\vspace{-14pt}}
 
 \begin{document}
@@ -105,6 +103,6 @@ Prediction and safety & Average precision, recall at fixed FPR, false-alarm clus
 
 \section*{AI use}
 \begingroup\footnotesize
-OpenAI Codex and Hermes Agent (DeepSeek) assisted with code implementation, debugging, refactoring and documentation. Anthropic Claude Code assisted with the consistency audit, language revision, figure preparation and document layout. The author directed the problem formulation, methods, experimental design, analysis and conclusions, reviewed and tested the AI-assisted work, and takes full responsibility for it. Reported results were checked against the audited outputs by the committed verification suite.\par\endgroup
+OpenAI Codex and Hermes Agent (DeepSeek) assisted with code implementation, debugging, refactoring and documentation. Anthropic Claude Code assisted with the consistency audit, rewriting and language revision, translation of the presentation into Vietnamese, figure preparation and document layout. The author directed the problem formulation, methods, experimental design, analysis and conclusions, reviewed and tested the AI-assisted work, and takes full responsibility for it. Reported results were checked against the audited outputs by the committed verification suite.\par\endgroup
 
 \end{document}

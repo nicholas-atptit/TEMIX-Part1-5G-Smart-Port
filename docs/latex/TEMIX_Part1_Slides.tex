@@ -1,11 +1,9 @@
-% TEMIX Part 1 presentation.
-% Single source for TEMIX_Part1_Slides.pdf (pdflatex, 8 frames, 16:9).
+% TEMIX Part 1 presentation (Vietnamese).
+% Single source for TEMIX_Part1_Slides.pdf (XeLaTeX, 8 frames, 16:9).
 % scripts/build_part1_slides.py builds the editable PPTX with the same content.
 \documentclass[aspectratio=169,10pt]{beamer}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage{fontspec}
 \usepackage{newunicodechar}
 \newunicodechar{≥}{\ensuremath{\geq}}
 \newunicodechar{≤}{\ensuremath{\leq}}
@@ -34,11 +32,12 @@
   {\color{navy}\hrule height 0.5pt}%
 }
 \setbeamertemplate{footline}{%
-  \hbox to\paperwidth{\hskip7mm{\tiny\color{muted}Luong Minh Quan · TEMIX Part 1}\hfill
+  \hbox to\paperwidth{\hskip7mm{\tiny\color{muted}Lương Minh Quân · TEMIX Part 1}\hfill
   {\tiny\color{muted}\insertframenumber{} / \inserttotalframenumber}\hskip7mm}\vskip1.6mm%
 }
 \setbeamertemplate{itemize item}{\color{black}\textbullet}
 \setlength{\parindent}{0pt}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
 
 \newenvironment{tight}{%
   \setlength{\leftmargini}{3.6mm}%
@@ -48,33 +47,33 @@
 \newcommand{\slidemessage}[1]{\vskip0pt plus 1filll
   \hrule height 0.4pt\vspace{1.4mm}{\footnotesize\bfseries #1\par}\vspace{1mm}}
 
-\hypersetup{pdftitle={TEMIX Part 1 - 5G Smart Port Assessment},pdfauthor={Luong Minh Quan}}
+\hypersetup{pdftitle={TEMIX Part 1 - Đánh giá 5G cho cảng thông minh},pdfauthor={Lương Minh Quân}}
 \begin{document}
 
 % ------------------------------------------------------------------- 1 title
 \begin{frame}[t]
 \vspace{5mm}
-{\Large\bfseries\color{navy}Is 5G needed?\par}\vspace{1.5mm}
-{\small 5G smart port: connectivity and 10-second early warning for remote cranes and AGVs at a Vietnamese container terminal\par}
+{\Large\bfseries\color{navy}Có cần 5G không?\par}\vspace{1.5mm}
+{\small 5G smart port: kết nối và cảnh báo sớm 10 giây cho cẩu điều khiển từ xa và AGV tại một cảng container Việt Nam\par}
 \vspace{1mm}
-{\footnotesize\color{muted}Luong Minh Quan · Independent researcher, Hanoi · December 2026\par}
+{\footnotesize\color{muted}Lương Minh Quân · Tháng 12/2026\par}
 \vspace{2mm}{\color{navy}\hrule height 0.5pt}\vspace{3mm}
 
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.47\linewidth}
-\subhead{Question}
+\subhead{Câu hỏi}
 {\footnotesize\begin{tight}
-\item Which radio link should each machine use, on what evidence, and what happens when it degrades?
-\item Options: LTE, 5G NSA, 5G SA, private Wi-Fi 6, or a mix.
+\item Mỗi loại máy nên dùng đường vô tuyến nào, dựa trên bằng chứng gì, và xử lý ra sao khi chất lượng suy giảm?
+\item Phương án: LTE, 5G NSA, 5G SA, private Wi-Fi 6, hoặc kết hợp.
 \end{tight}}
 \end{column}
 \begin{column}{0.50\linewidth}
-\subhead{Answer (pilot basis)}
+\subhead{Trả lời (cho giai đoạn pilot)}
 {\footnotesize\begin{tight}
-\item Not everywhere: only 2 of 12 device × technology cells met both thresholds.
-\item Quay cranes: private Wi-Fi 6.
-\item Yard cranes: 5G SA, once uplink is re-measured.
-\item AGVs: no tested option meets 30 ms; keep control on board.
+\item Không phải ở đâu cũng cần: chỉ 2/12 tổ hợp thiết bị × công nghệ đạt cả hai ngưỡng.
+\item Cẩu bờ: private Wi-Fi 6.
+\item Cẩu bãi: 5G SA, sau khi đo lại uplink.
+\item AGV: không phương án nào đạt 30 ms; giữ điều khiển trên xe.
 \end{tight}}
 \end{column}
 \end{columns}
@@ -83,261 +82,261 @@
 {\scriptsize
 \begin{tabular}{@{}lccc@{}}
 \toprule
-\textbf{Requirement} & \textbf{Quay crane} & \textbf{Yard crane} & \textbf{AGV} \\
+\textbf{Yêu cầu} & \textbf{Cẩu bờ} & \textbf{Cẩu bãi} & \textbf{AGV} \\
 \midrule
-Uplink floor, share of time & ≥30 Mbps, 99\% & ≥20 Mbps, 99\% & ≥2 Mbps, 99.9\% \\
-Round-trip time bound & ≤50 ms at P99.9 & ≤50 ms at P99.9 & ≤30 ms at P99.99 \\
+Ngưỡng uplink, tỷ lệ thời gian & ≥30 Mbps, 99\% & ≥20 Mbps, 99\% & ≥2 Mbps, 99.9\% \\
+Giới hạn RTT & ≤50 ms tại P99.9 & ≤50 ms tại P99.9 & ≤30 ms tại P99.99 \\
 \bottomrule
-\end{tabular}\hfill{\color{muted}All campaign data are synthetic.}\par}
+\end{tabular}\hfill{\color{muted}Dữ liệu chiến dịch là tổng hợp.}\par}
 \vspace{2mm}
 \end{frame}
 
 % ------------------------------------------------------------------- 2 audit
 \begin{frame}[t]
-\frametitle{Data audit: usable, but uneven and not designed for comparison}
+\frametitle{Kiểm tra dữ liệu: dùng được, nhưng lệch và không thiết kế để so sánh}
 \vspace{1mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.44\linewidth}
-\subhead{Observed probe-hours}
+\subhead{Số giờ đo của probe}
 \includegraphics[width=\linewidth]{slide2_coverage.png}\par
 \vspace{2mm}
 {\scriptsize\begin{tight}
-\item 5–18 October 2026: 12 probes, 4 technologies, 1 Hz, 329,524 rows
-\item 573 campaign sessions (35 aborted) and 267 held out for Task 3
-\item 34 ship calls as a berth-occupancy proxy
+\item 5–18/10/2026: 12 probe, 4 công nghệ, 1 Hz, 329,524 dòng
+\item 573 phiên đo (35 bị ngắt) và 267 phiên giữ lại cho Task 3
+\item 34 lượt tàu làm proxy cho việc chiếm bến
 \end{tight}}
 \end{column}
 \begin{column}{0.53\linewidth}
-\subhead{Issues that change conclusions}
+\subhead{Vấn đề làm thay đổi kết luận}
 {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
 \toprule
-\textbf{Issue} & \textbf{Handling} \\
+\textbf{Vấn đề} & \textbf{Xử lý} \\
 \midrule
-43 of 224 technology × day × shift cells empty & compare on shared support only \\
-984 exact duplicate rows & one row per session-second \\
-22,872 uplink values > 500 Mbps, all on crane R03 & unit suspect: excluded, bounds reported \\
-24,827 negative one-way delays & not used; RTT kept \\
-35 aborted sessions, all quay cranes (26/158 on 5G SA) & kept as failures; worst case tested \\
-1,325 rows at (0,0); Wi-Fi APs not identified & no per-AP analysis \\
-7,538 overlapping device-seconds & kept; block resampling \\
+43/224 ô công nghệ × ngày × ca bị trống & chỉ so trên phần chung \\
+984 dòng trùng hoàn toàn & một dòng mỗi session-second \\
+22,872 giá trị uplink > 500 Mbps, đều ở cẩu R03 & nghi sai đơn vị: loại ra, báo cáo khoảng cận \\
+24,827 one-way delay âm & không dùng; giữ RTT \\
+35 phiên bị ngắt, đều là cẩu bờ (26/158 trên 5G SA) & tính là lỗi; thử trường hợp xấu nhất \\
+1,325 dòng ở (0,0); không định danh được Wi-Fi AP & không phân tích theo AP \\
+7,538 giây bị chồng lấn thiết bị & giữ lại; block resampling \\
 \bottomrule
 \end{tabular}\par}
 \end{column}
 \end{columns}
-\slidemessage{Only 5 of 18 matched contrasts (same device, day and location) are supported: results are descriptive, not causal.}
+\slidemessage{Chỉ 5/18 cặp so sánh (cùng thiết bị, ngày, vị trí) đủ dữ liệu: kết quả mang tính mô tả, không nhân quả.}
 \end{frame}
 
 % --------------------------------------------------------------- 3 feasibility
 \begin{frame}[t]
-\frametitle{Feasibility: 2 of 12 cells meet both observed thresholds}
+\frametitle{Khả thi: 2/12 ô đạt cả hai ngưỡng quan sát}
 \vspace{1mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.64\linewidth}
 {\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-\textbf{Device} & \textbf{LTE} & \textbf{5G NSA} & \textbf{5G SA} & \textbf{Wi-Fi 6} \\
+\textbf{Thiết bị} & \textbf{LTE} & \textbf{5G NSA} & \textbf{5G SA} & \textbf{Wi-Fi 6} \\
 \midrule
-Quay crane & 3.56\% UL & 13.96\% UL & 83.44\% UL & 99.86\% UL \\
+Cẩu bờ & 3.56\% UL & 13.96\% UL & 83.44\% UL & 99.86\% UL \\
 (P99.9) & 209.3 ms & 183.6 ms & 60.4 ms & 40.0 ms \\
- & Fails & Fails & Fails & \textbf{Meets} \\
+ & Không đạt & Không đạt & Không đạt & \textbf{Đạt} \\
 \addlinespace
-Yard crane & 91.39\% UL & 89.14\% UL & 99.98\% UL & 99.69\% UL \\
+Cẩu bãi & 91.39\% UL & 89.14\% UL & 99.98\% UL & 99.69\% UL \\
 (P99.9) & 209.8 ms & 140.6 ms & 45.0 ms & 239.6 ms \\
- & Fails* & Fails* & \textbf{Meets*} & Fails* \\
+ & Không đạt* & Không đạt* & \textbf{Đạt*} & Không đạt* \\
 \addlinespace
 AGV & 99.97\% UL & 99.93\% UL & 100.00\% UL & 94.33\% UL \\
 (P99.99) & 273.0 ms & 263.1 ms & 182.3 ms & 619.3 ms \\
- & Fails & Fails & Fails & Fails \\
+ & Không đạt & Không đạt & Không đạt & Không đạt \\
 \bottomrule
 \end{tabular}\par}
 \vspace{1.5mm}
-{\tiny\color{muted}Cell: share of time the uplink floor was met; RTT at the required percentile. *Yard-crane uplink units unresolved on R03: strict values shown; scheduled-time bounds 78.4–99.98\% for 5G SA.\par}
+{\tiny\color{muted}Mỗi ô: tỷ lệ thời gian đạt ngưỡng uplink; RTT tại percentile yêu cầu. *Đơn vị uplink cẩu bãi trên R03 chưa xác định: hiển thị giá trị strict; khoảng cận theo thời gian lịch là 78.4–99.98\% với 5G SA.\par}
 \end{column}
 \begin{column}{0.33\linewidth}
 {\scriptsize\begin{tight}
-\item AGVs: the best RTT is 182.3 ms against a 30 ms bound.
-\item Quay 5G SA uplink misses: 35.7\% inside berth windows, 2.8\% outside; 24.4\% at 06–12 h, 2.1\% at night.
-\item With aborts counted as failures, quay 5G SA uplink falls to 73.6\%; Wi-Fi 6 is unchanged.
-\item Too few tail samples to verify 99.9\% or 99.99\% in any cell.
+\item AGV: RTT tốt nhất là 182.3 ms so với giới hạn 30 ms.
+\item Cẩu bờ 5G SA hụt uplink: 35.7\% khi có tàu cập bến, 2.8\% khi không; 24.4\% lúc 06–12 h, 2.1\% ban đêm.
+\item Tính phiên bị ngắt là lỗi, uplink 5G SA cẩu bờ còn 73.6\%; Wi-Fi 6 không đổi.
+\item Quá ít mẫu ở đuôi để xác nhận 99.9\% hay 99.99\% ở bất kỳ ô nào.
 \end{tight}}
 \end{column}
 \end{columns}
-\slidemessage{Only quay Wi-Fi 6 and yard 5G SA pass, and both are pilot candidates rather than proven service levels.}
+\slidemessage{Chỉ Wi-Fi 6 cho cẩu bờ và 5G SA cho cẩu bãi đạt, đều là ứng viên pilot, chưa phải mức dịch vụ đã chứng minh.}
 \end{frame}
 
 % ------------------------------------------------------------ 4 recommendations
 \begin{frame}[t]
-\frametitle{Recommendations: a different link for each machine}
+\frametitle{Khuyến nghị: mỗi loại máy một đường kết nối}
 \vspace{2mm}
 {\scriptsize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.5}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
 \toprule
-\textbf{Device} & \textbf{Recommendation} & \textbf{Evidence} & \textbf{Before any rollout} \\
+\textbf{Thiết bị} & \textbf{Khuyến nghị} & \textbf{Bằng chứng} & \textbf{Cần làm trước khi triển khai} \\
 \midrule
-Quay cranes &
-Private Wi-Fi 6 on the crane corridor, with a local safe pause. &
-Wi-Fi 6: 99.864\% uplink, 40.0 ms, 0/27 aborts. 5G SA: 83.439\%, 60.4 ms, 26/158 aborts. &
-Identify access points; test interference, full camera load, roaming and redundant coverage; add 5G SA as backup only after failover tests. \\
+Cẩu bờ &
+Private Wi-Fi 6 dọc hành lang cẩu, kèm safe pause cục bộ. &
+Wi-Fi 6: uplink 99.864\%, 40.0 ms, 0/27 phiên ngắt. 5G SA: 83.439\%, 60.4 ms, 26/158 phiên ngắt. &
+Định danh access point; thử nhiễu, tải đủ camera, roaming, phủ sóng dự phòng; chỉ thêm 5G SA làm backup sau khi thử failover. \\
 \addlinespace
-Yard cranes &
-5G SA pilot, after re-measuring the disputed uplink values. &
-5G SA: 99.979\% uplink, 45.0 ms. Wi-Fi 6 missed RTT (239.6 ms). &
-Calibrate probes; confirm operator coverage; test handover and cell edges between stack rows. \\
+Cẩu bãi &
+Pilot 5G SA, sau khi đo lại các giá trị uplink còn nghi vấn. &
+5G SA: uplink 99.979\%, 45.0 ms. Wi-Fi 6 trượt RTT (239.6 ms). &
+Hiệu chuẩn probe; xác nhận vùng phủ của nhà mạng; thử handover và rìa cell giữa các dãy container. \\
 \addlinespace
-AGVs &
-Control stays on board; wireless for supervision and telemetry. &
-All four miss 30 ms: 182.3 (5G SA), 263.1 (NSA), 273.0 (LTE), 619.3 (Wi-Fi 6) ms. &
-Route trials with more cells, private 5G and on-site edge; measure switchover and verify P99.99. \\
+AGV &
+Điều khiển giữ trên xe; vô tuyến dùng để giám sát và telemetry. &
+Cả bốn đều trượt 30 ms: 182.3 (5G SA), 263.1 (NSA), 273.0 (LTE), 619.3 (Wi-Fi 6) ms. &
+Thử trên tuyến với thêm cell, private 5G và edge tại chỗ; đo switchover và xác minh P99.99. \\
 \bottomrule
 \end{tabular}\par}
 \vspace{3mm}
-{\scriptsize\textbf{Assumptions:} no network slicing, QoS guarantee or operator SLA; LTE and 5G NSA fail both crane requirements; every fallback is local.\par}
-\slidemessage{These are candidates for a field pilot, not deployment approvals.}
+{\scriptsize\textbf{Giả định:} không có network slicing, cam kết QoS hay SLA của nhà mạng; LTE và 5G NSA trượt cả hai yêu cầu của cẩu; mọi fallback đều cục bộ.\par}
+\slidemessage{Đây là các ứng viên cho pilot thực địa, không phải phê duyệt triển khai.}
 \end{frame}
 
 % ------------------------------------------------------------------ 5 method
 \begin{frame}[t]
-\frametitle{Method: predicting an uplink drop 10 seconds ahead}
+\frametitle{Phương pháp: dự báo uplink sụt trước 10 giây}
 \vspace{1mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.47\linewidth}
-\subhead{Target (quay crane on 5G SA, uplink $u_t$)}
+\subhead{Mục tiêu (cẩu bờ dùng 5G SA, uplink $u_t$)}
 {\scriptsize
 \[
-y_t=\mathbf{1}\Bigl[\min_{1\le k\le 10}u_{t+k}<30\Bigr]\quad\text{given}\quad\min_{0\le k\le 9}u_{t-k}\ge 40\ \text{Mbps}
+y_t=\mathbf{1}\Bigl[\min_{1\le k\le 10}u_{t+k}<30\Bigr]\quad\text{khi}\quad\min_{0\le k\le 9}u_{t-k}\ge 40\ \text{Mbps}
 \]}
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,font=\tiny]
   \draw[line width=0.6pt] (0,0) rectangle (4.3,0.6);
   \draw[line width=0.6pt,fill=navy!18] (4.3,0) rectangle (6.1,0.6);
-  \node at (2.15,0.3) {60 s history: 278 features};
-  \node at (5.2,0.3) {next 10 s: label};
+  \node at (2.15,0.3) {60 s lịch sử: 278 feature};
+  \node at (5.2,0.3) {10 s tới: nhãn};
   \draw[navy,line width=1pt] (4.3,-0.12) -- (4.3,0.78);
-  \node[anchor=south] at (4.3,0.76) {now};
+  \node[anchor=south] at (4.3,0.76) {hiện tại};
 \end{tikzpicture}
 \end{center}
 {\scriptsize\begin{tight}
-\item Link loss has no timestamp, so only the uplink drop can be learned.
-\item Features: uplink/downlink level and change (125), SINR/RSRP (72), latency and loss (72), location and serving context (9).
+\item Mất kết nối không có timestamp, nên chỉ học được việc uplink sụt.
+\item Feature: mức và biến thiên uplink/downlink (125), SINR/RSRP (72), latency và loss (72), vị trí và serving context (9).
 \end{tight}}
 \end{column}
 \begin{column}{0.50\linewidth}
-\subhead{Chronological split, whole sessions}
+\subhead{Chia theo thời gian, giữ nguyên phiên}
 {\scriptsize
 \begin{tabular}{@{}lll@{}}
 \toprule
-\textbf{Role} & \textbf{Days (October)} & \textbf{Labelled seconds} \\
+\textbf{Vai trò} & \textbf{Ngày (tháng 10)} & \textbf{Giây có nhãn} \\
 \midrule
 Fit & 5–9 & 20,390 \\
 Calibration & 10 & \\
-Threshold selection & 11 & \\
-Temporal evaluation & 12–14 & 14,407 \\
+Chọn threshold & 11 & \\
+Đánh giá theo thời gian & 12–14 & 14,407 \\
 \bottomrule
 \end{tabular}\par}
 \vspace{2.5mm}
 {\scriptsize\begin{tight}
-\item 2,314 positive and 39,945 negative healthy seconds.
-\item Only past data: perturbing all future rows left the features unchanged.
-\item The 267 held-out sessions (3,455 queries) were opened only after model and threshold were locked.
-\item Compared: constant baseline, 3-feature rules, L2 logistic regression (chosen), weighted logistic, LightGBM, XGBoost.
+\item 2,314 giây positive và 39,945 giây negative khi link đang tốt.
+\item Chống data leakage: chỉ dùng quá khứ; làm nhiễu mọi dòng tương lai, feature không đổi.
+\item 267 phiên giữ lại (3,455 query) chỉ mở sau khi khoá model và threshold.
+\item So sánh: baseline hằng số, luật 3 feature, L2 Logistic Regression (chọn), logistic có trọng số, LightGBM, XGBoost.
 \end{tight}}
 \end{column}
 \end{columns}
-\slidemessage{The evaluation is chronological and the official queries stayed sealed until the model was locked.}
+\slidemessage{Đánh giá theo đúng trình tự thời gian; query chính thức được niêm phong đến khi khoá model.}
 \end{frame}
 
 % ----------------------------------------------------------------- 6 results
 \begin{frame}[t]
-\frametitle{Results: much better than rules, too noisy to automate}
+\frametitle{Kết quả: tốt hơn luật nhiều, nhưng còn quá nhiễu để tự động hoá}
 \vspace{1mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.56\linewidth}
 \includegraphics[width=\linewidth]{slide6_models.png}\par
 \vspace{2mm}
 {\scriptsize\begin{tight}
-\item AP 0.300 against 0.072 for rules; recall 35.19\% against 8.10\% at a 4.99\% false-positive rate.
-\item 50 of 477 drops warned, 29 a full 10 s ahead (103 had a usable warning opportunity).
-\item At the operating threshold: 37.72\% recall at 6.10\% FPR and 63.2 false-alarm clusters per session-hour.
+\item AP 0.300 so với 0.072 của luật; recall 35.19\% so với 8.10\% ở false-positive rate 4.99\%.
+\item Cảnh báo được 50/477 lần sụt, 29 lần sớm đủ 10 s (103 lần có cơ hội cảnh báo).
+\item Tại threshold vận hành: recall 37.72\% ở FPR 6.10\%, 63.2 cụm báo động giả mỗi session-hour.
 \end{tight}}
 \end{column}
 \begin{column}{0.41\linewidth}
-\subhead{Drivers, choice and limits}
+\subhead{Yếu tố chính, lựa chọn và giới hạn}
 {\scriptsize\begin{tight}
-\item Drivers: radio quality and uplink level; packet loss and RTT over 30–60 s.
-\item Logistic regression was best on the selection folds (AP 0.529 against 0.398 for XGBoost). Trees did better on the later test days (0.352); the lock was kept.
-\item Scores are not calibrated: top bin predicts 0.86, observed 0.74.
-\item Uplink only: link loss is not predicted.
-\item Three test days; 10 s leaves no margin to act.
+\item Yếu tố chính: chất lượng vô tuyến và mức uplink; packet loss và RTT trong 30–60 s.
+\item Logistic Regression tốt nhất trên các fold chọn model (AP 0.529 so với 0.398 của XGBoost). Trên các ngày test sau, mô hình cây cao hơn (0.352); vẫn giữ lựa chọn đã khoá.
+\item Điểm số chưa calibrate: bin cao nhất dự báo 0.86, thực tế 0.74.
+\item Chỉ dự báo uplink, không dự báo mất kết nối.
+\item Ba ngày test; 10 s không còn dư địa để hành động.
 \end{tight}}
 \end{column}
 \end{columns}
-\slidemessage{Keep the model in shadow mode: it ranks risk, but its alarm burden rules out automatic action.}
+\slidemessage{Giữ model ở shadow mode: xếp hạng rủi ro được, nhưng báo động giả quá nhiều để tự động hoá.}
 \end{frame}
 
 % ------------------------------------------------------------ 7 architecture
 \begin{frame}[t]
-\frametitle{Architecture: a separate radio path for each machine}
+\frametitle{Kiến trúc: mỗi loại máy một đường vô tuyến riêng}
 \vspace{2mm}
-\includegraphics[width=\linewidth]{proposal_architecture.png}\par
+\includegraphics[width=\linewidth]{architecture_vi.png}\par
 \vspace{2mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.48\linewidth}
 {\scriptsize\begin{tight}
-\item Camera uplink and control traffic are tested separately.
-\item LTE and 5G NSA: noncritical messaging only.
-\item One on-site gateway and edge node for video, telemetry and fleet coordination.
+\item Uplink camera và luồng điều khiển được thử riêng.
+\item LTE và 5G NSA: chỉ cho tin nhắn không quan trọng.
+\item Một gateway và edge node tại chỗ cho video, telemetry và điều phối đội xe.
 \end{tight}}
 \end{column}
 \begin{column}{0.49\linewidth}
 {\scriptsize\begin{tight}
-\item The model reads quay 5G SA telemetry only, in shadow mode.
-\item Proposed, not measured: private 5G, edge breakout, extra cells, operator QoS.
+\item Model chỉ đọc telemetry 5G SA của cẩu bờ, ở shadow mode.
+\item Đề xuất, chưa đo: private 5G, edge breakout, thêm cell, QoS của nhà mạng.
 \end{tight}}
 \end{column}
 \end{columns}
-\slidemessage{Safety is local to each machine and works without the network.}
+\slidemessage{An toàn nằm ngay trên từng máy và vẫn hoạt động khi mất mạng.}
 \end{frame}
 
 % ---------------------------------------------------------------- 8 pilot plan
 \begin{frame}[t]
-\frametitle{Pilot plan, fallback and conclusions}
+\frametitle{Kế hoạch pilot, fallback và kết luận}
 \vspace{1mm}
 {\scriptsize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}p{2.6cm}p{11.6cm}@{}}
+\begin{tabular}{@{}p{3.0cm}p{11.2cm}@{}}
 \toprule
-\textbf{Pilot measure} & \textbf{Acceptance or reporting rule} \\
+\textbf{Chỉ số pilot} & \textbf{Tiêu chí nghiệm thu hoặc báo cáo} \\
 \midrule
-Uplink floor & Quay ≥30 Mbps for 99\%; yard ≥20 Mbps for 99\%; AGV ≥2 Mbps for 99.9\% \\
-RTT bound & Quay ≤50 ms at P99.9; yard ≤50 ms at P99.9; AGV ≤30 ms at P99.99 \\
-Loss and failover & Losses per equipment-hour, outage duration, switchover time, command and video gaps \\
-Operations & Interruptions, halted minutes and manual handbacks, against the current workflow \\
-Prediction, safety & Recall at fixed FPR, false alarms per hour, ≥10 s usable lead; zero unsafe motion in drills \\
+Ngưỡng uplink & Cẩu bờ ≥30 Mbps trong 99\%; cẩu bãi ≥20 Mbps trong 99\%; AGV ≥2 Mbps trong 99.9\% \\
+Giới hạn RTT & Cẩu bờ ≤50 ms tại P99.9; cẩu bãi ≤50 ms tại P99.9; AGV ≤30 ms tại P99.99 \\
+Mất kết nối, failover & Số lần mất mỗi equipment-hour, thời lượng, thời gian switchover, gián đoạn lệnh và video \\
+Vận hành & Số lần gián đoạn, số phút dừng, số lần bàn giao thủ công, so với quy trình hiện tại \\
+Dự báo, an toàn & Recall tại FPR cố định, báo động giả mỗi giờ, lead time dùng được ≥10 s; không chuyển động mất an toàn khi drill \\
 \bottomrule
 \end{tabular}\par}
 \vspace{2.5mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.48\linewidth}
-\subhead{Fallback and accountability}
+\subhead{Fallback và trách nhiệm}
 {\scriptsize\begin{tight}
-\item Safe pause, hold or stop on the machine; supervised handback.
-\item Missed alert: local fallback still acts. False alarm: logged only.
-\item Operators keep stop authority; the port safety lead approves expansion.
+\item Safe pause, hold hoặc stop trên máy; bàn giao lại có giám sát.
+\item Bỏ sót: fallback cục bộ vẫn hoạt động. Báo giả: chỉ ghi log.
+\item Người vận hành giữ quyền dừng; trưởng an toàn cảng duyệt mở rộng.
 \end{tight}}
 \end{column}
 \begin{column}{0.49\linewidth}
-\subhead{Next steps}
+\subhead{Bước tiếp theo}
 {\scriptsize\begin{tight}
-\item Calibrate probes and drill failures.
-\item Trial one unit per machine type.
-\item One command rebuilds every result; 41 tests pass.
+\item Hiệu chuẩn probe và drill các tình huống lỗi.
+\item Thử một máy mỗi loại.
+\item Một lệnh dựng lại toàn bộ kết quả; 41 test đạt.
 \end{tight}}
 \end{column}
 \end{columns}
 \vspace{2mm}
-{\tiny\color{muted}\textbf{AI use:} OpenAI Codex and Hermes Agent (DeepSeek) assisted with code and documentation; Anthropic Claude Code with the consistency audit, language revision, figures and layout. The author directed and checked the work and takes full responsibility.\par}
-\slidemessage{Wi-Fi 6 for quay cranes, 5G SA for yard cranes, on-board control for AGVs.}
+{\tiny\color{muted}\textbf{Sử dụng AI:} OpenAI Codex và Hermes Agent (DeepSeek) hỗ trợ code và tài liệu; Anthropic Claude Code hỗ trợ rà soát nhất quán, viết lại và hiệu đính, dịch sang tiếng Việt, hình và dàn trang. Kết quả được đối chiếu bằng bộ kiểm tra tự động; tác giả chỉ đạo, kiểm tra và chịu hoàn toàn trách nhiệm.\par}
+\slidemessage{Wi-Fi 6 cho cẩu bờ, 5G SA cho cẩu bãi, điều khiển trên xe cho AGV.}
 \end{frame}
 
 \end{document}

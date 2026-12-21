@@ -1,0 +1,43 @@
+% Proposed pilot architecture (Vietnamese slide figure). Render with xelatex, then
+% pdftoppm -r 400 -png -singlefile architecture_vi.pdf ../assets/architecture_vi
+\documentclass[border=2pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\renewcommand{\familydefault}{\sfdefault}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  box/.style={draw, line width=0.4pt, align=left, text width=42mm, minimum height=10.5mm, inner sep=2mm},
+  link/.style={<->, line width=0.5pt},
+  head/.style={anchor=west, font=\footnotesize\bfseries, inner sep=0pt},
+]
+  \node[box] (q)  at (0,0)     {\textbf{Cẩu bờ}\\Interlock tại chỗ, safe pause};
+  \node[box] (y)  at (0,-1.4)  {\textbf{Cẩu bãi}\\Safe hold tại chỗ, bàn giao lại};
+  \node[box] (a)  at (0,-2.8)  {\textbf{AGV}\\Điều khiển trên xe, safety stop};
+
+  \node[box] (qr) at (5.6,0)    {\textbf{Private Wi-Fi 6 (chính)}\\5G SA riêng làm dự phòng};
+  \node[box] (yr) at (5.6,-1.4) {\textbf{5G SA (pilot có điều kiện)}\\Kiểm chứng vùng phủ, handover};
+  \node[box] (ar) at (5.6,-2.8) {\textbf{Thử 5G SA trên tuyến}\\Private 5G hoặc đường thứ hai};
+
+  \node[draw, line width=0.4pt, align=left, text width=46mm, minimum height=38.5mm, inner sep=2mm]
+    (g) at (11.4,-1.4) {\textbf{OT gateway phân vùng, edge node}\\[2pt]
+      Bàn điều khiển, video camera\\
+      Điều phối đội xe và tuyến đường\\
+      Log UL, RTT, loss và handover\\[3pt]
+      \rule{\linewidth}{0.3pt}\\[2pt]
+      Chỉ telemetry 5G SA của cẩu bờ:\\
+      model đã khoá, ghi log shadow};
+
+  \foreach \m/\r in {q/qr, y/yr, a/ar} {
+    \draw[link] (\m.east) -- (\r.west);
+    \draw[link] (\r.east) -- (\r.east -| g.west);
+  }
+
+  \node[head] at ([yshift=3.5mm]q.north west)  {Máy và an toàn tại chỗ};
+  \node[head] at ([yshift=3.5mm]qr.north west) {Đường vô tuyến cần thử};
+  \node[head] at ([yshift=3.5mm]q.north -| g.west) {Hệ thống chung tại chỗ};
+\end{tikzpicture}
+\end{document}

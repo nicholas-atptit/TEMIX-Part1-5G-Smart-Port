@@ -1,6 +1,6 @@
 # TEMIX Part 1 — 5G Smart Port Feasibility and Predictive QoS
 
-**Author:** Luong Minh Quan ([@nicholas-atptit](https://github.com/nicholas-atptit)), independent researcher, Hanoi, Vietnam.
+**Author:** Lương Minh Quân ([@nicholas-atptit](https://github.com/nicholas-atptit)).
 
 Submission repository for **Part 1** of the TEMIX technical assessment: a 5G
 connectivity feasibility study for remotely operated cranes and AGVs at a
@@ -79,7 +79,7 @@ slides at most 8.
 | [`TEMIX_Part1_Report.docx`](submission/TEMIX_Part1_Report.docx) | Same content, editable | - |
 | [`TEMIX_Part1_Proposal.pdf`](submission/TEMIX_Part1_Proposal.pdf) | Task 4 two-page proposal | **2 pages** |
 | [`TEMIX_Part1_Proposal.docx`](submission/TEMIX_Part1_Proposal.docx) | Same content, editable | - |
-| [`TEMIX_Part1_Slides.pdf`](submission/TEMIX_Part1_Slides.pdf) | 10-minute presentation | **8 slides**, 16:9 |
+| [`TEMIX_Part1_Slides.pdf`](submission/TEMIX_Part1_Slides.pdf) | 10-minute presentation (Vietnamese) | **8 slides**, 16:9 |
 | [`TEMIX_Part1_Slides.pptx`](submission/TEMIX_Part1_Slides.pptx) | Same narrative, editable PowerPoint rendition | 8 slides |
 | [`pqos_predictions.csv`](submission/pqos_predictions.csv) | Official Task 3 prediction file, one row per query | 3,455 rows + header |
 
@@ -93,7 +93,8 @@ SHA-256  4e263826720f24fbeec6d2a7d8b5d3ce395d1fd59be68f33ccaa34ba6a116f39
 
 The LaTeX sources are in `docs/latex/` (`TEMIX_Part1_Report.tex`,
 `TEMIX_Part1_Proposal.tex`, `TEMIX_Part1_Slides.tex`). The architecture figure
-`docs/assets/proposal_architecture.png` is drawn from `docs/latex/architecture.tex`;
+`docs/assets/proposal_architecture.png` is drawn from `docs/latex/architecture.tex`
+(the slides use the Vietnamese copy, `architecture_vi.tex`);
 the charts in `outputs/part1_slides/` are drawn by `scripts/build_part1_slides.py`
 from the committed Task 2 and Task 3 tables.
 
@@ -348,7 +349,7 @@ uv pip install --python .venv-task3/Scripts/python.exe -r requirements-task3.txt
 
 Only to **rebuild** the PDF/DOCX/PPTX documents (not needed to regenerate the
 data, tables, figures or `pqos_predictions.csv`) you additionally need:
-`pdflatex` (TeX Live/MiKTeX), `pandoc`, and the Python packages
+`xelatex` (TeX Live/MiKTeX), `pandoc`, and the Python packages
 `python-docx`, `python-pptx`, `openpyxl`, `pypdf`, `pymupdf`.
 `scripts/verify_submission.py` needs `pymupdf`, `pypdf` and `python-docx`.
 See `docs/ENVIRONMENT_REPORT.md` and `docs/TASK3_EXECUTION_ENVIRONMENT.md`
@@ -396,7 +397,7 @@ python -B -m unittest discover -s tests -p "test_*.py"   # 41 tests
 locked prediction hash. `scripts/verify_task3.py` independently re-derives the
 event metrics from committed inputs and re-hashes every manifest row.
 
-Optional document rebuild (requires pdflatex, pandoc, python-docx,
+Optional document rebuild (requires xelatex, pandoc, python-docx,
 python-pptx; Chrome/Edge for the HTML report preview):
 
 ```
@@ -465,8 +466,8 @@ used as received. The report cites the following sources:
 
 OpenAI Codex and Hermes Agent (DeepSeek) assisted with code implementation,
 debugging, refactoring and documentation. Anthropic Claude Code assisted with
-the consistency audit, language revision, figure preparation and document
-layout.
+the consistency audit, rewriting and language revision, translation of the
+presentation into Vietnamese, figure preparation and document layout.
 
 The author directed the problem formulation, methods, experimental design,
 analysis and conclusions, reviewed and tested the AI-assisted work, and takes
@@ -475,6 +476,7 @@ full responsibility for it.
 Tools and verification: OpenAI Codex (analysis code and report drafting),
 Hermes Agent / DeepSeek (reproduction runner, repository packaging, document
 and slide preparation) and Claude Code (consistency audit, rewriting for
-concision, figures and layout of the report, proposal and slides). The reported results were checked against the audited outputs by the
+concision, Vietnamese translation of the slides and speaker notes, figures and
+layout). The reported results were checked against the audited outputs by the
 committed verification suite (`scripts/verify_task3.py`,
 `scripts/verify_submission.py`, 41 automated tests).

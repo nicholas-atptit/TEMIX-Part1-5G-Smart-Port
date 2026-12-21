@@ -1,19 +1,18 @@
 % TEMIX Part 1 technical report.
 % Single source for:
-%   TEMIX_Part1_Report.pdf   (pdflatex, at most 5 pages)
+%   TEMIX_Part1_Report.pdf   (XeLaTeX, at most 5 pages)
 %   TEMIX_Part1_Report.docx  (pandoc from this file)
 % Every number comes from the audited Task 1--3 outputs; see
 % scripts/build_part1_report.py and outputs/part1_report/facts.json.
 \documentclass[10pt,a4paper]{article}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage{fontspec}
 \usepackage[margin=20mm,top=18mm,bottom=20mm]{geometry}
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{needspace}
 \usepackage[font=small,labelfont=bf,labelsep=period,skip=4pt]{caption}
 \usepackage{titlesec}
 \usepackage{microtype}
@@ -25,7 +24,7 @@
 \newunicodechar{−}{\ensuremath{-}}
 \newunicodechar{∼}{\ensuremath{\sim}}
 \newunicodechar{·}{\textperiodcentered}
-\hypersetup{pdftitle={TEMIX Part 1 - Technical Report},pdfauthor={Luong Minh Quan}}
+\hypersetup{pdftitle={TEMIX Part 1 - Technical Report},pdfauthor={Lương Minh Quân}}
 
 \titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
 \titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
@@ -38,7 +37,7 @@
 
 \title{\Large\bfseries Is 5G Needed? Connectivity Feasibility and Early Warning of\\
 Uplink Degradation for Remote Port Machines\vspace{-4pt}}
-\author{Luong Minh Quan\\[1pt]\small Independent researcher, Hanoi, Vietnam\vspace{-6pt}}
+\author{Lương Minh Quân\vspace{-6pt}}
 \date{\small 21 December 2026\vspace{-10pt}}
 
 \begin{document}
@@ -59,7 +58,7 @@ Moving crane operators from cabins to a shore control room requires a sustained 
 \section{Data and design audit}
 The campaign covers 5--18 October 2026 (local time, UTC+7). Twelve probes (quay cranes C01--C04, yard cranes R01--R04, AGVs A01--A04) measured four technologies at 1 Hz, alongside 34 ship calls [1]. There are 329,524 measurement rows, 328,540 distinct session-seconds and 840 sessions: 538 completed, 35 aborted and 267 held out for Task 3. All 573 campaign sessions have measurements, but exposure is uneven across cells (12,600--83,640 s; 21--158 sessions), so pooled summaries can be dominated by the best-sampled technology. Table~1 lists the findings that affect the conclusions.
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering\footnotesize
 \caption{Data and design findings, likely causes and treatment.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{7.2cm}@{}}
@@ -82,7 +81,7 @@ Uneven coverage: 43 of 224 technology × day × shift cells empty; only 5 of 18 
 \subsection{Requirements and method}
 Each cell is judged against the supplied requirements (Table~2) [1]: the share of eligible observed seconds with uplink at or above the device floor (strict denominator, disputed R03 values excluded), and RTT at the required percentile by inverse empirical distribution function, without interpolation. ``Aborts'' are sessions terminated by link loss.
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering\small
 \caption{Service requirements per device type.}
 \begin{tabular}{lcccc}
@@ -99,7 +98,7 @@ AGV & ≥ 2 Mbps & 99.9\% & ≤ 30 ms & P99.99 \\
 Three comparison levels were fixed in advance. Level A gives descriptive within-campaign summaries for all 18 combinations of device type and technology pair. Level B conditions on zone, six-hour shift and schedule-based ship exposure; all 18 coarse contrasts are supportable. Level C additionally requires the same device, the same local date and a 300 m along-quay band: 5 contrasts are conditionally comparable, 12 have insufficient support and 1 (yard-crane LTE against Wi-Fi 6) is not comparable. Even supported contrasts describe retained exposure only, because technology assignment was not randomised, sessions were not simultaneous and network load was not measured. For example, the quay-crane LTE minus 5G SA uplink difference is −83.42 percentage points on coarse support and −85.61 on fine support. These refer to different populations, and neither is a causal effect.
 
 \subsection{Results}
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering\small
 \caption{Observed uplink availability, observed RTT at the required percentile and verdict for the twelve cells.}
 \begin{tabular}{lcccc}
@@ -129,8 +128,9 @@ At the required percentiles the expected number of upper-tail observations is on
 
 The observed verdicts are nevertheless stable. All 35 aborts fall in the three quay-crane cellular cells. Under conservative scenario C, quay 5G SA uplink availability falls to 73.616\% and the three cellular quay RTT quantiles become infinite, because failure opportunities outnumber the admissible tail; Wi-Fi 6 is unchanged. Leaving out one device, day or macro site, and reweighting, leave the RTT classifications unchanged. One uplink variant changes a verdict: yard-crane Wi-Fi 6 under equal-session weighting gives 79.811\%.
 
+\needspace{9\baselineskip}
 \subsection{Recommendations}
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering\footnotesize
 \caption{Recommendation per device type, supporting evidence and conditions.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.8cm}@{}}
@@ -159,7 +159,7 @@ Of 83,640 quay-crane 5G SA seconds, 74,628 have a complete 60 s history and 42,9
 Four controls limit leakage. (i) Features use only rows at or before the anchor; overwriting all future rows with perturbed values left the features identical. (ii) Days are split chronologically and whole sessions keep one role: fit 5--9 October (20,390 labels), calibration 10 October, threshold selection 11 October, temporal evaluation 12--14 October (14,407 labelled anchors, 790 positive, prevalence 5.48\%). (iii) The 267 held-out sessions (3,455 queries) were quarantined with a device-time embargo and opened only after the model, calibrator and threshold were locked. (iv) Median imputation and scaling were fitted on training rows only. The model families were prevalence (M0), three-feature engineering rules (M1), L2 logistic regression (M2, and a class-weighted variant M2w), LightGBM (M3) and XGBoost (M4).
 
 \subsection{Model comparison}
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering\small
 \caption{Model comparison. AP is average precision (area under the precision--recall curve); a constant predictor scores the positive rate, 5.48\%. Fold AP: forward selection folds; Test AP and Brier score: 12--14 October. M2 was locked before evaluation.}
 \begin{tabular}{lccccc}
@@ -222,7 +222,7 @@ The 41 tests pass, two clean builds are byte-identical for tables, figures and p
 
 \section*{AI use}
 \begingroup\small
-OpenAI Codex and Hermes Agent (DeepSeek) assisted with code implementation, debugging, refactoring and documentation. Anthropic Claude Code assisted with the consistency audit, language revision, figure preparation and document layout. The author directed the problem formulation, methods, experimental design, analysis and conclusions, reviewed and tested the AI-assisted work, and takes full responsibility for it. The committed test suite re-derives the reported results from the audited outputs.
+OpenAI Codex and Hermes Agent (DeepSeek) assisted with code implementation, debugging, refactoring and documentation. Anthropic Claude Code assisted with the consistency audit, rewriting and language revision, translation of the presentation into Vietnamese, figure preparation and document layout. The author directed the problem formulation, methods, experimental design, analysis and conclusions, reviewed and tested the AI-assisted work, and takes full responsibility for it. The committed test suite re-derives the reported results from the audited outputs.
 \par\endgroup
 
 \end{document}
