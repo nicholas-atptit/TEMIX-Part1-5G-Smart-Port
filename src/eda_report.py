@@ -5,10 +5,15 @@ import base64
 from datetime import datetime, timezone
 from html import escape
 from io import BytesIO
+import os
 from pathlib import Path
 import re
 import textwrap
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+# Pin openpyxl's pure-Python XML writer so workbook bytes do not depend on
+# whether the optional lxml package happens to be installed.
+os.environ.setdefault("OPENPYXL_LXML", "False")
 
 import matplotlib as mpl
 from matplotlib.backends.backend_pdf import PdfPages

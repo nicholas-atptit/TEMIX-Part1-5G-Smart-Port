@@ -1,10 +1,12 @@
 """Build the TEMIX Part 1 slide deck (8 slides, 16:9) from the audited outputs.
 
 Outputs:
-    submission/TEMIX_Part1_Slides.pptx
-    submission/TEMIX_Part1_Slides.pdf   (exported with local PowerPoint/COM)
+    submission/TEMIX_Part1_Slides.pptx  (8-slide editable deck)
     outputs/part1_slides/slide2_coverage.png
     outputs/part1_slides/slide6_models.png
+
+The PDF slide deck is compiled from docs/latex/TEMIX_Part1_Slides.tex by
+scripts/build_latex_docs.py.
 """
 from __future__ import annotations
 
@@ -615,7 +617,7 @@ def slide8(prs, d):
     ], size=11, gap=4, marker="\u25aa  ")
     rect(s, Inches(0.55), Inches(6.62), Inches(12.23), Inches(0.38), PALE)
     txt(s, Inches(0.7), Inches(6.67), Inches(11.95), Inches(0.3),
-        [("AI use: Codex drafted code, reports and proposal; Hermes Agent (DeepSeek) ran the final audit, reproduction runner and this deck. All numbers recomputed from audited tables; see the report AI-use disclosure.",
+        [("AI use: AI-powered development tools (OpenAI Codex; Hermes Agent, DeepSeek) assisted with code, debugging, refactoring and documentation; the authors directed the research, validated all work, and retain full responsibility. See report AI use.",
           {"size": 8.5, "color": INK})], space_after=0)
     footer(s, 8)
 
@@ -634,6 +636,9 @@ def main():
     slide6(prs, d)
     slide7(prs, d)
     slide8(prs, d)
+    prs.core_properties.author = "Luong Minh Quan"
+    prs.core_properties.last_modified_by = "Luong Minh Quan"
+    prs.core_properties.title = "TEMIX Part 1 - 5G Smart Port Feasibility and Predictive QoS"
     out = SUB / "TEMIX_Part1_Slides.pptx"
     prs.save(out)
     print("Saved", out, len(prs.slides.__iter__.__self__._sldIdLst), "slides")

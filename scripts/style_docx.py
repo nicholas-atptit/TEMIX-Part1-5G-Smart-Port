@@ -582,6 +582,11 @@ def style(tmp_docx: Path, out_docx: Path, *, kind: str) -> Path:
         style_proposal(doc)
     else:
         raise ValueError(f"unknown document kind {kind}")
+    cp = doc.core_properties
+    cp.author = "Luong Minh Quan"
+    cp.last_modified_by = "Luong Minh Quan"
+    cp.title = ("TEMIX Part 1 - Technical Report" if kind == "TEMIX_Part1_Report"
+                else "TEMIX Part 1 - Smart Port Connectivity Proposal")
     out_docx.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out_docx))
     return out_docx

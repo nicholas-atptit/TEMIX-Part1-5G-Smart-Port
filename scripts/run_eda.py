@@ -6,6 +6,7 @@ import csv
 import importlib.metadata
 import json
 import os
+os.environ.setdefault("OPENPYXL_LXML", "False")
 from pathlib import Path
 import shutil
 import sys

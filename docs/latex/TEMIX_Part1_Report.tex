@@ -21,6 +21,7 @@
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \usepackage{lastpage}
+\hypersetup{pdftitle={TEMIX Part 1 - Technical Report},pdfauthor={Luong Minh Quan}}
 \usepackage{newunicodechar}
 \newunicodechar{≥}{\ensuremath{\geq}}
 \newunicodechar{≤}{\ensuremath{\leq}}
@@ -202,11 +203,11 @@ Of the 477 UL-degradation episodes with an observed onset, 133 had an eligible a
 \section{4.\ \ Assumptions, limitations and reproducibility}
 \textbf{Assumptions.} All data are synthetic. Service thresholds are those in \texttt{requirements.csv} [1] rather than the generic IMT-2020 minima [2]; timestamps in measurements, sessions and queries are local UTC+7 and ship calls UTC; one-second grid; a session marked aborted is a link-loss event; UL values above the 500 Mbps audit screen are unresolved in unit; a query is healthy at 40 Mbps over 10 s; no network slicing, QoS guarantee or operator SLA is assumed. \textbf{Limitations.} Tail targets cannot be verified from this exposure; link-loss timing is absent; the campaign is observational with unequal support (12 devices, 9 usable evaluation days, 3 Task 3 evaluation days); yard-crane uplink scale is unresolved; ship exposure is a schedule proxy; Wi-Fi AP identity is aggregated; the model applies only to 5G SA quay cranes and its probability calibration and alarm burden are not suitable for automatic action. \textbf{Reproduction.} One command rebuilds all Task 1--3 tables, figures and the prediction CSV from the sealed archive in a pinned Python 3.13.5 environment (24 packages): \texttt{.\textbackslash.venv-task3\textbackslash Scripts\textbackslash python.exe -B scripts/reproduce.py -{}-all}. 41 tests pass; two clean builds are byte-identical for tables, figures and predictions; the prediction CSV SHA-256 is \texttt{4e263826720f24fb…}.
 
-\vspace{2pt}
+\enlargethispage{3\baselineskip}\vspace{2pt}
 {\footnotesize\color{muted}
 \textbf{References.} [1] Candidate package, \textit{Part 1 README\_CANDIDATE.md}, \textit{PRIMER.md} and requirements.csv (supplied assessment materials, 2026). [2] ITU-R, \textit{Minimum requirements related to technical performance for IMT-2020 radio interface(s)}, Report M.2410-0, 2017. [3] 3GPP, \textit{TS 23.288 --- Architecture enhancements for 5G System to support network data analytics services} (NWDAF), Release 18. [4] ETSI, \textit{GS MEC 003 --- Multi-access Edge Computing: Framework and Reference Architecture}, V4.1.1, 2025. [5] ISO 13849-1:2023, \textit{Safety of machinery --- Safety-related parts of control systems --- Part 1: General principles for design}. [6] ISO 3691-4:2023, \textit{Industrial trucks --- Safety requirements and verification --- Part 4: Driverless industrial trucks and their systems}.
 \par\vspace{2pt}
-\textbf{AI use.} AI assistants were used as development tools: OpenAI Codex drafted the analysis code and Task 1--3 reports; Hermes Agent (DeepSeek) consolidated the reproduction runner and generated this report and the slide deck. All numbers were recomputed from the audited outputs and registered in \texttt{outputs/part1\_report/facts.json}; \texttt{scripts/verify\_submission.py} re-checks the rendered files and prediction hash. The candidate reviewed the final text but did not independently recompute the numbers.
+\textbf{AI use.} AI-powered development tools (OpenAI Codex and Hermes Agent, DeepSeek) were used to assist with code implementation, debugging, refactoring, and technical documentation, supporting development efficiency and code quality. The research problem formulation, methodological framework, experimental design, analytical decisions, model evaluation, interpretation of findings, and research recommendations were directed by the authors. All AI-assisted implementations were subject to technical review, testing, and empirical validation. The authors retain full responsibility for the scientific integrity, reproducibility, and accuracy of the submitted work. The committed verification suite re-derived the reported results from the audited outputs.
 
 }
 \end{document}

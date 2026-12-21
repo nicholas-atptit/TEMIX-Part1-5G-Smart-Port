@@ -73,7 +73,7 @@ for stem in ('TEMIX_Part1_Report', 'TEMIX_Part1_Proposal'):
     check(f'{stem}: DOCX word count within 2% of PDF', abs(len(dw) - len(pw)) / max(len(pw), 1) < 0.02,
           f'pdf {len(pw)} docx {len(dw)}')
 
-# 4. references and AI-use disclosure in both formats
+# 4. references and AI Use Declaration in both formats
 REPORT_REFS = ('ITU-R', 'M.2410-0', '23.288', 'MEC 003', '13849-1', '3691-4', 'AI use')
 PROPOSAL_REFS = ('Candidate README', 'Task 1 data audit', 'Task 3.1 final verification',
                  '13849-1', '3691-4', 'Multi-access Edge', 'AI use')
