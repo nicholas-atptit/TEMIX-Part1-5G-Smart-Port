@@ -1345,13 +1345,13 @@
  },
  {
   "key": "cal_hi_pred",
-  "value": 0.42,
+  "value": 0.86,
   "source": "outputs/task3/calibration_metrics.csv",
   "field": "mean_probability"
  },
  {
   "key": "cal_hi_obs",
-  "value": 0.26,
+  "value": 0.74,
   "source": "outputs/task3/calibration_metrics.csv",
   "field": "observed_fraction"
  },

@@ -242,8 +242,8 @@ def build_facts(f):
     fact("top_features", ", ".join(top.feature.tolist()), "outputs/task3/feature_importance.csv", "feature")
     cal = f["cal"]
     bins = cal[cal.record_type.eq("RELIABILITY_BIN") & cal.model.eq("M2") & cal.calibration.eq("raw")].set_index("bin_low")
-    fact("cal_hi_pred", round(float(bins.loc[0.35, "mean_probability"]), 2), "outputs/task3/calibration_metrics.csv", "mean_probability")
-    fact("cal_hi_obs", round(float(bins.loc[0.35, "observed_fraction"]), 2), "outputs/task3/calibration_metrics.csv", "observed_fraction")
+    fact("cal_hi_pred", round(float(bins.loc[bins.index.max(), "mean_probability"]), 2), "outputs/task3/calibration_metrics.csv", "mean_probability")
+    fact("cal_hi_obs", round(float(bins.loc[bins.index.max(), "observed_fraction"]), 2), "outputs/task3/calibration_metrics.csv", "observed_fraction")
     fact("cal_lo_pred", round(float(bins.loc[0.0, "mean_probability"]), 3), "outputs/task3/calibration_metrics.csv", "mean_probability")
     fact("cal_lo_obs", round(float(bins.loc[0.0, "observed_fraction"]), 3), "outputs/task3/calibration_metrics.csv", "observed_fraction")
     # aborted-session last UL
@@ -474,7 +474,7 @@ def build_html(f, facts):
 
 <div class="refs">
 <p><b>References.</b> [1] Candidate package, <i>Part 1 README_CANDIDATE.md</i>, <i>PRIMER.md</i> and <code>requirements.csv</code> (supplied assessment materials, 2026). [2] ITU-R, <i>Minimum requirements related to technical performance for IMT-2020 radio interface(s)</i>, Report M.2410-0, 2017. [3] 3GPP, <i>TS 23.288 &mdash; Architecture enhancements for 5G System to support network data analytics services</i> (NWDAF), Release 18. [4] ETSI, <i>GS MEC 003 &mdash; Multi-access Edge Computing: Framework and Reference Architecture</i>, V4.1.1, 2025. [5] ISO 13849-1:2023, <i>Safety of machinery &mdash; Safety-related parts of control systems &mdash; Part 1: General principles for design</i>. [6] ISO 3691-4:2023, <i>Industrial trucks &mdash; Safety requirements and verification &mdash; Part 4: Driverless industrial trucks and their systems</i>.</p>
-<b>AI use.</b> AI-powered development tools (OpenAI Codex and Hermes Agent, DeepSeek) were used to assist with code implementation, debugging, refactoring, and technical documentation, supporting development efficiency and code quality. The research problem formulation, methodological framework, experimental design, analytical decisions, model evaluation, interpretation of findings, and research recommendations were directed by the authors. All AI-assisted implementations were subject to technical review, testing, and empirical validation. The authors retain full responsibility for the scientific integrity, reproducibility, and accuracy of the submitted work. Verification: the reported results were checked against the audited outputs by the committed verification suite (41 automated tests, 38 submission checks, independent Task 3 verification), and the authors reviewed the final documents before submission.</p>
+<b>AI use.</b> OpenAI Codex and Hermes Agent (DeepSeek) assisted with code implementation, debugging, refactoring and documentation. Anthropic Claude Code assisted with the final consistency audit, language editing and layout. The author directed the problem formulation, methods, experimental design, analysis and conclusions, reviewed and tested the AI-assisted work, and takes full responsibility for it. The committed test suite re-derived the reported results from the audited outputs.</p>
 </div>
 </body></html>"""
     return html

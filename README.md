@@ -75,7 +75,7 @@ slides at most 8.
 
 | File | What it is | Limit check |
 |---|---|---|
-| [`TEMIX_Part1_Report.pdf`](submission/TEMIX_Part1_Report.pdf) | Tasks 1–3 + feasibility table, compiled from LaTeX | **3 pages** (limit 5) |
+| [`TEMIX_Part1_Report.pdf`](submission/TEMIX_Part1_Report.pdf) | Tasks 1–3 + feasibility table, compiled from LaTeX | **4 pages** (limit 5) |
 | [`TEMIX_Part1_Report.docx`](submission/TEMIX_Part1_Report.docx) | Same content, editable | - |
 | [`TEMIX_Part1_Proposal.pdf`](submission/TEMIX_Part1_Proposal.pdf) | Task 4 two-page proposal | **2 pages** |
 | [`TEMIX_Part1_Proposal.docx`](submission/TEMIX_Part1_Proposal.docx) | Same content, editable | - |
@@ -461,21 +461,17 @@ used as received. The report cites the following sources:
 
 ## 12. AI Use Declaration
 
-AI-powered development tools (OpenAI Codex and Hermes Agent, DeepSeek) were
-used to assist with code implementation, debugging, refactoring, and technical
-documentation, supporting development efficiency and code quality.
+OpenAI Codex and Hermes Agent (DeepSeek) assisted with code implementation,
+debugging, refactoring and documentation. Anthropic Claude Code assisted with
+the final consistency audit, language editing and layout.
 
-The research problem formulation, methodological framework, experimental
-design, analytical decisions, model evaluation, interpretation of findings, and
-research recommendations were directed by the authors.
+The author directed the problem formulation, methods, experimental design,
+analysis and conclusions, reviewed and tested the AI-assisted work, and takes
+full responsibility for it.
 
-All AI-assisted implementations were subject to technical review, testing, and
-empirical validation. The authors retain full responsibility for the scientific
-integrity, reproducibility, and accuracy of the submitted work.
-
-Tools and verification: OpenAI Codex (analysis code and report drafting) and
+Tools and verification: OpenAI Codex (analysis code and report drafting),
 Hermes Agent / DeepSeek (reproduction runner, repository packaging, document
-and slide preparation). The reported results were checked against the audited
-outputs by the committed verification suite (`scripts/verify_task3.py`,
-`scripts/verify_submission.py`, 41 automated tests), and the authors reviewed
-the final documents before submission.
+and slide preparation) and Claude Code (final audit of the report, proposal and
+slides). The reported results were checked against the audited outputs by the
+committed verification suite (`scripts/verify_task3.py`,
+`scripts/verify_submission.py`, 41 automated tests).

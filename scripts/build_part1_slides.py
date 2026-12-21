@@ -270,356 +270,315 @@ def slide1(prs, d):
     s = add_slide(prs)
     rect(s, Inches(0), Inches(0), W, Inches(0.09), NAVY)
     rect(s, Inches(0), Inches(0.09), Inches(0.22), Inches(7.41), NAVY)
-    txt(s, Inches(0.75), Inches(0.55), Inches(11.8), Inches(0.3),
-        [("TEMIX · PART 1 · 5G SMART PORT ASSESSMENT", {"size": 11, "bold": True, "color": TEAL})], space_after=0)
-    txt(s, Inches(0.75), Inches(0.95), Inches(11.8), Inches(1.4),
+    txt(s, Inches(0.75), Inches(0.5), Inches(11.8), Inches(0.3),
+        [("TEMIX · PART 1 · 5G SMART PORT ASSESSMENT", {"size": 12, "bold": True, "color": TEAL})], space_after=0)
+    txt(s, Inches(0.75), Inches(0.9), Inches(11.8), Inches(0.75),
         [("Is 5G really needed?", {"size": 40, "bold": True, "color": NAVY})], space_after=0)
-    txt(s, Inches(0.75), Inches(1.62), Inches(11.8), Inches(0.9),
-        [("Connectivity feasibility and 10-second early warning for remote cranes and AGVs at a Vietnamese container terminal",
-          {"size": 19, "color": MUTED})], space_after=0)
-    rect(s, Inches(0.75), Inches(2.55), Inches(11.8), Emu(12700), RULE)
+    txt(s, Inches(0.75), Inches(1.7), Inches(11.8), Inches(0.4),
+        [("Connectivity and 10-second early warning for remote cranes and AGVs at a Vietnamese container terminal",
+          {"size": 16, "color": MUTED})], space_after=0)
+    txt(s, Inches(0.75), Inches(2.14), Inches(11.8), Inches(0.3),
+        [("Luong Minh Quan", {"size": 13, "bold": True, "color": NAVY}),
+         (" · Independent researcher, Hanoi", {"size": 13, "color": NAVY})], space_after=0)
+    rect(s, Inches(0.75), Inches(2.62), Inches(11.8), Emu(12700), RULE)
 
-    txt(s, Inches(0.75), Inches(2.78), Inches(5.55), Inches(0.3),
-        [("THE QUESTION", {"size": 10.5, "bold": True, "color": TEAL})], space_after=4)
-    bullets(s, Inches(0.75), Inches(3.08), Inches(5.55), Inches(2.4), [
-        ("Remote cranes: ", "4 HD camera streams need uplink; remote commands need low latency."),
-        ("AGVs: ", "telemetry plus a hard safety-stop latency bound."),
-        ("Options on the table: ", "public LTE, 5G NSA, 5G SA, private Wi-Fi 6, or a mix."),
-        ("Management asks: ", "which connectivity for which machine, what evidence, and what happens when the link degrades?"),
-    ], size=13.5, gap=7, marker="\u2022  ")
+    txt(s, Inches(0.75), Inches(2.85), Inches(5.4), Inches(0.3),
+        [("THE QUESTION", {"size": 13, "bold": True, "color": TEAL})], space_after=4)
+    bullets(s, Inches(0.75), Inches(3.25), Inches(5.4), Inches(2.5), [
+        "Remote cranes need camera uplink and low command latency.",
+        "AGVs add a hard stop-latency bound.",
+        "Options: LTE, 5G NSA, 5G SA, private Wi-Fi 6, or a mix.",
+        "Which link for which machine, on what evidence, and what happens when it degrades?",
+    ], size=15, gap=8)
 
-    txt(s, Inches(6.75), Inches(2.78), Inches(5.8), Inches(0.3),
-        [("ASSESSMENT OBJECTIVES", {"size": 10.5, "bold": True, "color": TEAL})], space_after=4)
-    bullets(s, Inches(6.75), Inches(3.08), Inches(5.8), Inches(2.4), [
-        ("Task 1 — ", "audit a 14-day synthetic campaign: coverage, quality, fair comparisons."),
-        ("Task 2 — ", "decide 12 device × technology cells against the supplied requirements."),
-        ("Task 3 — ", "predict P(UL < 30 Mbps or link loss) within the next 10 s."),
-        ("Task 4 — ", "a two-page pilot proposal with fallback and responsible-AI rules."),
-    ], size=13.5, gap=7, marker="\u2022  ")
+    txt(s, Inches(6.6), Inches(2.85), Inches(5.95), Inches(0.3),
+        [("THE ANSWER (PILOT BASIS)", {"size": 13, "bold": True, "color": TEAL})], space_after=4)
+    bullets(s, Inches(6.6), Inches(3.25), Inches(5.95), Inches(2.5), [
+        ("Not everywhere: ", "only 2 of 12 device × technology cells met both thresholds."),
+        ("Quay cranes: ", "private Wi-Fi 6."),
+        ("Yard cranes: ", "5G SA, once uplink is re-measured."),
+        ("AGVs: ", "no tested option meets 30 ms; keep control onboard."),
+    ], size=15, gap=8)
 
-    rect(s, Inches(0.75), Inches(5.75), Inches(11.8), Inches(0.72), PALE)
-    txt(s, Inches(0.95), Inches(5.84), Inches(11.4), Inches(0.56),
-        [("Requirements (requirements.csv)   ", {"size": 11.5, "bold": True, "color": NAVY}),
-         ("Quay crane ≥30 Mbps UL for 99% · RTT ≤50 ms at P99.9    |    Yard crane ≥20 Mbps for 99% · ≤50 ms at P99.9    |    AGV ≥2 Mbps for 99.9% · ≤30 ms at P99.99",
-          {"size": 11.5, "color": INK})], space_after=0)
-    txt(s, Inches(0.75), Inches(6.75), Inches(11.8), Inches(0.3),
-        [("All campaign data are synthetic. Evidence from Tasks 1–3 of the candidate package; presentation 10 min + Q&A.",
-          {"size": 10, "color": MUTED})], space_after=0)
+    rect(s, Inches(0.75), Inches(5.85), Inches(11.8), Inches(0.72), PALE)
+    txt(s, Inches(0.95), Inches(5.93), Inches(11.4), Inches(0.56),
+        [("Requirements   ", {"size": 12, "bold": True, "color": NAVY}),
+         ("Quay crane ≥30 Mbps uplink for 99%, RTT ≤50 ms at P99.9   |   Yard crane ≥20 Mbps for 99%, ≤50 ms at P99.9   |   AGV ≥2 Mbps for 99.9%, ≤30 ms at P99.99",
+          {"size": 12, "color": INK})], space_after=0)
+    txt(s, Inches(0.75), Inches(6.72), Inches(11.8), Inches(0.3),
+        [("All campaign data are synthetic.", {"size": 10, "color": MUTED})], space_after=0)
     footer(s, 1)
 
 
 def slide2(prs, d):
     s = add_slide(prs)
-    title_bar(s, "TASK 1 · DATA AUDIT", "Campaign overview and data-quality findings")
-    s.shapes.add_picture(str(OUT / "slide2_coverage.png"), Inches(0.55), Inches(1.55), width=Inches(6.15))
-    txt(s, Inches(0.55), Inches(4.05), Inches(6.15), Inches(0.25),
-        [("Uneven exposure dominates pooled summaries: 12.6k–83.6k s per cell; 43 of 224 tech × day × shift cells empty.",
-          {"size": 10.5, "color": MUTED})], space_after=0)
-    bullets(s, Inches(0.55), Inches(4.45), Inches(6.15), Inches(2.4), [
-        ("5–18 Oct 2026 (UTC+7), ", "12 probes, 4 technologies, 1 Hz, 329,524 rows"),
-        ("573 campaign sessions ", "(538 completed, 35 aborted, 0 missing) + 267 held out from Task 3"),
-        ("34 ship calls ", "as a schedule-based berth proxy"),
-    ], size=12.5, gap=5, marker="\u2022  ")
+    title_bar(s, "TASK 1 · DATA AUDIT", "Data audit: usable, but uneven and not designed for comparison")
+    s.shapes.add_picture(str(OUT / "slide2_coverage.png"), Inches(0.55), Inches(1.5), width=Inches(5.9))
+    bullets(s, Inches(0.55), Inches(4.45), Inches(5.9), Inches(2.3), [
+        ("5–18 Oct 2026: ", "12 probes, 4 technologies, 1 Hz, 329,524 rows"),
+        ("573 campaign sessions ", "(35 aborted) + 267 held out for Task 3"),
+        ("34 ship calls ", "used as a berth-occupancy proxy"),
+    ], size=14, gap=7)
 
-    txt(s, Inches(7.0), Inches(1.52), Inches(5.8), Inches(0.3),
-        [("ISSUES THAT CHANGE CONCLUSIONS", {"size": 10.5, "bold": True, "color": TEAL})], space_after=4)
+    txt(s, Inches(6.75), Inches(1.45), Inches(6.0), Inches(0.3),
+        [("ISSUES THAT CHANGE CONCLUSIONS", {"size": 12, "bold": True, "color": TEAL})], space_after=4)
     rows = [
         [("Issue (evidence)", {}), ("Handling", {})],
-        [("984 exact duplicate rows", {"bold": True}), ("one representative per session-second", {})],
-        [("22,872 UL rows > 500 Mbps — all on R03, integers, median 92,299", {"bold": True}),
-         ("unit suspect; excluded from strict UL, bounds reported", {})],
-        [("24,827 negative one-way delays (one device)", {"bold": True}), ("OWD unused; RTT retained", {})],
-        [("1,609 zero-UL rows, all Wi-Fi 6", {"bold": True}), ("kept as recorded UL", {})],
-        [("1,325 origin coordinates; 66,201 rows with AP label only", {"bold": True}), ("geometry/spatial only; no AP attribution", {})],
-        [("35 aborts only on quay cranes (26/158 on 5G SA); 15,260 s unobserved", {"bold": True}),
-         ("kept as failure evidence; conservative scenario C", {})],
-        [("7,538 coincident device-seconds across sessions", {"bold": True}), ("distinct sessions; block resampling", {})],
+        [("43 of 224 technology × day × shift cells empty", {}), ("compare on shared support only", {})],
+        [("984 exact duplicate rows", {}), ("one row per session-second", {})],
+        [("22,872 uplink values > 500 Mbps, all on crane R03", {}), ("unit suspect: excluded, bounds reported", {})],
+        [("24,827 negative one-way delays", {}), ("not used; RTT kept", {})],
+        [("35 aborted sessions, all quay cranes (26/158 on 5G SA)", {}), ("kept as failures; worst case tested", {})],
+        [("1,325 rows at (0,0); Wi-Fi APs not identified", {}), ("no per-AP analysis", {})],
+        [("7,538 overlapping device-seconds", {}), ("kept; block resampling", {})],
     ]
-    native_table(s, Inches(7.0), Inches(1.85), Inches(5.8), Inches(4.2), rows, [4.1, 1.9],
-                 font_size=9.5, header_size=10)
-    txt(s, Inches(7.0), Inches(6.05), Inches(5.8), Inches(0.9),
-        [("Fair comparisons: 3 pre-set levels — all 18 pairs descriptive (A); 18/18 coarse conditional (B); only 5/18 fine contrasts supported (C), 12 insufficient, 1 not comparable. Technology assignment was not randomised.",
-          {"size": 10, "color": MUTED})], space_after=0)
+    native_table(s, Inches(6.75), Inches(1.8), Inches(6.03), Inches(3.9), rows, [3.45, 2.55],
+                 font_size=12, header_size=12, row_height=[Inches(0.36)] + [Inches(0.5)] * 7)
+    rect(s, Inches(6.75), Inches(5.9), Inches(6.03), Inches(0.95), PALE)
+    txt(s, Inches(6.9), Inches(5.98), Inches(5.8), Inches(0.8),
+        [("Fair comparisons: ", {"size": 12, "bold": True, "color": NAVY}),
+         ("all 18 technology pairs are descriptive only; just 5 of 18 matched contrasts (same device, day and location) are supported. No randomisation, so no causal claims.",
+          {"size": 12, "color": INK})], space_after=0)
     footer(s, 2)
 
 
 def slide3(prs, d):
     s = add_slide(prs)
-    title_bar(s, "TASK 2 · FEASIBILITY", "Feasibility results: 2 of 12 cells meet both observed thresholds")
+    title_bar(s, "TASK 2 · FEASIBILITY", "Feasibility: 2 of 12 cells meet both observed thresholds")
     fm = d["fm"].set_index(["device_type", "tech"])
     techs = [("LTE", "LTE"), ("NR_NSA", "5G NSA"), ("NR_SA", "5G SA"), ("WIFI6", "Wi-Fi 6")]
     devs = [("quay_crane", "Quay crane"), ("yard_crane", "Yard crane"), ("agv", "AGV")]
-
-    def cellrow(dev):
-        r = [("", {"fill": NAVY}),]
-        row = [(dev[1], {"fill": NAVY, "fg": WHITE, "bold": True, "size": 13})]
-        for tc, tname in techs:
-            x = fm.loc[(dev[0], tc)]
-            ok_ul = x.ul_empirical == "PASS"
-            ok_rtt = x.rtt_empirical == "PASS"
-            meet = ok_ul and ok_rtt
-            if dev[0] == "yard_crane":
-                fill, fg = (GREEN, GREEN_D) if meet else (AMBER, AMBER_D)
-                v = "Meets*" if meet else "Fails*"
-            else:
-                fill, fg = (GREEN, GREEN_D) if meet else (RED, RED_D)
-                v = "Meets" if meet else "Fails"
-            four = [("", {})]
-            text = f"{x.ul_observed_pct:.2f}% UL\n{x.rtt_observed_ms:.1f} ms P{x.rtt_percentile:g}"
-            row.append((text, {"fill": fill, "fg": fg, "bold": False, "size": 12.5, "align": PP_ALIGN.CENTER}))
-        return row
-
-    # Build a custom cell grid with verdict lines by overlaying labels
-    rows = [[("Device", {"fill": NAVY, "fg": WHITE, "bold": True, "size": 12.5, "align": PP_ALIGN.CENTER})]
-            + [(t[1], {"fill": NAVY, "fg": WHITE, "bold": True, "size": 13, "align": PP_ALIGN.CENTER}) for t in techs]]
+    head = {"fill": NAVY, "fg": WHITE, "bold": True, "size": 14, "align": PP_ALIGN.CENTER}
+    rows = [[("Device", head)] + [(t[1], head) for t in techs]]
     for dev in devs:
-        row = [(dev[1], {"fill": NAVY, "fg": WHITE, "bold": True, "size": 13})]
-        for tc, tname in techs:
+        row = [(dev[1], {"fill": NAVY, "fg": WHITE, "bold": True, "size": 14})]
+        for tc, _ in techs:
             x = fm.loc[(dev[0], tc)]
-            ok_ul, ok_rtt = x.ul_empirical == "PASS", x.rtt_empirical == "PASS"
-            meet = ok_ul and ok_rtt
+            meet = x.ul_empirical == "PASS" and x.rtt_empirical == "PASS"
             if dev[0] == "yard_crane":
                 fill, fg, v = (GREEN, GREEN_D, "Meets*") if meet else (AMBER, AMBER_D, "Fails*")
             else:
                 fill, fg, v = (GREEN, GREEN_D, "Meets") if meet else (RED, RED_D, "Fails")
             row.append((f"{x.ul_observed_pct:.2f}% UL\n{x.rtt_observed_ms:.1f} ms P{x.rtt_percentile:g}\n{v}",
-                        {"fill": fill, "fg": fg, "bold": False, "size": 12.5, "align": PP_ALIGN.CENTER}))
+                        {"fill": fill, "fg": fg, "bold": False, "size": 14, "align": PP_ALIGN.CENTER}))
         rows.append(row)
-    native_table(s, Inches(0.55), Inches(1.48), Inches(8.15), Inches(3.35), rows, [1.55, 1.65, 1.65, 1.65, 1.65],
-                 font_size=12.5, header_size=12.5, row_height=[Inches(0.42)] + [Inches(0.95)] * 3)
-    txt(s, Inches(0.55), Inches(4.92), Inches(8.15), Inches(0.5),
-        [("Cell: observed UL time-availability · RTT at the required percentile · verdict.  ", {"size": 10, "color": MUTED}),
-         ("* ", {"size": 10, "color": MUTED, "bold": True}),
-         ("Yard-crane UL magnitude unresolved (device R03): strict estimates shown, scheduled bounds 78.4–99.98% for 5G SA.", {"size": 10, "color": MUTED})],
-        space_after=0)
+    native_table(s, Inches(0.55), Inches(1.48), Inches(8.15), Inches(4.0), rows, [1.55, 1.65, 1.65, 1.65, 1.65],
+                 font_size=14, header_size=14, row_height=[Inches(0.46)] + [Inches(1.18)] * 3)
+    txt(s, Inches(0.55), Inches(5.7), Inches(8.15), Inches(0.7),
+        [("Each cell: share of time the uplink floor was met · RTT at the required percentile.  * Yard-crane uplink units unresolved on R03: strict values shown; scheduled-time bounds 78.4–99.98% for 5G SA.",
+          {"size": 11, "color": MUTED})], space_after=0)
 
-    bullets(s, Inches(9.05), Inches(1.5), Inches(3.75), Inches(4.9), [
-        ("Two observed passes: ", "quay Wi-Fi 6 (99.864%, 40.0 ms) and yard 5G SA (99.979%, 45.0 ms)."),
-        ("All AGV arms miss 30 ms P99.99: ", "best is 5G SA at 182.3 ms."),
-        ("Assurance insufficient everywhere: ", "1.26–83.64 expected tail rows per cell."),
-        ("Conservative abort scenario: ", "quay 5G SA UL drops to 73.6%, cellular RTT quantiles infinite; Wi-Fi 6 unchanged."),
-        ("Where it fails: ", "berth proxy 35.7% vs 2.8% UL misses; 06–12h 24.4% vs 2.1% at night."),
-    ], size=12.5, gap=6, marker="\u25aa  ")
+    bullets(s, Inches(9.05), Inches(1.5), Inches(3.75), Inches(5.3), [
+        ("Passes: ", "quay Wi-Fi 6 and yard 5G SA."),
+        ("AGVs: ", "best RTT is 182.3 ms against a 30 ms bound."),
+        ("Where quay 5G SA fails: ", "uplink misses 35.7% inside berth windows vs 2.8% outside; 24.4% at 06–12 h vs 2.1% at night."),
+        ("Aborts counted as failures: ", "quay 5G SA uplink falls to 73.6%; Wi-Fi 6 is unchanged."),
+        ("Confidence: ", "too few tail samples to verify 99.9% or 99.99% in any cell."),
+    ], size=14, gap=10)
     footer(s, 3)
 
 
 def slide4(prs, d):
     s = add_slide(prs)
-    title_bar(s, "TASK 2 · RECOMMENDATIONS", "Technology recommendations across all three device categories")
+    title_bar(s, "TASK 2 · RECOMMENDATIONS", "Recommendation: a different link for each machine")
+    dev = {"bold": True, "fill": NAVY, "fg": WHITE}
     rows = [
-        [("Device", {}), ("Recommendation (pilot basis)", {}), ("Evidence", {}), ("What must change / be assumed", {})],
-        [("Quay cranes", {"bold": True, "fill": NAVY, "fg": WHITE}),
-         ("Private Wi-Fi 6 on the measured crane corridor, with an independently enforced local safe pause.", {}),
-         ("Wi-Fi 6 99.864% UL, 40.0 ms P99.9, 0/27 aborts; 5G SA 83.439%, 60.4 ms, 26/158 aborts.", {}),
-         ("Instrument AP identity and roaming; test interference, concurrent camera load and redundant coverage; fail-safe handoff at berth extremes. 5G SA secondary only after failover tests.", {})],
-        [("Yard cranes", {"bold": True, "fill": NAVY, "fg": WHITE}),
-         ("Conditional 5G SA pilot after re-measuring the disputed uplink scale and all scheduled exposure.", {}),
-         ("5G SA 99.979% strict UL, 45.0 ms P99.9; scheduled bounds 78.4–99.98%. Wi-Fi 6 missed RTT (239.6 ms).", {}),
-         ("Recalibrate UL units across stack geometries; confirm operator coverage and QoS commitments; test handovers and cell-edge coverage; local safe hold and supervised handback.", {})],
-        [("AGVs", {"bold": True, "fill": NAVY, "fg": WHITE}),
-         ("Keep time-critical control on-board; wireless only for supervised traffic and telemetry until a route trial verifies P99.99.", {}),
-         ("All four miss 30 ms P99.99: 182.3 (5G SA), 263.1 (NSA), 273.0 (LTE), 619.3 (Wi-Fi 6) ms; Wi-Fi 6 also misses UL (94.33%).", {}),
-         ("Route trials with added cells, private 5G SA and on-site edge breakout; verify fail-safe with independent route traversals and measured switchover.", {})],
+        [("Device", {}), ("Recommendation", {}), ("Evidence", {}), ("Before any rollout", {})],
+        [("Quay cranes", dev),
+         ("Private Wi-Fi 6 on the crane corridor, with a local safe pause.", {}),
+         ("Wi-Fi 6: 99.864% uplink, 40.0 ms, 0/27 aborts. 5G SA: 83.439%, 60.4 ms, 26/158 aborts.", {}),
+         ("Identify access points; test interference, full camera load, roaming and redundant coverage; add 5G SA as backup only after failover tests.", {})],
+        [("Yard cranes", dev),
+         ("5G SA pilot, after re-measuring the disputed uplink values.", {}),
+         ("5G SA: 99.979% uplink, 45.0 ms. Wi-Fi 6 missed RTT (239.6 ms).", {}),
+         ("Calibrate probes; confirm operator coverage; test handovers and cell edges between stack rows.", {})],
+        [("AGVs", dev),
+         ("Control stays onboard; wireless for supervision and telemetry.", {}),
+         ("All four miss 30 ms: 182.3 (5G SA), 263.1 (NSA), 273.0 (LTE), 619.3 (Wi-Fi 6) ms.", {}),
+         ("Route trials with more cells, private 5G and on-site edge; measure switchover and verify P99.99.", {})],
     ]
-    native_table(s, Inches(0.55), Inches(1.45), Inches(12.23), Inches(4.35), rows, [1.45, 3.4, 3.3, 4.1],
-                 font_size=11.5, header_size=12, row_height=[Inches(0.4)] + [Inches(1.28)] * 3)
-    rect(s, Inches(0.55), Inches(6.0), Inches(12.23), Inches(0.86), PALE)
-    txt(s, Inches(0.75), Inches(6.09), Inches(11.85), Inches(0.7),
-        [("Assumptions: ", {"size": 11, "bold": True, "color": NAVY}),
-         ("synthetic campaign; no network slicing, QoS flow or operator SLA is assumed; LTE and 5G NSA failed both crane requirements in every tested cell configuration; fallbacks are local and independent of the network. These are pilot candidates, not deployment approvals.",
-          {"size": 11, "color": INK})], space_after=0)
+    native_table(s, Inches(0.55), Inches(1.45), Inches(12.23), Inches(4.3), rows, [1.6, 3.0, 3.5, 4.1],
+                 font_size=14, header_size=13, row_height=[Inches(0.45)] + [Inches(1.28)] * 3)
+    rect(s, Inches(0.55), Inches(6.05), Inches(12.23), Inches(0.82), PALE)
+    txt(s, Inches(0.75), Inches(6.15), Inches(11.85), Inches(0.65),
+        [("Assumptions: ", {"size": 13, "bold": True, "color": NAVY}),
+         ("no network slicing, QoS guarantee or operator SLA; LTE and 5G NSA fail both crane requirements; every fallback is local. These are pilot candidates, not deployment approvals.",
+          {"size": 13, "color": INK})], space_after=0)
     footer(s, 4)
 
 
 def slide5(prs, d):
     s = add_slide(prs)
-    title_bar(s, "TASK 3 · METHOD", "Predictive QoS: a 10-second drop warning from trailing history")
-    # left: target + features
-    txt(s, Inches(0.55), Inches(1.45), Inches(6.0), Inches(0.3),
-        [("TARGET", {"size": 10.5, "bold": True, "color": TEAL})], space_after=3)
-    bullets(s, Inches(0.55), Inches(1.78), Inches(6.0), Inches(2.2), [
-        "For each query: quay crane on 5G SA with a healthy link (UL ≥ 40 Mbps over the last 10 s) and 60 s of 1 Hz history.",
-        "Predict P(UL < 30 Mbps at any second in t+1…t+10 s, or the link is lost).",
-        "Only the UL part is observable: 35 aborts have no loss-onset timestamp; all end below 30 Mbps (max 3.6).",
-    ], size=12.5, gap=5)
-    txt(s, Inches(0.55), Inches(3.65), Inches(6.0), Inches(0.3),
-        [("FEATURES (278, FIVE GROUPS)", {"size": 10.5, "bold": True, "color": TEAL})], space_after=3)
-    bullets(s, Inches(0.55), Inches(3.98), Inches(6.0), Inches(2.0), [
-        ("UL/DL level 76 · UL/DL change 49: ", "trailing means, percentiles, slopes, run lengths over 1–60 s."),
-        ("Radio 72 · latency & loss 72: ", "SINR/RSRP, RTT, packet loss over 5–60 s windows."),
-        ("Context 9: ", "position, cell distance, serving changes, time of day."),
-        ("Only data at or before the anchor; ", "future-perturbation test confirmed identical features."),
-    ], size=12, gap=4)
+    title_bar(s, "TASK 3 · METHOD", "Predictive QoS: warn of an uplink drop 10 seconds ahead")
+    txt(s, Inches(0.55), Inches(1.45), Inches(5.6), Inches(0.3),
+        [("TARGET", {"size": 12, "bold": True, "color": TEAL})], space_after=3)
+    bullets(s, Inches(0.55), Inches(1.8), Inches(5.6), Inches(2.0), [
+        "Quay crane on 5G SA, healthy link (≥40 Mbps for 10 s), 60 s of 1 Hz history.",
+        "Will uplink fall below 30 Mbps, or the link be lost, within 10 s?",
+        "Link loss has no timestamp, so only the uplink drop can be learned.",
+    ], size=14, gap=6)
+    txt(s, Inches(0.55), Inches(4.0), Inches(5.6), Inches(0.3),
+        [("FEATURES (278)", {"size": 12, "bold": True, "color": TEAL})], space_after=3)
+    bullets(s, Inches(0.55), Inches(4.35), Inches(5.6), Inches(1.9), [
+        "Uplink/downlink level and change (125)",
+        "Radio SINR/RSRP (72); latency and loss (72)",
+        "Location and serving context (9)",
+        "Only past data; a future-perturbation test left features unchanged.",
+    ], size=14, gap=5)
 
-    # right: timeline diagram (all coordinates converted to EMU here)
-    x0, y0 = 6.95, 1.62
-    rect(s, Inches(x0), Inches(y0), Inches(5.83), Inches(3.05), PALE2, line=RULE)
-    txt(s, Inches(x0 + 0.18), Inches(y0 + 0.07), Inches(5.5), Inches(0.25),
-        [("ANCHOR CONSTRUCTION (1 Hz GRID)", {"size": 9.5, "bold": True, "color": TEAL})], space_after=0)
-    bx, by, bw, bh = x0 + 0.25, y0 + 0.62, 5.35, 0.52
-    nl = chr(10)
-    seg = [(0.0, 0.80, "60 s trailing history" + nl + "(t\u221259 \u2026 t)", NAVY, WHITE, 9.0),
-           (0.80, 0.20, "horizon" + nl + "t+1 \u2026 t+10", RGBColor(0x8B, 0x5A, 0x2B), WHITE, 8.5)]
-    for frac, width, label, fill, fg, fsize in seg:
-        shp = rect(s, Inches(bx + frac * bw), Inches(by), Inches(width * bw), Inches(bh), fill)
+    # right: one training example, drawn to fit inside its panel
+    x0, y0, pw = 6.55, 1.45, 6.23
+    rect(s, Inches(x0), Inches(y0), Inches(pw), Inches(2.45), PALE2, line=RULE)
+    txt(s, Inches(x0 + 0.18), Inches(y0 + 0.1), Inches(4.5), Inches(0.28),
+        [("ONE TRAINING EXAMPLE (1 Hz)", {"size": 11, "bold": True, "color": TEAL})], space_after=0)
+    bx, by, bw, bh = x0 + 0.2, y0 + 0.75, pw - 0.4, 0.72
+    split = 0.70
+    for left, width, label, fill in [(0.0, split, "60 s history\nfeatures", NAVY),
+                                     (split, 1 - split, "next 10 s\nlabel", RGBColor(0x8B, 0x5A, 0x2B))]:
+        shp = rect(s, Inches(bx + left * bw), Inches(by), Inches(width * bw), Inches(bh), fill)
         tf = shp.text_frame
         tf.word_wrap = True
-        tf.margin_left = tf.margin_right = Emu(0)
-        tf.margin_top = tf.margin_bottom = Emu(0)
+        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = Emu(0)
         tf.vertical_anchor = MSO_ANCHOR.MIDDLE
         p = tf.paragraphs[0]
         p.alignment = PP_ALIGN.CENTER
-        p.line_spacing = 0.95
         r = p.add_run()
         r.text = label
-        r.font.size = Pt(fsize)
-        r.font.bold = True
-        r.font.color.rgb = fg
-        r.font.name = "Segoe UI"
-    # healthy sub-window: the last 10 s of the history, drawn as a teal rail underneath
-    rail_y = by + bh + 0.06
-    rail_x = bx + 0.80 * bw - 0.10 * bw
-    rect(s, Inches(rail_x), Inches(rail_y), Inches(0.10 * bw), Inches(0.07), TEAL)
-    txt(s, Inches(bx), Inches(rail_y + 0.14), Inches(0.80 * bw), Inches(0.22),
-        [("healthy 10 s = last 10 s of the history, all UL \u2265 40 Mbps", {"size": 8.5, "color": TEAL, "bold": True})],
-        space_after=0, align=PP_ALIGN.RIGHT)
-    # anchor marker at the boundary between history and horizon
-    ax = bx + 0.80 * bw
-    line = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(ax), Inches(by - 0.22), Emu(19050), Inches(bh + 0.30))
-    line.fill.solid(); line.fill.fore_color.rgb = NAVY; line.line.fill.background(); line.shadow.inherit = False
-    txt(s, Inches(ax - 0.55), Inches(by - 0.50), Inches(0.9), Inches(0.24),
-        [("anchor t", {"size": 8.5, "bold": True, "color": NAVY})], space_after=0, align=PP_ALIGN.CENTER)
-    txt(s, Inches(bx), Inches(by + bh + 0.48), Inches(bw), Inches(0.22),
-        [("label = 1 if UL < 30 Mbps at any second in the horizon, or the link is lost; bar not to scale (60 s : 10 s).",
-          {"size": 8.5, "color": MUTED})], space_after=0)
-    txt(s, Inches(x0 + 0.25), Inches(y0 + 2.42), Inches(5.3), Inches(0.30),
-        [("42,921 of 74,628 complete-history seconds are healthy anchors; 2,314 positive anchors (316 episodes), 39,945 negative, 662 unresolved.",
-          {"size": 8.5, "color": MUTED})], space_after=0)
-
-    # chronological blocks
-    txt(s, Inches(x0), Inches(y0 + 3.25), Inches(5.83), Inches(0.3),
-        [("CHRONOLOGICAL VALIDATION — WHOLE DAYS, WHOLE SESSIONS", {"size": 9.5, "bold": True, "color": TEAL})], space_after=0)
-    nl = chr(10)
-    blocks = [("Fit 5\u20139 Oct" + nl + "20,390 labels", NAVY),
-              ("Calibrate" + nl + "10 Oct", RGBColor(0x36, 0x6F, 0xA5)),
-              ("Threshold" + nl + "11 Oct", TEAL),
-              ("Evaluate" + nl + "12\u201314 Oct" + nl + "14,407 labels", RGBColor(0x7C, 0x62, 0x2C))]
-    step = 5.83 / 4
-    bw2 = step - 0.08
-    for i, (label, fill) in enumerate(blocks):
-        shp = rect(s, Inches(x0 + i * step), Inches(y0 + 3.58), Inches(bw2), Inches(0.78), fill)
-        tf = shp.text_frame
-        tf.word_wrap = True
-        tf.margin_left = tf.margin_right = Emu(0)
-        tf.margin_top = tf.margin_bottom = Emu(0)
-        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-        p = tf.paragraphs[0]
-        p.alignment = PP_ALIGN.CENTER
-        p.line_spacing = 0.95
-        r = p.add_run()
-        r.text = label
-        r.font.size = Pt(9)
-        r.font.bold = True
+        r.font.size, r.font.bold, r.font.name = Pt(13), True, "Segoe UI"
         r.font.color.rgb = WHITE
-        r.font.name = "Segoe UI"
-    txt(s, Inches(x0), Inches(y0 + 4.45), Inches(5.83), Inches(0.5),
-        [("267 held-out sessions (3,455 queries) quarantined with a device-time embargo and opened only after model, calibrator and threshold lock.",
-          {"size": 9, "color": MUTED})], space_after=0)
-
-    rect(s, Inches(0.55), Inches(6.42), Inches(6.0), Inches(0.55), PALE)
-    txt(s, Inches(0.72), Inches(6.5), Inches(5.7), Inches(0.42),
-        [("Families: ", {"size": 10.5, "bold": True, "color": NAVY}),
-         ("prevalence baseline · 3-feature rules · L2 logistic (locked) · balanced logistic · LightGBM · XGBoost.", {"size": 10.5, "color": INK})],
+    ax = bx + split * bw
+    rect(s, Inches(ax), Inches(by - 0.14), Emu(25400), Inches(bh + 0.28), NAVY)
+    txt(s, Inches(ax - 0.5), Inches(by - 0.42), Inches(1.0), Inches(0.24),
+        [("now", {"size": 11, "bold": True, "color": NAVY})], space_after=0, align=PP_ALIGN.CENTER)
+    rect(s, Inches(ax - 0.17 * bw), Inches(by + bh + 0.06), Inches(0.17 * bw), Inches(0.08), TEAL)
+    txt(s, Inches(bx), Inches(by + bh + 0.18), Inches(split * bw), Inches(0.24),
+        [("last 10 s healthy (≥40 Mbps)", {"size": 11, "bold": True, "color": TEAL})],
+        space_after=0, align=PP_ALIGN.RIGHT)
+    txt(s, Inches(bx), Inches(by + bh + 0.55), Inches(bw), Inches(0.24),
+        [("label = 1 if uplink < 30 Mbps in any of the next 10 s (not to scale)", {"size": 11, "color": MUTED})],
         space_after=0)
+
+    txt(s, Inches(x0), Inches(4.1), Inches(pw), Inches(0.3),
+        [("CHRONOLOGICAL SPLIT, WHOLE SESSIONS", {"size": 12, "bold": True, "color": TEAL})], space_after=0)
+    blocks = [("Fit 5–9 Oct\n20,390 labels", NAVY), ("Calibrate\n10 Oct", RGBColor(0x36, 0x6F, 0xA5)),
+              ("Threshold\n11 Oct", TEAL), ("Test 12–14 Oct\n14,407 labels", RGBColor(0x7C, 0x62, 0x2C))]
+    step = pw / 4
+    for i, (label, fill) in enumerate(blocks):
+        shp = rect(s, Inches(x0 + i * step), Inches(4.48), Inches(step - 0.07), Inches(0.82), fill)
+        tf = shp.text_frame
+        tf.word_wrap = True
+        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = Emu(0)
+        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        p = tf.paragraphs[0]
+        p.alignment = PP_ALIGN.CENTER
+        r = p.add_run()
+        r.text = label
+        r.font.size, r.font.bold, r.font.name = Pt(12), True, "Segoe UI"
+        r.font.color.rgb = WHITE
+    txt(s, Inches(x0), Inches(5.42), Inches(pw), Inches(0.6),
+        [("2,314 positive and 39,945 negative healthy seconds. The 267 held-out sessions (3,455 queries) were opened only after model and threshold were locked.",
+          {"size": 11, "color": MUTED})], space_after=0)
+
+    rect(s, Inches(0.55), Inches(6.35), Inches(12.23), Inches(0.58), PALE)
+    txt(s, Inches(0.75), Inches(6.47), Inches(11.9), Inches(0.4),
+        [("Compared: ", {"size": 13, "bold": True, "color": NAVY}),
+         ("constant baseline · 3-feature rules · L2 logistic regression (chosen) · balanced logistic · LightGBM · XGBoost.",
+          {"size": 13, "color": INK})], space_after=0)
     footer(s, 5)
 
 
 def slide6(prs, d):
     s = add_slide(prs)
-    title_bar(s, "TASK 3 · RESULTS", "Model performance and the limits of the warning")
-    s.shapes.add_picture(str(OUT / "slide6_models.png"), Inches(0.55), Inches(1.42), width=Inches(7.25))
-    ev = d["ev"]
-    txt(s, Inches(0.55), Inches(4.35), Inches(7.25), Inches(0.3),
-        [("Temporal block: 14,407 labelled anchors, 790 positive (5.48%); 3 evaluation days.",
-          {"size": 10, "color": MUTED})], space_after=0)
-    bullets(s, Inches(0.55), Inches(4.75), Inches(7.25), Inches(2.2), [
-        ("Discrimination: ", "AP 0.300 vs 0.072 for the rule baseline; at a common 4.99% FPR recall 35.19% vs 8.10%."),
-        ("Locked operating threshold: ", "37.72% recall at 6.10% FPR — and 63.2 false-alarm clusters per labelled session-hour."),
-        ("Event coverage: ", "50/477 episodes detected; exactly 10 s ahead for 29/477. 133 episodes had an eligible anchor; first-hit attribution assigns 103 of them an opportunity (81 at −10 s, 35.8% timely)."),
-    ], size=12.5, gap=5, marker="\u25aa  ")
+    title_bar(s, "TASK 3 · RESULTS", "Results: far better than rules, still too noisy to automate")
+    s.shapes.add_picture(str(OUT / "slide6_models.png"), Inches(0.55), Inches(1.42), width=Inches(7.2))
+    bullets(s, Inches(0.55), Inches(4.5), Inches(7.2), Inches(2.4), [
+        ("AP 0.300 vs 0.072 ", "for rules; recall 35.19% vs 8.10% at a 4.99% false-positive rate."),
+        ("Events: ", "50 of 477 drops warned, 29 a full 10 s ahead (103 had a usable warning opportunity)."),
+        ("Cost: ", "at the operating threshold, 37.72% recall at 6.10% FPR and 63.2 false-alarm clusters per session-hour."),
+    ], size=14, gap=8)
 
-    rect(s, Inches(8.05), Inches(1.42), Inches(4.73), Inches(5.35), PALE2, line=RULE)
-    txt(s, Inches(8.25), Inches(1.54), Inches(4.35), Inches(0.3),
-        [("WHAT THE NUMBERS DO NOT SAY", {"size": 10.5, "bold": True, "color": TEAL})], space_after=4)
-    bullets(s, Inches(8.25), Inches(1.88), Inches(4.35), Inches(4.6), [
-        ("Link loss is unlabelled: ", "the target is the observable UL-drop proxy only."),
-        ("Not calibrated: ", "top bin 0.42 predicted vs 0.26 observed; low bin 0.004 vs 0.023."),
-        ("No actuation margin: ", "10 s is a timestamp lead; sensing, scoring and crane reaction are extra."),
-        ("Small sample: ", "3 evaluation days; 344 episodes had no healthy anchor in the prior 10 s."),
-        ("Colab tuning (300 trials: 186 completed) ", "raised development AP 0.529→0.535 with no operating-day gain; not adopted."),
-        ("Rare-event tails are unverifiable ", "at 99.9%/99.99% with this exposure."),
-    ], size=11, gap=5, marker="\u25aa  ")
+    rect(s, Inches(8.05), Inches(1.42), Inches(4.73), Inches(5.4), PALE2, line=RULE)
+    txt(s, Inches(8.25), Inches(1.57), Inches(4.35), Inches(0.3),
+        [("DRIVERS, CHOICE AND LIMITS", {"size": 12, "bold": True, "color": TEAL})], space_after=4)
+    bullets(s, Inches(8.25), Inches(2.0), Inches(4.35), Inches(4.7), [
+        ("Drivers: ", "radio quality and uplink level; packet loss and RTT over 30–60 s."),
+        ("Why logistic: ", "best on the selection folds (AP 0.529 vs 0.398 XGBoost). Trees did better on the later test days (0.352); the lock was kept."),
+        ("Not calibrated: ", "top bin predicts 0.86, observed 0.74."),
+        ("Uplink only: ", "link loss is not predicted."),
+        ("Small test: ", "3 days; 10 s leaves no margin to act."),
+    ], size=16, gap=12)
     footer(s, 6)
 
 
 def slide7(prs, d):
     s = add_slide(prs)
-    title_bar(s, "TASK 4 · ARCHITECTURE", "Proposed architecture: measured findings, proposed design, assumptions")
+    title_bar(s, "TASK 4 · ARCHITECTURE", "Proposed architecture: a separate path for each machine")
     s.shapes.add_picture(str(ROOT / "docs/assets/proposal_architecture.png"), Inches(0.55), Inches(1.42), width=Inches(12.23))
-    txt(s, Inches(0.55), Inches(4.72), Inches(12.23), Inches(0.25),
-        [("Figure 1 of the two-page proposal. Independent safety controllers on every machine operate through radio, edge or model failure.",
-          {"size": 9.5, "color": MUTED})], space_after=0)
-    bullets(s, Inches(0.55), Inches(5.1), Inches(5.95), Inches(1.85), [
-        ("Two classes of traffic: ", "camera uplink (capacity) and control (latency, reliability) — separated in tests."),
-        ("Per-machine paths: ", "quay Wi-Fi 6 primary with a separate 5G SA path; yard 5G SA pilot; AGV 5G SA route trial."),
-        ("Local safety independent of the network: ", "interlock, safe hold, onboard stop."),
-    ], size=11.5, gap=4, marker="\u25aa  ")
-    bullets(s, Inches(6.85), Inches(5.1), Inches(5.93), Inches(1.85), [
-        ("One segmented on-site OT gateway ", "and one edge node for video, telemetry and fleet coordination."),
-        ("Only quay NR_SA telemetry enters ", "the locked pQoS model; predictions are logged in shadow mode."),
-        ("Proposed, not measured: ", "private 5G, edge breakout, extra cells and operator QoS are pilot hypotheses."),
-    ], size=11.5, gap=4, marker="\u25aa  ")
+    bullets(s, Inches(0.55), Inches(5.0), Inches(5.95), Inches(1.95), [
+        "Camera uplink and control traffic are tested separately.",
+        "LTE and 5G NSA: noncritical messaging only.",
+        "Safety is local and works without the network.",
+    ], size=14, gap=7)
+    bullets(s, Inches(6.85), Inches(5.0), Inches(5.93), Inches(1.95), [
+        "One on-site gateway and edge node for video, telemetry and fleet coordination.",
+        "The model sees quay 5G SA telemetry only, in shadow mode.",
+        ("Proposed, not measured: ", "private 5G, edge breakout, extra cells, operator QoS."),
+    ], size=14, gap=7)
     footer(s, 7)
 
 
 def slide8(prs, d):
     s = add_slide(prs)
-    title_bar(s, "TASK 4 · PILOT PLAN", "Pilot plan, measurable KPIs and conclusions")
+    title_bar(s, "TASK 4 · PILOT PLAN", "Pilot plan, fallback and conclusions")
     rows = [
-        [("Pilot measure", {}), ("Acceptance or reporting rule (from the proposal)", {})],
-        [("UL and tail RTT", {"bold": True}),
-         ("Quay ≥30 Mbps for 99% and P99.9 ≤50 ms · Yard ≥20 Mbps for 99% and P99.9 ≤50 ms · AGV ≥2 Mbps for 99.9% and P99.99 ≤30 ms", {})],
+        [("Pilot measure", {}), ("Acceptance or reporting rule", {})],
+        [("Uplink floor", {"bold": True}),
+         ("Quay ≥30 Mbps for 99% · Yard ≥20 Mbps for 99% · AGV ≥2 Mbps for 99.9%", {})],
+        [("RTT bound", {"bold": True}),
+         ("Quay ≤50 ms at P99.9 · Yard ≤50 ms at P99.9 · AGV ≤30 ms at P99.99", {})],
         [("Loss and failover", {"bold": True}),
-         ("Losses per equipment-hour; duration P95 and max; joint loss; transition P95/P99; command or video gap — limits agreed with OEMs before drills", {})],
-        [("Operational impact", {"bold": True}),
-         ("Interruptions per equipment-hour; halted minutes; manual handbacks — compared with the current workflow by route or shift", {})],
-        [("Prediction and safety", {"bold": True}),
-         ("AP; recall at fixed FPR; false-alarm clusters per monitored hour; end-to-end lead ≥10 s; zero unsafe motion or restart in scripted drills", {})],
+         ("Losses per equipment-hour, outage duration, switchover time, command and video gaps", {})],
+        [("Operations", {"bold": True}),
+         ("Interruptions, halted minutes and manual handbacks, against today's workflow", {})],
+        [("Prediction, safety", {"bold": True}),
+         ("Recall at fixed FPR, false alarms per hour, ≥10 s usable lead; zero unsafe motion in drills", {})],
     ]
-    native_table(s, Inches(0.55), Inches(1.42), Inches(12.23), Inches(3.15), rows, [2.25, 9.95],
-                 font_size=11, header_size=11.5, row_height=[Inches(0.34)] + [Inches(0.68)] * 4)
-    txt(s, Inches(0.55), Inches(4.72), Inches(12.23), Inches(0.3),
-        [("PILOT DESIGN: one unit per category in a controlled area; calibrated UL probes; synchronized loss, recovery and heartbeat logs; repeat across independent devices, routes, shifts and days; drills before supervised trials.",
-          {"size": 10.5, "color": MUTED})], space_after=0)
+    native_table(s, Inches(0.55), Inches(1.42), Inches(12.23), Inches(2.4), rows, [2.4, 9.8],
+                 font_size=13, header_size=13, row_height=[Inches(0.4)] + [Inches(0.42)] * 5)
 
-    txt(s, Inches(0.55), Inches(5.2), Inches(6.0), Inches(0.3),
-        [("CONCLUSIONS", {"size": 10.5, "bold": True, "color": TEAL})], space_after=3)
-    bullets(s, Inches(0.55), Inches(5.5), Inches(6.0), Inches(1.5), [
-        "Show, don't assume: 2/12 cells passed observed thresholds; no cell has SLA-grade assurance.",
-        "Recommended pilot split: Wi-Fi 6 (quay), conditional 5G SA (yard), onboard control + supervised wireless (AGV).",
-        "pQoS is a supplementary shadow-mode signal with no motion authority.",
-    ], size=11, gap=4, marker="\u25aa  ")
-    txt(s, Inches(6.9), Inches(5.2), Inches(5.9), Inches(0.3),
-        [("ACCOUNTABILITY & NEXT STEPS", {"size": 10.5, "bold": True, "color": TEAL})], space_after=3)
-    bullets(s, Inches(6.9), Inches(5.5), Inches(5.9), Inches(1.5), [
-        "Operators keep stop authority; OEMs define safe states; an independent assessor validates them; the port safety lead signs off.",
-        "One command reproduces every table, figure and the 3,455-row prediction CSV; 41 tests pass.",
-    ], size=11, gap=4, marker="\u25aa  ")
-    rect(s, Inches(0.55), Inches(6.62), Inches(12.23), Inches(0.38), PALE)
-    txt(s, Inches(0.7), Inches(6.67), Inches(11.95), Inches(0.3),
-        [("AI use: AI-powered development tools (OpenAI Codex; Hermes Agent, DeepSeek) assisted with code, debugging, refactoring and documentation; the authors directed the research, validated all work, and retain full responsibility. See report AI use.",
-          {"size": 8.5, "color": INK})], space_after=0)
+    txt(s, Inches(0.55), Inches(4.1), Inches(5.95), Inches(0.3),
+        [("FALLBACK AND ACCOUNTABILITY", {"size": 12, "bold": True, "color": TEAL})], space_after=3)
+    bullets(s, Inches(0.55), Inches(4.45), Inches(5.95), Inches(1.8), [
+        "Safe pause, hold or stop on the machine; supervised handback.",
+        "Missed alert: local fallback still acts. False alarm: logged only.",
+        "Operators keep stop authority; the port safety lead signs off expansion.",
+    ], size=14, gap=6)
+    txt(s, Inches(6.85), Inches(4.1), Inches(5.93), Inches(0.3),
+        [("CONCLUSIONS AND NEXT STEPS", {"size": 12, "bold": True, "color": TEAL})], space_after=3)
+    bullets(s, Inches(6.85), Inches(4.45), Inches(5.93), Inches(1.8), [
+        "Wi-Fi 6 for quay, 5G SA for yard, onboard control for AGVs.",
+        "Next: calibrate probes, drill failures, trial one unit per type.",
+        "One command rebuilds every result; 41 tests pass.",
+    ], size=14, gap=6)
+
+    rect(s, Inches(0.55), Inches(6.4), Inches(12.23), Inches(0.55), PALE)
+    txt(s, Inches(0.7), Inches(6.47), Inches(11.95), Inches(0.42),
+        [("AI use: ", {"size": 10, "bold": True, "color": NAVY}),
+         ("OpenAI Codex and Hermes Agent (DeepSeek) assisted with code and documentation; Claude Code with the final audit, editing and layout. The author directed and checked the work and takes full responsibility.",
+          {"size": 10, "color": INK})], space_after=0)
     footer(s, 8)
+
+
+NOTES = [
+    "(0:50) The port asks which link each machine needs. My answer up front: 5G is not needed everywhere. Quay cranes do best on private Wi-Fi 6, yard cranes on 5G SA, and no tested option is fast enough for AGV control. All data are synthetic.",
+    "(1:10) Fourteen days, twelve probes, four technologies. The main problem is design: exposure is very uneven and technologies were not tested side by side. Only 5 of 18 matched contrasts are supported, so I describe performance and do not claim causes.",
+    "(1:40) Each cell is judged on two tests: uplink available for the required share of time, and RTT at the required percentile. Only two cells pass. Quay 5G SA fails mostly inside berth windows and in the morning. No cell has enough tail samples to guarantee 99.9 or 99.99 percent.",
+    "(1:15) The recommendation differs by machine. Each comes with the tests that must pass before rollout. None of these is a deployment approval.",
+    "(1:10) The model looks at 60 seconds of history on a healthy link and asks whether uplink will drop in the next 10 seconds. Splits are by whole days and sessions, and the official queries stayed sealed until model and threshold were locked.",
+    "(1:45) Average precision is 0.300 against 0.072 for rules. But it warns for 50 of 477 drops and raises about 63 false-alarm clusters an hour, so it stays in shadow mode. Logistic regression was locked on the selection folds; the tree models scored higher on the later days, and I did not switch after seeing that.",
+    "(0:55) Each machine gets its own radio path to one on-site gateway. Safety controllers sit on the machine and work without the network. Private 5G, edge breakout and extra cells are proposals to test, not measured results.",
+    "(1:15) The pilot has measurable acceptance rules. If the link or the model fails, the machine pauses, holds or stops locally. Operators keep stop authority and the port safety lead signs off any expansion.",
+]
 
 
 def main():
@@ -636,6 +595,8 @@ def main():
     slide6(prs, d)
     slide7(prs, d)
     slide8(prs, d)
+    for slide, note in zip(prs.slides, NOTES):
+        slide.notes_slide.notes_text_frame.text = note
     prs.core_properties.author = "Luong Minh Quan"
     prs.core_properties.last_modified_by = "Luong Minh Quan"
     prs.core_properties.title = "TEMIX Part 1 - 5G Smart Port Feasibility and Predictive QoS"

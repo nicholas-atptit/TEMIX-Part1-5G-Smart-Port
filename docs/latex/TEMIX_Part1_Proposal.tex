@@ -2,16 +2,17 @@
 % Single source for:
 %   TEMIX_Part1_Proposal.pdf   (pdflatex, 2 pages)
 %   TEMIX_Part1_Proposal.docx  (pandoc from this file)
-% Text is the approved proposal; figures and numbers are unchanged.
+% Figures and numbers come from the audited Task 1--3 outputs.
 \documentclass[10pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=14mm,top=12mm,bottom=13mm]{geometry}
+\usepackage[margin=14mm,top=11mm,bottom=12mm]{geometry}
 \usepackage[table]{xcolor}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
@@ -26,17 +27,19 @@
 \definecolor{rowalt}{HTML}{F6F9FB}
 
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\linespread{1.06}\selectfont
+\setlength{\parskip}{4.5pt}
+\linespread{1.02}\selectfont
 \renewcommand{\arraystretch}{1.18}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
 
 \titleformat{\section}{\normalfont\bfseries\color{navy}\large}{}{0pt}{}[{\color{teal}\titlerule[1.2pt]}]
-\titlespacing*{\section}{0pt}{11pt}{5pt}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
 
 \newcommand{\kicker}[1]{{\footnotesize\bfseries\color{teal}#1}\par\vspace{2pt}}
-\newcommand{\proptitle}[1]{{\fontsize{26}{30}\selectfont\bfseries\color{navy}#1}\par}
-\newcommand{\propsub}[1]{{\normalsize\color{muted}#1}\par\vspace{2pt}}
-\newcommand{\devhead}[1]{{\normalsize\bfseries\color{teal}#1}\par\vspace{-2pt}}
+\newcommand{\proptitle}[1]{{\fontsize{23}{27}\selectfont\bfseries\color{navy}#1}\par}
+\newcommand{\propsub}[1]{{\normalsize\color{muted}#1}\par\vspace{1pt}}
+\newcommand{\devhead}[1]{{\normalsize\bfseries\color{teal}#1}\par\vspace{-3pt}}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -57,71 +60,87 @@
 
 \kicker{TEMIX\ \ /\ \ ROUND 1 CONCEPT PROPOSAL}
 \proptitle{Smart Port Connectivity}
-\propsub{A staged pilot for a Vietnamese container terminal}
+\propsub{A staged pilot for remote cranes and AGVs at a Vietnamese container terminal}
+\propsub{Luong Minh Quan · Independent researcher, Hanoi · December 2026}
 
-Move crane operators from elevated cabins to a shore control room and coordinate automated guided vehicles (AGVs) between quay and yard. Crane cameras need sustained uplink (UL) while remote commands need low round-trip time (RTT). Interview crane operators, dispatchers, maintenance and safety teams. Observe shifts to document video and command needs, handover problems, stopped minutes and near-miss reports. Verify the need with operators before setting service and alarm budgets.
+A Vietnamese container terminal wants crane operators to work from a shore control room instead of a cabin 40 m up, and to run automated guided vehicles (AGVs) between quay and yard. This is safer, less tiring and makes hiring easier, but it needs sustained camera uplink (UL) and a low round-trip time (RTT) for commands. The users are crane operators, dispatchers, maintenance and safety teams. Before setting service and alarm budgets, the pilot team will interview them and observe shifts to record video and command needs, handover problems, stopped minutes and near-miss reports.
 
-\section{1\ \ |\ \ What the campaign supports}
+\section{1\ \ |\ \ Is 5G needed?}
 
-Two of 12 equipment--technology pairs met both observed thresholds. The synthetic 14-day campaign had uneven exposure, limited comparable coverage and 35 session aborts with unresolved link-loss timing. Every pair still lacks evidence for a production-grade SLA. [1--2]
+Not for every machine. In a synthetic 14-day campaign, two of 12 equipment--technology pairs met both observed thresholds, and none has enough evidence for a production SLA. [1--2]
 
-\vspace{2pt}
+\begin{center}\small
+\begin{tabular}{p{3.6cm}p{13.0cm}}
+\toprule
+\rowcolor{navy}\leavevmode\color{white}\textbf{Technology} & \leavevmode\color{white}\textbf{Proposed role} \\
+\midrule
+\textbf{Private Wi-Fi 6} & Quay-crane primary: the only option that met the quay requirement. \\
+\rowcolor{rowalt}
+\textbf{5G SA} & Yard-crane primary (conditional); secondary path to test for quay cranes; route trial for AGVs. \\
+\textbf{5G NSA and LTE (4G)} & Failed both crane requirements and the AGV latency bound: noncritical messaging only. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \devhead{Quay cranes\ \ ·\ \ Private Wi-Fi 6 primary}
-Wi-Fi 6 achieved 99.864\% UL availability and 40.0 ms P99.9 RTT. Public 5G SA achieved 83.439\% and 60.4 ms, with 26/158 aborts. Survey the rail corridor with ships present and simultaneous camera streams. Test overlapping AP coverage and an independently routed 5G SA path for essential video and telemetry. Reserve capacity for control and reduce nonessential video first. If approved command or video freshness cannot be maintained, the local controller pauses safely. [2]
+Wi-Fi 6 reached 99.864\% UL availability and 40.0 ms P99.9 RTT; public 5G SA reached 83.439\% and 60.4 ms, with 26 of 158 sessions aborted. Survey the rail corridor with ships present and all cameras streaming, test overlapping access points and an independently routed 5G SA path, and reduce nonessential video first when capacity is short.
 
-\vspace{2pt}
 \devhead{Yard cranes\ \ ·\ \ Conditional 5G SA}
-5G SA achieved 99.979\% UL on the strict observed denominator and 45.0 ms P99.9. The uncertain UL scale widens scheduled availability bounds to 78.415--99.984\%. Verify probe units, survey moving cranes between stack rows, and test cell-edge coverage and handovers. Yard Wi-Fi 6 missed the RTT target. A local safe hold and supervised handback cover command loss or stale feedback. [2]
+5G SA reached 99.979\% UL (strict observed data) and 45.0 ms P99.9. Unresolved uplink units widen the scheduled-time bounds to 78.415--99.984\%, so verify the probes first, then test cranes moving between stack rows, cell-edge coverage and handovers.
 
-\vspace{2pt}
-\devhead{AGVs\ \ ·\ \ Local vehicle control and wireless supervision}
-All four missed the 30 ms P99.99 target. Observed RTT was 182.3 ms on 5G SA, 263.1 on NSA, 273.0 on LTE and 619.3 on Wi-Fi 6. Wi-Fi also missed UL availability. Survey crossings and shadow zones, test added route cells and private 5G SA with on-site traffic breakout, subject to spectrum and operator arrangements. Test a diverse secondary path for coordination. Onboard control and independent obstacle detection stop the vehicle safely when route authority expires. Network compliance remains a separate gate. [2]
+\devhead{AGVs\ \ ·\ \ Onboard control, wireless supervision}
+No option met 30 ms P99.99: observed RTT was 182.3 ms on 5G SA, 263.1 on NSA, 273.0 on LTE and 619.3 on Wi-Fi 6. Keep time-critical control onboard. Trial added route cells and private 5G SA with on-site traffic breakout, subject to spectrum licensing and operator arrangements.
 
 \section{2\ \ |\ \ Shared architecture}
 \vspace{-4pt}
 \begin{center}
-\includegraphics[width=0.985\linewidth]{../../docs/assets/proposal_architecture.png}
+\includegraphics[width=0.93\linewidth]{../../docs/assets/proposal_architecture.png}
 \end{center}
 \vspace{-8pt}
-{\footnotesize\color{muted}Figure 1. Proposed paths for the pilot. Independent safety controllers on each machine operate through radio, edge or model failure.}\par
+{\footnotesize\color{muted}Figure 1. Proposed paths for the pilot. Independent safety controllers on each machine keep working if the radio, edge or model fails.}\par
 
 \pagebreakraw
 
 \kicker{TEMIX\ \ /\ \ PILOT AND SAFETY}
 \proptitle{Pilot and scale-up decision}
 
-Use one on-site edge node for video, telemetry and fleet coordination. Measure radio, transport and application delay separately to test the value of local processing. Verify backhaul and power diversity and joint outages before relying on redundancy. Public 5G slicing, latency guarantees and SLA remedies require explicit operator agreement and field validation. LTE and NSA failed both crane requirements in the campaign. Restrict any trial use to noncritical messaging. [1--2, 4]
+One on-site edge node serves video, telemetry and fleet coordination. Measure radio, transport and application delay separately to see what local processing adds, and check backhaul and power diversity before counting on redundancy. Public 5G slicing, latency guarantees and SLA remedies are not assumed; they need an operator agreement and field validation. [1--2, 4]
 
-\section{3\ \ |\ \ Quay pQoS in shadow mode}
+\section{3\ \ |\ \ Predictive QoS for quay cranes, in shadow mode}
 
-Run the locked Logistic Regression only on the quay NR\_SA path. At a common retrospective false-positive rate (FPR) of 4.99\%, recall was 35.19\% versus 8.10\% for the engineering baseline. The separately locked operating threshold reached 37.72\% recall at 6.10\% FPR. It warned exactly 10 s ahead for 29/477 observed-onset episodes and produced 63.22 false-alarm clusters per labelled session-hour. The model predicts observed UL below 30 Mbps in the next 10 s. Timed link-loss coverage is unresolved. Local interlocks cover missed alerts. Log predictions for review in shadow mode. Any later operator advisory requires an agreed alarm budget and carries no motion authority. [3]
+A locked logistic regression scores only the quay 5G SA link: will uplink fall below 30 Mbps in the next 10 s? At the same 4.99\% false-positive rate (FPR), recall was 35.19\% against 8.10\% for a rule baseline. At its operating threshold, recall was 37.72\% at 6.10\% FPR, with a full 10 s warning for 29 of 477 drop episodes and about 63 false-alarm clusters per session-hour. That is too noisy for automatic action, so predictions are only logged and reviewed. [3]
 
 \section{4\ \ |\ \ Field pilot and acceptance}
 
-Start on one unit per category in a controlled area. Calibrate UL probes and synchronize link-loss, recovery and heartbeat logs to device and session IDs. Repeat trials across independent devices, routes, shifts and days, with berth, stack and concurrent-video conditions recorded. Drill coverage loss, video loss, stale commands and failed switchover before supervised trials. Preserve outage time in the scheduled denominator and size evidence for each tail target using distinct exposures.
+Next steps: (1) verify the need with operators and calibrate the UL probes; (2) start with one unit per machine type in a controlled area, with synchronised link-loss, recovery and heartbeat logs; (3) drill coverage loss, video loss, stale commands and failed switchover before supervised trials; (4) repeat across devices, routes, shifts, days, berth and stack conditions; (5) decide scale-up after a safety review.
 
-\begin{table}[h]
-\centering\small
-\begin{tabular}{p{3.1cm}p{13.4cm}}
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm}p{13.3cm}}
 \toprule
-\rowcolor{navy}\color{white}\textbf{Pilot measure} & \color{white}\textbf{Acceptance or reporting rule} \\
+\rowcolor{navy}\leavevmode\color{white}\textbf{Pilot measure} & \leavevmode\color{white}\textbf{Acceptance or reporting rule} \\
 \midrule
 \textbf{\color{navy}UL and tail RTT} & Quay ≥30 Mbps for 99\% and P99.9 RTT ≤50 ms. Yard ≥20 Mbps for 99\% and P99.9 ≤50 ms. AGV ≥2 Mbps for 99.9\% and P99.99 ≤30 ms. \\
 \rowcolor{rowalt}
-\textbf{\color{navy}Loss and failover} & Report losses per active equipment-hour, duration P95 and maximum, joint loss, transition P95/P99 and command or video gap. Agree limits with OEMs and the operator before drills. \\
-\textbf{\color{navy}Operational impact} & Record interruptions per equipment-hour, halted minutes and manual handbacks. Compare with the current workflow by route or shift. \\
+\textbf{\color{navy}Loss and failover} & Losses per equipment-hour, duration P95 and maximum, joint loss, switchover P95/P99 and command or video gap. Agree limits with equipment makers (OEMs) and the operator before drills. \\
+\textbf{\color{navy}Operations} & Interruptions per equipment-hour, halted minutes and manual handbacks, compared with the current workflow by route or shift. \\
 \rowcolor{rowalt}
-\textbf{\color{navy}Prediction and safety} & Record AP, recall at fixed FPR, false-alarm clusters per monitored hour and end-to-end lead. An intervention claim needs ≥10 s of usable lead. Require every scripted safety response within OEM-validated limits and zero unsafe motion or restart in the drills. \\
+\textbf{\color{navy}Prediction and safety} & AP, recall at fixed FPR, false-alarm clusters per hour and end-to-end lead; any intervention claim needs ≥10 s of usable lead. Every scripted safety response within OEM limits; zero unsafe motion or restart. \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{center}
 
-\textbf{Fallback plan:} if the command path or video freshness is lost, the machine performs its local safe pause (quay), safe hold (yard) or safety stop (AGV) independent of the network; operators resume only through supervised handback, and any trial use of LTE or 5G NSA stays limited to noncritical messaging. \textbf{Accountability:} operators retain stop authority and authorize restart; port operational technology (OT) owns service and incident logs; OEMs define safe states and an independent safety assessor validates them; the port safety lead signs off before expansion and is accountable for that decision. Limit video and telemetry access and retention, and review missed alerts and near misses with operators. Keep each equipment class in pilot until its own service evidence and safety review pass. [4]
+\section{5\ \ |\ \ Fallback, safety and accountability}
+
+\textbf{Fallback.} If commands or fresh video are lost, the machine acts locally, without the network: safe pause (quay), safe hold (yard) or safety stop (AGV). Operators resume only through a supervised handback.
+
+\textbf{If the prediction is wrong.} A missed drop is covered by the same local fallback, which does not depend on the model. A false alarm only creates a log entry. Any later operator advisory needs an agreed alarm budget and carries no motion authority.
+
+\textbf{Accountability.} Operators keep stop and restart authority; port operational technology (OT) staff own service and incident logs; OEMs define safe states and an independent assessor validates them; the port safety lead signs off any expansion. Video and telemetry access and retention are limited, and missed alerts and near misses are reviewed with operators. [4]
 
 \vspace{2pt}
 {\footnotesize\color{muted}
-[1] Candidate README, PRIMER and requirements.csv. [2] Task 1 data audit and Task 2 feasibility matrix, denominator sensitivity and tail assurance. [3] Task 3.1 final verification. [4] ISO 13849-1:2023 and ISO 3691-4:2023 (safety design references). ETSI Multi-access Edge Computing.\par
+[1] Candidate README, PRIMER and requirements.csv. [2] Task 1 data audit and Task 2 feasibility matrix. [3] Task 3.1 final verification. [4] ISO 13849-1:2023 and ISO 3691-4:2023 (safety design); ETSI GS MEC 003, Multi-access Edge Computing.\par
 \vspace{2pt}
-\textbf{AI use:} AI-powered development tools (OpenAI Codex and Hermes Agent, DeepSeek) were used to assist with code implementation, debugging, refactoring, and technical documentation, supporting development efficiency and code quality. The research problem formulation, methodological framework, experimental design, analytical decisions, model evaluation, interpretation of findings, and research recommendations were directed by the authors. All AI-assisted implementations were subject to technical review, testing, and empirical validation. The authors retain full responsibility for the scientific integrity, reproducibility, and accuracy of the submitted work. Verification: the reported results were checked against the audited outputs by the committed verification suite (41 automated tests, 38 submission checks).\par}
+\textbf{AI use:} OpenAI Codex and Hermes Agent (DeepSeek) assisted with code implementation, debugging, refactoring and documentation. Anthropic Claude Code assisted with the final consistency audit, language editing and layout. The author directed the problem formulation, methods, experimental design, analysis and conclusions, reviewed and tested the AI-assisted work, and takes full responsibility for it. Reported results were checked against the audited outputs by the committed verification suite.\par}
 
 \end{document}
