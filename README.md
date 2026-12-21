@@ -1,4 +1,8 @@
-# TEMIX Part 1 — 5G Smart Port Feasibility and Predictive QoS
+# Vietnam-Italian Scholarship Program — Technical Assessment — Part 1 — Lương Minh Quân
+
+## 5G Smart Port — Take-home Exercise
+
+[Open the final submission](Vietnam-Italian-Scholarship-Program-Technical-Assessment-Part-1-Luong-Minh-Quan/)
 
 **Author:** Lương Minh Quân ([@nicholas-atptit](https://github.com/nicholas-atptit)).
 
@@ -464,19 +468,4 @@ used as received. The report cites the following sources:
 
 ## 12. AI Use Declaration
 
-OpenAI Codex and Hermes Agent (DeepSeek) assisted with code implementation,
-debugging, refactoring and documentation. Anthropic Claude Code assisted with
-the consistency audit, rewriting and language revision, translation of the
-presentation into Vietnamese, figure preparation and document layout.
-
-The author directed the problem formulation, methods, experimental design,
-analysis and conclusions, reviewed and tested the AI-assisted work, and takes
-full responsibility for it.
-
-Tools and verification: OpenAI Codex (analysis code and report drafting),
-Hermes Agent / DeepSeek (reproduction runner, repository packaging, document
-and slide preparation) and Claude Code (consistency audit, rewriting for
-concision, Vietnamese translation of the slides and speaker notes, figures and
-layout). The reported results were checked against the audited outputs by the
-committed verification suite (`scripts/verify_task3.py`,
-`scripts/verify_submission.py`, 41 automated tests).
+I used OpenAI Codex and Hermes Agent (DeepSeek) for coding, debugging and documentation. Anthropic Claude Code assisted with consistency checks, editing, translation and slide layout. ChatGPT helped revise the presentation materials and prepare the submission. I take responsibility for the analysis and conclusions. Claude Code also assisted with figures and earlier Vietnamese drafts. The final Part 1 slides are in English.
