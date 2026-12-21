@@ -79,7 +79,7 @@ slides at most 8.
 | [`TEMIX_Part1_Report.docx`](submission/TEMIX_Part1_Report.docx) | Same content, editable | - |
 | [`TEMIX_Part1_Proposal.pdf`](submission/TEMIX_Part1_Proposal.pdf) | Task 4 two-page proposal | **2 pages** |
 | [`TEMIX_Part1_Proposal.docx`](submission/TEMIX_Part1_Proposal.docx) | Same content, editable | - |
-| [`TEMIX_Part1_Slides.pdf`](submission/TEMIX_Part1_Slides.pdf) | 10-minute presentation (Vietnamese) | **8 slides**, 16:9 |
+| [`TEMIX_Part1_Slides.pdf`](submission/TEMIX_Part1_Slides.pdf) | 10-minute presentation (English) | **8 slides**, 16:9 |
 | [`TEMIX_Part1_Slides.pptx`](submission/TEMIX_Part1_Slides.pptx) | Same narrative, editable PowerPoint rendition | 8 slides |
 | [`pqos_predictions.csv`](submission/pqos_predictions.csv) | Official Task 3 prediction file, one row per query | 3,455 rows + header |
 
@@ -94,7 +94,7 @@ SHA-256  4e263826720f24fbeec6d2a7d8b5d3ce395d1fd59be68f33ccaa34ba6a116f39
 The LaTeX sources are in `docs/latex/` (`TEMIX_Part1_Report.tex`,
 `TEMIX_Part1_Proposal.tex`, `TEMIX_Part1_Slides.tex`). The architecture figure
 `docs/assets/proposal_architecture.png` is drawn from `docs/latex/architecture.tex`
-(the slides use the Vietnamese copy, `architecture_vi.tex`);
+(the slides use the English architecture figure);
 the charts in `outputs/part1_slides/` are drawn by `scripts/build_part1_slides.py`
 from the committed Task 2 and Task 3 tables.
 

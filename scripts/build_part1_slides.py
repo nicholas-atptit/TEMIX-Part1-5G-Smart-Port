@@ -69,7 +69,7 @@ def make_figures(d):
     navy, grey = "#16324a", "#b4b4b4"
 
     # ---- exposure heatmap by device type x technology (data audit slide) ----
-    order = [("quay_crane", "Cẩu bờ"), ("yard_crane", "Cẩu bãi"), ("agv", "AGV")]
+    order = [("quay_crane", "Quay crane"), ("yard_crane", "Yard crane"), ("agv", "AGV")]
     techs = [("LTE", "LTE"), ("NR_NSA", "5G NSA"), ("NR_SA", "5G SA"), ("WIFI6", "Wi-Fi 6")]
     mat = np.array([[fm[(fm.device_type == dv) & (fm.tech == tc)].observed_seconds.iloc[0] / 3600
                      for tc, _ in techs] for dv, _ in order])
@@ -98,8 +98,8 @@ def make_figures(d):
     fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.9), dpi=200)
     x = np.arange(len(models))
     for axis, values, top, title, fmt, lift in (
-            (axes[0], ap, 0.42, "Average precision, 12\u201314/10", "{:.3f}", 0.008),
-            (axes[1], rec, 46, "Recall tại false-positive rate ~5% (%)", "{:.1f}", 0.9)):
+            (axes[0], ap, 0.42, "Average precision, 12\u201314 Oct", "{:.3f}", 0.008),
+            (axes[1], rec, 46, "Recall at ~5% false-positive rate (%)", "{:.1f}", 0.9)):
         axis.bar(x, values, color=cols, width=0.66)
         axis.set_xticks(x, labels, fontsize=10)
         axis.set_ylim(0, top)
@@ -111,7 +111,7 @@ def make_figures(d):
         axis.tick_params(axis="y", labelsize=9)
     axes[0].axhline(mc.loc["M2", "prevalence"], color="black", ls=":", lw=1.0)
     fig.text(0.5, 0.02,
-             "M0 prevalence  \u00b7  M1 luật  \u00b7  M2 logistic (đã khoá)  \u00b7  M2w có trọng số  \u00b7  "
+             "M0 prevalence  \u00b7  M1 rules  \u00b7  M2 logistic (locked)  \u00b7  M2w balanced  \u00b7  "
              "M3 LightGBM  \u00b7  M4 XGBoost", ha="center", fontsize=8.5)
     fig.tight_layout(pad=0.6, rect=(0, 0.07, 1, 1))
     fig.savefig(OUT / "slide6_models.png", facecolor="white")
@@ -268,74 +268,74 @@ def footer(slide, n, total=8):
 
 def slide1(prs, d):
     s = add_slide(prs)
-    textbox(s, 0.6, 0.55, 12.1, 0.6, ["Có cần 5G không?"], 34, NAVY, bold=True)
+    textbox(s, 0.6, 0.55, 12.1, 0.6, ["Is 5G needed?"], 34, NAVY, bold=True)
     textbox(s, 0.6, 1.3, 12.1, 0.35,
-            ["5G smart port: kết nối và cảnh báo sớm 10 giây cho cẩu điều khiển từ xa và AGV "
-             "tại một cảng container Việt Nam"], 17)
+            ["5G smart port: connectivity and 10-second early warning for remote cranes and AGVs "
+             "at a Vietnamese container terminal"], 17)
     textbox(s, 0.6, 1.75, 12.1, 0.3,
-            ["Lương Minh Quân \u00b7 Tháng 12/2026"], 14, MUTED)
+            ["Lương Minh Quân \u00b7 December 2026"], 14, MUTED)
     rule(s, 0.6, 2.2, 12.73, 2.2, NAVY)
 
-    subhead(s, 0.6, 2.45, 5.6, "Câu hỏi")
+    subhead(s, 0.6, 2.45, 5.6, "Question")
     bullets(s, 0.6, 2.85, 5.6, 1.8, [
-        "Mỗi loại máy nên dùng đường vô tuyến nào, dựa trên bằng chứng gì, và xử lý ra sao khi chất lượng suy giảm?",
-        "Phương án: LTE, 5G NSA, 5G SA, private Wi-Fi 6, hoặc kết hợp.",
+        "Which radio link should each machine use, on what evidence, and what happens when it degrades?",
+        "Options: LTE, 5G NSA, 5G SA, private Wi-Fi 6, or a mix.",
     ])
-    subhead(s, 6.6, 2.45, 6.1, "Trả lời (cho giai đoạn pilot)")
+    subhead(s, 6.6, 2.45, 6.1, "Answer (pilot basis)")
     bullets(s, 6.6, 2.85, 6.1, 2.0, [
-        "Không phải ở đâu cũng cần: chỉ 2/12 tổ hợp thiết bị \u00d7 công nghệ đạt cả hai ngưỡng.",
-        "Cẩu bờ: private Wi-Fi 6.",
-        "Cẩu bãi: 5G SA, sau khi đo lại uplink.",
-        "AGV: không phương án nào đạt 30 ms; giữ điều khiển trên xe.",
+        "Not everywhere: only 2 of 12 device \u00d7 technology cells met both thresholds.",
+        "Quay cranes: private Wi-Fi 6.",
+        "Yard cranes: 5G SA, once uplink is re-measured.",
+        "AGVs: no tested option meets 30 ms; keep control on board.",
     ])
     booktabs(s, 0.6, 5.15, 9.3, [
-        ["Yêu cầu", "Cẩu bờ", "Cẩu bãi", "AGV"],
-        ["Ngưỡng uplink, tỷ lệ thời gian", "\u226530 Mbps, 99%", "\u226520 Mbps, 99%", "\u22652 Mbps, 99.9%"],
-        ["Giới hạn RTT", "\u226450 ms tại P99.9", "\u226450 ms tại P99.9", "\u226430 ms tại P99.99"],
+        ["Requirement", "Quay crane", "Yard crane", "AGV"],
+        ["Uplink floor, share of time", "\u226530 Mbps, 99%", "\u226520 Mbps, 99%", "\u22652 Mbps, 99.9%"],
+        ["Round-trip time bound", "\u226450 ms at P99.9", "\u226450 ms at P99.9", "\u226430 ms at P99.99"],
     ], [3.0, 2.1, 2.1, 2.1], [0.4, 0.34, 0.34], center_from=1)
-    textbox(s, 10.2, 5.55, 2.53, 0.3, ["Dữ liệu chiến dịch là tổng hợp."], 12, MUTED, align=PP_ALIGN.RIGHT)
+    textbox(s, 10.2, 5.55, 2.53, 0.3, ["All campaign data are synthetic."], 12, MUTED, align=PP_ALIGN.RIGHT)
     footer(s, 1)
 
 
 def slide2(prs, d):
     s = add_slide(prs)
-    title(s, "Kiểm tra dữ liệu: dùng được, nhưng lệch và không thiết kế để so sánh")
-    subhead(s, 0.6, 1.3, 5.4, "Số giờ đo của probe")
+    title(s, "Data audit: usable, but uneven and not designed for comparison")
+    subhead(s, 0.6, 1.3, 5.4, "Observed probe-hours")
     s.shapes.add_picture(str(OUT / "slide2_coverage.png"), Inches(0.6), Inches(1.7), width=Inches(5.4))
     bullets(s, 0.6, 4.15, 5.4, 2.0, [
-        "5\u201318/10/2026: 12 probe, 4 công nghệ, 1 Hz, 329,524 dòng",
-        "573 phiên đo (35 bị ngắt) và 267 phiên giữ lại cho Task 3",
-        "34 lượt tàu làm proxy cho việc chiếm bến",
+        "5\u201318 October 2026: 12 probes, 4 technologies, 1 Hz, 329,524 rows",
+        "573 campaign sessions (35 aborted) and 267 held out for Task 3",
+        "34 ship calls as a berth-occupancy proxy",
     ], size=15)
-    subhead(s, 6.35, 1.3, 6.38, "Vấn đề làm thay đổi kết luận")
+    subhead(s, 6.35, 1.3, 6.38, "Issues that change conclusions")
     booktabs(s, 6.35, 1.7, 6.38, [
-        ["Vấn đề", "Xử lý"],
-        ["43/224 ô công nghệ \u00d7 ngày \u00d7 ca bị trống", "chỉ so trên phần chung"],
-        ["984 dòng trùng hoàn toàn", "một dòng mỗi session-second"],
-        ["22,872 giá trị uplink > 500 Mbps, đều ở cẩu R03", "nghi sai đơn vị: loại ra, báo cáo khoảng cận"],
-        ["24,827 one-way delay âm", "không dùng; giữ RTT"],
-        ["35 phiên bị ngắt, đều là cẩu bờ (26/158 trên 5G SA)", "tính là lỗi; thử trường hợp xấu nhất"],
-        ["1,325 dòng ở (0,0); không định danh được Wi-Fi AP", "không phân tích theo AP"],
-        ["7,538 giây bị chồng lấn thiết bị", "giữ lại; block resampling"],
+        ["Issue", "Handling"],
+        ["43 of 224 technology \u00d7 day \u00d7 shift cells empty", "compare on shared support only"],
+        ["984 exact duplicate rows", "one row per session-second"],
+        ["22,872 uplink values > 500 Mbps, all on crane R03", "unit suspect: excluded, bounds reported"],
+        ["24,827 negative one-way delays", "not used; RTT kept"],
+        ["35 aborted sessions, all quay cranes (26/158 on 5G SA)", "kept as failures; worst case tested"],
+        ["1,325 rows at (0,0); Wi-Fi APs not identified", "no per-AP analysis"],
+        ["7,538 overlapping device-seconds", "kept; block resampling"],
     ], [3.75, 2.63], [0.4] + [0.53] * 7, size=14)
-    message(s, "Chỉ 5/18 cặp so sánh (cùng thiết bị, ngày, vị trí) đủ dữ liệu: "
-               "kết quả mang tính mô tả, không nhân quả.")
+    message(s, "Only 5 of 18 matched contrasts (same device, day and location) are supported: "
+               "results are descriptive, not causal.")
     footer(s, 2)
 
 
 def slide3(prs, d):
     s = add_slide(prs)
-    title(s, "Khả thi: 2/12 ô đạt cả hai ngưỡng quan sát")
+    title(s, "Feasibility: 2 of 12 cells meet both observed thresholds")
     fm = d["fm"].set_index(["device_type", "tech"])
     techs = [("LTE", "LTE"), ("NR_NSA", "5G NSA"), ("NR_SA", "5G SA"), ("WIFI6", "Wi-Fi 6")]
-    devs = [("quay_crane", "Cẩu bờ"), ("yard_crane", "Cẩu bãi"), ("agv", "AGV")]
-    rows = [["Thiết bị"] + [label for _, label in techs]]
+    devs = [("quay_crane", "Quay crane"), ("yard_crane", "Yard crane"), ("agv", "AGV")]
+    rows = [["Device"] + [label for _, label in techs]]
     for device, label in devs:
         row = [f"{label}\n(P{fm.loc[(device, 'LTE')].rtt_percentile:g})"]
         for tech, _ in techs:
             x = fm.loc[(device, tech)]
             meets = x.ul_empirical == "PASS" and x.rtt_empirical == "PASS"
-            verdict = "**Đạt" if meets else "Không đạt"
+            verdict = "**Meets" if meets else "Fails"
             if device == "yard_crane":
                 verdict += "*"
             if meets:
@@ -345,56 +345,56 @@ def slide3(prs, d):
     booktabs(s, 0.6, 1.4, 7.7, rows, [1.7, 1.5, 1.5, 1.5, 1.5], [0.42] + [1.1] * 3, size=15,
              center_from=1, group_rule=(2, 3))
     textbox(s, 0.6, 5.35, 7.7, 0.7,
-            ["Mỗi ô: tỷ lệ thời gian đạt ngưỡng uplink; RTT tại percentile yêu cầu. *Đơn vị uplink cẩu bãi trên R03 "
-             "chưa xác định: hiển thị giá trị strict; khoảng cận theo thời gian lịch là 78.4\u201399.98% với 5G SA."],
+            ["Cell: share of time the uplink floor was met; RTT at the required percentile. *Yard-crane uplink "
+             "units unresolved on R03: strict values shown; scheduled-time bounds 78.4\u201399.98% for 5G SA."],
             11, MUTED)
     bullets(s, 8.75, 1.45, 3.98, 4.9, [
-        "AGV: RTT tốt nhất là 182.3 ms so với giới hạn 30 ms.",
-        "Cẩu bờ 5G SA hụt uplink: 35.7% khi có tàu cập bến, 2.8% khi không; 24.4% lúc 06\u201312 h, 2.1% ban đêm.",
-        "Tính phiên bị ngắt là lỗi, uplink 5G SA cẩu bờ còn 73.6%; Wi-Fi 6 không đổi.",
-        "Quá ít mẫu ở đuôi để xác nhận 99.9% hay 99.99% ở bất kỳ ô nào.",
+        "AGVs: the best RTT is 182.3 ms against a 30 ms bound.",
+        "Quay 5G SA uplink misses: 35.7% inside berth windows, 2.8% outside; 24.4% at 06\u201312 h, 2.1% at night.",
+        "With aborts counted as failures, quay 5G SA uplink falls to 73.6%; Wi-Fi 6 is unchanged.",
+        "Too few tail samples to verify 99.9% or 99.99% in any cell.",
     ], size=16, after=10)
-    message(s, "Chỉ Wi-Fi 6 cho cẩu bờ và 5G SA cho cẩu bãi đạt, đều là ứng viên pilot, "
-               "chưa phải mức dịch vụ đã chứng minh.")
+    message(s, "Only quay Wi-Fi 6 and yard 5G SA pass, and both are pilot candidates rather than "
+               "proven service levels.")
     footer(s, 3)
 
 
 def slide4(prs, d):
     s = add_slide(prs)
-    title(s, "Khuyến nghị: mỗi loại máy một đường kết nối")
+    title(s, "Recommendations: a different link for each machine")
     booktabs(s, 0.6, 1.4, 12.13, [
-        ["Thiết bị", "Khuyến nghị", "Bằng chứng", "Cần làm trước khi triển khai"],
-        ["Cẩu bờ",
-         "Private Wi-Fi 6 dọc hành lang cẩu, kèm safe pause cục bộ.",
-         "Wi-Fi 6: uplink 99.864%, 40.0 ms, 0/27 phiên ngắt. 5G SA: 83.439%, 60.4 ms, 26/158 phiên ngắt.",
-         "Định danh access point; thử nhiễu, tải đủ camera, roaming, phủ sóng dự phòng; "
-         "chỉ thêm 5G SA làm backup sau khi thử failover."],
-        ["Cẩu bãi",
-         "Pilot 5G SA, sau khi đo lại các giá trị uplink còn nghi vấn.",
-         "5G SA: uplink 99.979%, 45.0 ms. Wi-Fi 6 trượt RTT (239.6 ms).",
-         "Hiệu chuẩn probe; xác nhận vùng phủ của nhà mạng; thử handover và rìa cell giữa các dãy container."],
-        ["AGV",
-         "Điều khiển giữ trên xe; vô tuyến dùng để giám sát và telemetry.",
-         "Cả bốn đều trượt 30 ms: 182.3 (5G SA), 263.1 (NSA), 273.0 (LTE), 619.3 (Wi-Fi 6) ms.",
-         "Thử trên tuyến với thêm cell, private 5G và edge tại chỗ; đo switchover và xác minh P99.99."],
+        ["Device", "Recommendation", "Evidence", "Before any rollout"],
+        ["Quay cranes",
+         "Private Wi-Fi 6 on the crane corridor, with a local safe pause.",
+         "Wi-Fi 6: 99.864% uplink, 40.0 ms, 0/27 aborts. 5G SA: 83.439%, 60.4 ms, 26/158 aborts.",
+         "Identify access points; test interference, full camera load, roaming and redundant coverage; "
+         "add 5G SA as backup only after failover tests."],
+        ["Yard cranes",
+         "5G SA pilot, after re-measuring the disputed uplink values.",
+         "5G SA: 99.979% uplink, 45.0 ms. Wi-Fi 6 missed RTT (239.6 ms).",
+         "Calibrate probes; confirm operator coverage; test handover and cell edges between stack rows."],
+        ["AGVs",
+         "Control stays on board; wireless for supervision and telemetry.",
+         "All four miss 30 ms: 182.3 (5G SA), 263.1 (NSA), 273.0 (LTE), 619.3 (Wi-Fi 6) ms.",
+         "Route trials with more cells, private 5G and on-site edge; measure switchover and verify P99.99."],
     ], [1.6, 2.9, 3.5, 4.13], [0.42, 1.15, 1.0, 1.0], size=15, group_rule=(2, 3))
     textbox(s, 0.6, 5.3, 12.13, 0.6,
-            ["**Giả định:** không có network slicing, cam kết QoS hay SLA của nhà mạng; LTE và 5G NSA trượt cả hai "
-             "yêu cầu của cẩu; mọi fallback đều cục bộ."], 15)
-    message(s, "Đây là các ứng viên cho pilot thực địa, không phải phê duyệt triển khai.")
+            ["**Assumptions:** no network slicing, QoS guarantee or operator SLA; LTE and 5G NSA fail both "
+             "crane requirements; every fallback is local."], 15)
+    message(s, "These are candidates for a field pilot, not deployment approvals.")
     footer(s, 4)
 
 
 def slide5(prs, d):
     s = add_slide(prs)
-    title(s, "Phương pháp: dự báo uplink sụt trước 10 giây")
-    subhead(s, 0.6, 1.3, 5.7, "Mục tiêu (cẩu bờ dùng 5G SA, uplink u(t))")
+    title(s, "Method: predicting an uplink drop 10 seconds ahead")
+    subhead(s, 0.6, 1.3, 5.7, "Target (quay crane on 5G SA, uplink u(t))")
     textbox(s, 0.6, 1.75, 5.7, 0.8,
-            ["y(t) = 1 nếu min u(t+k) < 30 Mbps, k = 1\u202610,",
-             "khi min u(t\u2212k) \u2265 40 Mbps, k = 0\u20269"], 16, align=PP_ALIGN.CENTER)
+            ["y(t) = 1 if min u(t+k) < 30 Mbps for k = 1\u202610,",
+             "given min u(t\u2212k) \u2265 40 Mbps for k = 0\u20269"], 16, align=PP_ALIGN.CENTER)
     # one training example on a time axis
     x0, split, x1, top, height = 0.8, 4.5, 6.1, 2.95, 0.5
-    for left, right, label in ((x0, split, "60 s lịch sử: 278 feature"), (split, x1, "10 s tới: nhãn")):
+    for left, right, label in ((x0, split, "60 s history: 278 features"), (split, x1, "next 10 s: label")):
         box = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(left), Inches(top), Inches(right - left), Inches(height))
         box.fill.background()
         box.line.color.rgb = BLACK
@@ -402,113 +402,113 @@ def slide5(prs, d):
         box.shadow.inherit = False
         textbox(s, left, top, right - left, height, [label], 13, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     rule(s, split, top - 0.1, split, top + height + 0.1, NAVY, 2.0)
-    textbox(s, split - 0.5, top - 0.36, 1.0, 0.24, ["hiện tại"], 12, align=PP_ALIGN.CENTER)
+    textbox(s, split - 0.5, top - 0.36, 1.0, 0.24, ["now"], 12, align=PP_ALIGN.CENTER)
     bullets(s, 0.6, 3.85, 5.7, 2.2, [
-        "Mất kết nối không có timestamp, nên chỉ học được việc uplink sụt.",
-        "Feature: mức và biến thiên uplink/downlink (125), SINR/RSRP (72), latency và loss (72), "
-        "vị trí và serving context (9).",
+        "Link loss has no timestamp, so only the uplink drop can be learned.",
+        "Features: uplink/downlink level and change (125), SINR/RSRP (72), latency and loss (72), "
+        "location and serving context (9).",
     ], size=15)
 
-    subhead(s, 6.75, 1.3, 5.98, "Chia theo thời gian, giữ nguyên phiên")
+    subhead(s, 6.75, 1.3, 5.98, "Chronological split, whole sessions")
     booktabs(s, 6.75, 1.7, 5.98, [
-        ["Vai trò", "Ngày (tháng 10)", "Giây có nhãn"],
+        ["Role", "Days (October)", "Labelled seconds"],
         ["Fit", "5\u20139", "20,390"],
         ["Calibration", "10", ""],
-        ["Chọn threshold", "11", ""],
-        ["Đánh giá theo thời gian", "12\u201314", "14,407"],
+        ["Threshold selection", "11", ""],
+        ["Temporal evaluation", "12\u201314", "14,407"],
     ], [2.4, 1.7, 1.88], [0.4] + [0.34] * 4, size=14)
     bullets(s, 6.75, 3.75, 5.98, 2.6, [
-        "2,314 giây positive và 39,945 giây negative khi link đang tốt.",
-        "Chống data leakage: chỉ dùng quá khứ; làm nhiễu mọi dòng tương lai, feature không đổi.",
-        "267 phiên giữ lại (3,455 query) chỉ mở sau khi khoá model và threshold.",
-        "So sánh: baseline hằng số, luật 3 feature, L2 Logistic Regression (chọn), logistic có trọng số, "
+        "2,314 positive and 39,945 negative healthy seconds.",
+        "Only past data: perturbing all future rows left the features unchanged.",
+        "The 267 held-out sessions (3,455 queries) were opened only after model and threshold were locked.",
+        "Compared: constant baseline, 3-feature rules, L2 logistic regression (chosen), weighted logistic, "
         "LightGBM, XGBoost.",
     ], size=15)
-    message(s, "Đánh giá theo đúng trình tự thời gian; query chính thức được niêm phong đến khi khoá model.")
+    message(s, "The evaluation is chronological and the official queries stayed sealed until the model was locked.")
     footer(s, 5)
 
 
 def slide6(prs, d):
     s = add_slide(prs)
-    title(s, "Kết quả: tốt hơn luật nhiều, nhưng còn quá nhiễu để tự động hoá")
+    title(s, "Results: much better than rules, too noisy to automate")
     s.shapes.add_picture(str(OUT / "slide6_models.png"), Inches(0.6), Inches(1.3), width=Inches(7.0))
     bullets(s, 0.6, 4.3, 7.0, 2.1, [
-        "AP 0.300 so với 0.072 của luật; recall 35.19% so với 8.10% ở false-positive rate 4.99%.",
-        "Cảnh báo được 50/477 lần sụt, 29 lần sớm đủ 10 s (103 lần có cơ hội cảnh báo).",
-        "Tại threshold vận hành: recall 37.72% ở FPR 6.10%, 63.2 cụm báo động giả mỗi session-hour.",
+        "AP 0.300 against 0.072 for rules; recall 35.19% against 8.10% at a 4.99% false-positive rate.",
+        "50 of 477 drops warned, 29 a full 10 s ahead (103 had a usable warning opportunity).",
+        "At the operating threshold: 37.72% recall at 6.10% FPR and 63.2 false-alarm clusters per session-hour.",
     ], size=15)
-    subhead(s, 8.0, 1.3, 4.73, "Yếu tố chính, lựa chọn và giới hạn")
+    subhead(s, 8.0, 1.3, 4.73, "Drivers, choice and limits")
     bullets(s, 8.0, 1.75, 4.73, 4.6, [
-        "Yếu tố chính: chất lượng vô tuyến và mức uplink; packet loss và RTT trong 30\u201360 s.",
-        "Logistic Regression tốt nhất trên các fold chọn model (AP 0.529 so với 0.398 của XGBoost). Mô hình cây "
-        "cao hơn trên các ngày test sau (0.352); vẫn giữ lựa chọn đã khoá.",
-        "Điểm số chưa calibrate: bin cao nhất dự báo 0.86, thực tế 0.74.",
-        "Chỉ dự báo uplink, không dự báo mất kết nối.",
-        "Ba ngày test; 10 s không còn dư địa để hành động.",
+        "Drivers: radio quality and uplink level; packet loss and RTT over 30\u201360 s.",
+        "Logistic regression was best on the selection folds (AP 0.529 against 0.398 for XGBoost). Trees did "
+        "better on the later test days (0.352); the lock was kept.",
+        "Scores are not calibrated: top bin predicts 0.86, observed 0.74.",
+        "Uplink only: link loss is not predicted.",
+        "Three test days; 10 s leaves no margin to act.",
     ], size=16, after=9)
-    message(s, "Giữ model ở shadow mode: xếp hạng rủi ro được, nhưng báo động giả quá nhiều để tự động hoá.")
+    message(s, "Keep the model in shadow mode: it ranks risk, but its alarm burden rules out automatic action.")
     footer(s, 6)
 
 
 def slide7(prs, d):
     s = add_slide(prs)
-    title(s, "Kiến trúc: mỗi loại máy một đường vô tuyến riêng")
-    s.shapes.add_picture(str(ROOT / "docs/assets/architecture_vi.png"), Inches(1.17), Inches(1.3),
+    title(s, "Architecture: a separate radio path for each machine")
+    s.shapes.add_picture(str(ROOT / "docs/assets/proposal_architecture.png"), Inches(1.17), Inches(1.3),
                          width=Inches(11.0))
     bullets(s, 0.6, 5.3, 5.9, 1.1, [
-        "Uplink camera và luồng điều khiển được thử riêng.",
-        "LTE và 5G NSA: chỉ cho tin nhắn không quan trọng.",
-        "Một gateway và edge node tại chỗ cho video, telemetry và điều phối đội xe.",
+        "Camera uplink and control traffic are tested separately.",
+        "LTE and 5G NSA: noncritical messaging only.",
+        "One on-site gateway and edge node for video, telemetry and fleet coordination.",
     ], size=14, after=4)
     bullets(s, 6.83, 5.3, 5.9, 1.1, [
-        "Model chỉ đọc telemetry 5G SA của cẩu bờ, ở shadow mode.",
-        "Đề xuất, chưa đo: private 5G, edge breakout, thêm cell, QoS của nhà mạng.",
+        "The model reads quay 5G SA telemetry only, in shadow mode.",
+        "Proposed, not measured: private 5G, edge breakout, extra cells, operator QoS.",
     ], size=14, after=4)
-    message(s, "An toàn nằm ngay trên từng máy và vẫn hoạt động khi mất mạng.")
+    message(s, "Safety is local to each machine and works without the network.")
     footer(s, 7)
 
 
 def slide8(prs, d):
     s = add_slide(prs)
-    title(s, "Kế hoạch pilot, fallback và kết luận")
+    title(s, "Pilot plan, fallback and conclusions")
     booktabs(s, 0.6, 1.3, 12.13, [
-        ["Chỉ số pilot", "Tiêu chí nghiệm thu hoặc báo cáo"],
-        ["Ngưỡng uplink", "Cẩu bờ \u226530 Mbps trong 99%; cẩu bãi \u226520 Mbps trong 99%; AGV \u22652 Mbps trong 99.9%"],
-        ["Giới hạn RTT", "Cẩu bờ \u226450 ms tại P99.9; cẩu bãi \u226450 ms tại P99.9; AGV \u226430 ms tại P99.99"],
-        ["Mất kết nối, failover", "Số lần mất mỗi equipment-hour, thời lượng, thời gian switchover, gián đoạn lệnh và video"],
-        ["Vận hành", "Số lần gián đoạn, số phút dừng, số lần bàn giao thủ công, so với quy trình hiện tại"],
-        ["Dự báo, an toàn", "Recall tại FPR cố định, báo động giả mỗi giờ, lead time dùng được \u226510 s; "
-                               "không chuyển động mất an toàn khi drill"],
+        ["Pilot measure", "Acceptance or reporting rule"],
+        ["Uplink floor", "Quay \u226530 Mbps for 99%; yard \u226520 Mbps for 99%; AGV \u22652 Mbps for 99.9%"],
+        ["RTT bound", "Quay \u226450 ms at P99.9; yard \u226450 ms at P99.9; AGV \u226430 ms at P99.99"],
+        ["Loss and failover", "Losses per equipment-hour, outage duration, switchover time, command and video gaps"],
+        ["Operations", "Interruptions, halted minutes and manual handbacks, against the current workflow"],
+        ["Prediction, safety", "Recall at fixed FPR, false alarms per hour, \u226510 s usable lead; "
+                               "zero unsafe motion in drills"],
     ], [2.4, 9.73], [0.4] + [0.36] * 5, size=15)
-    subhead(s, 0.6, 3.85, 5.9, "Fallback và trách nhiệm")
+    subhead(s, 0.6, 3.85, 5.9, "Fallback and accountability")
     bullets(s, 0.6, 4.25, 5.9, 1.6, [
-        "Safe pause, hold hoặc stop trên máy; bàn giao lại có giám sát.",
-        "Bỏ sót: fallback cục bộ vẫn hoạt động. Báo giả: chỉ ghi log.",
-        "Người vận hành giữ quyền dừng; trưởng an toàn cảng duyệt mở rộng.",
+        "Safe pause, hold or stop on the machine; supervised handback.",
+        "Missed alert: local fallback still acts. False alarm: logged only.",
+        "Operators keep stop authority; the port safety lead approves expansion.",
     ], size=15, after=5)
-    subhead(s, 6.83, 3.85, 5.9, "Bước tiếp theo")
+    subhead(s, 6.83, 3.85, 5.9, "Next steps")
     bullets(s, 6.83, 4.25, 5.9, 1.6, [
-        "Hiệu chuẩn probe và drill các tình huống lỗi.",
-        "Thử một máy mỗi loại.",
-        "Một lệnh dựng lại toàn bộ kết quả; 41 test đạt.",
+        "Calibrate probes and drill failures.",
+        "Trial one unit per machine type.",
+        "One command rebuilds every result; 41 tests pass.",
     ], size=15, after=5)
     textbox(s, 0.6, 5.9, 12.13, 0.5,
-            ["**Sử dụng AI:** OpenAI Codex và Hermes Agent (DeepSeek) hỗ trợ code và tài liệu; Anthropic Claude Code "
-             "hỗ trợ rà soát nhất quán, viết lại và hiệu đính, dịch sang tiếng Việt, hình và dàn trang. Kết quả được "
-             "đối chiếu bằng bộ kiểm tra tự động; tác giả chỉ đạo, kiểm tra và chịu hoàn toàn trách nhiệm."], 11, MUTED)
-    message(s, "Wi-Fi 6 cho cẩu bờ, 5G SA cho cẩu bãi, điều khiển trên xe cho AGV.")
+            ["**AI use:** OpenAI Codex and Hermes Agent (DeepSeek) assisted with code and documentation; "
+             "Anthropic Claude Code with consistency checks, rewriting, translation, figures and layout; ChatGPT assisted with the final language revision. The author "
+             "directed and checked the work and takes full responsibility."], 11, MUTED)
+    message(s, "Wi-Fi 6 for quay cranes, 5G SA for yard cranes, on-board control for AGVs.")
     footer(s, 8)
 
 
 NOTES = [
-    "(0:50) Cảng cần biết mỗi loại máy nên dùng đường kết nối nào. Em trả lời trước: không phải ở đâu cũng cần 5G. Cẩu bờ tốt nhất với private Wi-Fi 6, cẩu bãi với 5G SA, còn điều khiển AGV thì chưa phương án nào đủ nhanh. Toàn bộ dữ liệu là dữ liệu tổng hợp.",
-    "(1:10) Mười bốn ngày, mười hai probe, bốn công nghệ. Vấn đề chính nằm ở thiết kế đo: mức phơi nhiễm rất lệch và các công nghệ không được thử song song. Chỉ 5 trong 18 cặp so sánh đủ dữ liệu, nên em chỉ mô tả hiệu năng, không khẳng định quan hệ nhân quả.",
-    "(1:40) Mỗi ô được xét hai điều kiện: uplink đủ trong tỷ lệ thời gian yêu cầu, và RTT tại percentile yêu cầu. Chỉ hai ô đạt. Cẩu bờ dùng 5G SA hỏng chủ yếu khi có tàu cập bến và vào buổi sáng. Không ô nào đủ mẫu ở đuôi để cam kết 99.9 hay 99.99 phần trăm.",
-    "(1:15) Khuyến nghị khác nhau theo loại máy. Mỗi khuyến nghị đi kèm các phép thử phải đạt trước khi triển khai. Không có cái nào là phê duyệt triển khai.",
-    "(1:10) Model nhìn 60 giây lịch sử khi link đang tốt và hỏi: uplink có sụt trong 10 giây tới không. Dữ liệu chia theo trọn ngày và trọn phiên để tránh data leakage, và bộ query chính thức được niêm phong đến khi khoá model và threshold.",
-    "(1:45) Average precision đạt 0.300 so với 0.072 của luật. Nhưng model chỉ cảnh báo được 50 trên 477 lần sụt và tạo khoảng 63 cụm báo động giả mỗi giờ, nên chỉ chạy shadow mode. Logistic Regression được khoá dựa trên các fold chọn model; mô hình cây cho điểm cao hơn ở các ngày sau, nhưng em không đổi lựa chọn sau khi đã thấy kết quả.",
-    "(0:55) Mỗi loại máy có đường vô tuyến riêng về một gateway tại chỗ. Bộ điều khiển an toàn nằm trên máy và hoạt động khi mất mạng. Private 5G, edge breakout và thêm cell là đề xuất cần thử, chưa phải kết quả đo.",
-    "(1:15) Pilot có tiêu chí nghiệm thu đo được. Nếu kết nối hoặc model hỏng, máy tự tạm dừng, giữ vị trí hoặc dừng tại chỗ. Người vận hành giữ quyền dừng, và trưởng an toàn cảng ký duyệt mọi bước mở rộng. Em xin cảm ơn.",
+    "(0:50) The port asks which link each machine needs. My answer up front: 5G is not needed everywhere. Quay cranes do best on private Wi-Fi 6, yard cranes on 5G SA, and no tested option is fast enough for AGV control. All data are synthetic.",
+    "(1:10) Fourteen days, twelve probes, four technologies. The main problem is design: exposure is very uneven and technologies were not tested side by side. Only 5 of 18 matched contrasts are supported, so I describe performance and do not claim causes.",
+    "(1:40) Each cell is judged on two tests: uplink available for the required share of time, and RTT at the required percentile. Only two cells pass. Quay 5G SA fails mostly inside berth windows and in the morning. No cell has enough tail samples to guarantee 99.9 or 99.99 percent.",
+    "(1:15) The recommendation differs by machine. Each comes with the tests that must pass before rollout. None of these is a deployment approval.",
+    "(1:10) The model looks at 60 seconds of history on a healthy link and asks whether uplink will drop in the next 10 seconds. Splits are by whole days and sessions, and the official queries stayed sealed until model and threshold were locked.",
+    "(1:45) Average precision is 0.300 against 0.072 for rules. But it warns for 50 of 477 drops and raises about 63 false-alarm clusters an hour, so it stays in shadow mode. Logistic regression was locked on the selection folds; the tree models scored higher on the later days, and I did not switch after seeing that.",
+    "(0:55) Each machine gets its own radio path to one on-site gateway. Safety controllers sit on the machine and work without the network. Private 5G, edge breakout and extra cells are proposals to test, not measured results.",
+    "(1:15) The pilot has measurable acceptance rules. If the link or the model fails, the machine pauses, holds or stops locally. Operators keep stop authority and the port safety lead signs off any expansion.",
 ]
 
 
@@ -530,7 +530,7 @@ def main():
         slide.notes_slide.notes_text_frame.text = note
     prs.core_properties.author = "Lương Minh Quân"
     prs.core_properties.last_modified_by = "Lương Minh Quân"
-    prs.core_properties.title = "TEMIX Part 1 - Đánh giá 5G cho cảng thông minh"
+    prs.core_properties.title = "TEMIX Part 1 - 5G Smart Port Feasibility and Predictive QoS"
     out = SUB / "TEMIX_Part1_Slides.pptx"
     prs.save(out)
     print("Saved", out, len(prs.slides), "slides")
