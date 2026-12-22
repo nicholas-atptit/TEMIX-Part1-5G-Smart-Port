@@ -2,6 +2,8 @@
 
 ## 5G Smart Port — Take-home Exercise
 
+**Vietnamese presentation (original question title retained):** [PDF](submission/Part1_Luong_Minh_Quan_Slides_VI.pdf) · [PowerPoint](submission/Part1_Luong_Minh_Quan_Slides_VI.pptx). The English report and original English slides remain available.
+
 [Open the final submission](Vietnam-Italian-Scholarship-Program-Technical-Assessment-Part-1-Luong-Minh-Quan/)
 
 **Author:** Lương Minh Quân ([@nicholas-atptit](https://github.com/nicholas-atptit)).
@@ -469,3 +471,4 @@ used as received. The report cites the following sources:
 ## 12. AI Use Declaration
 
 I used OpenAI Codex and Hermes Agent (DeepSeek) for coding, debugging and documentation. Anthropic Claude Code assisted with consistency checks, editing, translation and slide layout. ChatGPT helped revise the presentation materials and prepare the submission. I take responsibility for the analysis and conclusions. Claude Code also assisted with figures and earlier Vietnamese drafts. The final Part 1 slides are in English.
+
